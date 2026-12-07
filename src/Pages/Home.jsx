@@ -1,192 +1,256 @@
+
 import ProductCard from "../Components/ProductCard";
 import AboutUs from "./AboutUs";
 import Reviews from "../Components/Reviews";
-import '../styles/Home.css';
+import "../styles/Home.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+export default function Home({
+  addToCart,
+  removeFromCart,
+  products = [],
+  loadingProducts,
+  productCategory = [],
+  loadingProductCategory
+}) {
 
+  // ==========================================
+  // CARROUSEL PRODUITS PHARES
+  // ==========================================
 
-
-export default function Home({ addToCart, removeFromCart, products, loadingProducts, productCategory, loadingProductCategory }) {
   const [startIndex, setStartIndex] = useState(0);
 
+  const filterProducts = products.filter(
+    (product) => product.status === 1
+  );
 
-  const filterProducts = products.filter((product) => product.status === 1);
- 
-  const visibleProducts = 
-  filterProducts.length>0 ? 
-    [
-      filterProducts[startIndex % filterProducts.length],
-      filterProducts[(startIndex+1) % filterProducts.length],
-      filterProducts[(startIndex+2) % filterProducts.length]
-    ] : []
-
+  const visibleProducts = filterProducts.length > 0
+    ? Array.from({ length: Math.min(3, filterProducts.length) }, (_, index) =>
+        filterProducts[(startIndex + index) % filterProducts.length]
+      )
+    : [];
 
   const previousProducts = () => {
-    startIndex === 0 ? (
-      setStartIndex(filterProducts.length - 1)
-    ) : (
-      setStartIndex(startIndex - 1)
-    )
-  }
+    if (filterProducts.length === 0) return;
+
+    setStartIndex((prev) =>
+      (prev - 1 + filterProducts.length) % filterProducts.length
+    );
+  };
 
   const nextProducts = () => {
-    setStartIndex(startIndex + 1)
-  }
+    if (filterProducts.length === 0) return;
+
+    setStartIndex((prev) =>
+      (prev + 1) % filterProducts.length
+    );
+  };
+
+  // ==========================================
+  // CARROUSEL CATÉGORIES - HOME
+  // ==========================================
 
   const [startIndexHome, setStartIndexHome] = useState(0);
 
+  const filterHome = productCategory.filter(
+    (item) => item.status === 1
+  );
 
-  const filterHome = productCategory.filter((item) => item.status === 1);
- 
-  const visibleHome = 
-  filterHome.length > 0 ?
-  [
-    filterHome[startIndexHome % filterHome.length]
-  ] : []
+  const currentCategory = filterHome.length > 0
+    ? filterHome[startIndexHome % filterHome.length]
+    : null;
 
-    const previousHome = () => {
-    startIndexHome === 0 ? (
-      setStartIndexHome(filterHome.length - 1)
-    ) : (
-      setStartIndexHome(startIndexHome - 1)
-    )
-  }
+  const previousHome = () => {
+    if (filterHome.length === 0) return;
+
+    setStartIndexHome((prev) =>
+      (prev - 1 + filterHome.length) % filterHome.length
+    );
+  };
 
   const nextHome = () => {
-    setStartIndexHome(startIndexHome + 1)
-  }
+    if (filterHome.length === 0) return;
+
+    setStartIndexHome((prev) =>
+      (prev + 1) % filterHome.length
+    );
+  };
+
+  // ==========================================
+  // CHARGEMENT
+  // ==========================================
 
   if (loadingProducts || loadingProductCategory) {
-    return <p>Chargement de la page...</p>
+    return <p>Chargement de la page...</p>;
   }
-  
 
-  return(
-    <section> 
+  // ==========================================
+  // TITRE CATÉGORIE
+  // ==========================================
 
-      {/*section carroussel en tête*/}
-      <section className="Home">
-        <div className="Home_carrousel">
+  const categoryTitle = currentCategory?.description?.trim() || "";
+
+  const titleWords = categoryTitle.split(/\s+/).filter(Boolean);
+
+  const firstWord = titleWords[0] || "";
+  const remainingWords = titleWords.slice(1).join(" ");
+
+  // Gap provenant de Supabase
+  const titleGap = Number(currentCategory?.title_gap);
+
+  const safeTitleGap =
+    Number.isFinite(titleGap) && titleGap >= 0
+      ? titleGap
+      : 400;
+
+  return (
+    <section className="Home">
+
+      {/* ==========================================
+          CARROUSEL CATÉGORIES
+      ========================================== */}
+
+      <div className="Home_carrousel">
+      
+        {currentCategory && (
+          <div className="Home_hero_content">
+
+            {/* TITRE + IMAGE */}
+            <div className="Home_hero_visual">
+
+              {/* FLECHE GAUCHE */}
+              {filterHome.length > 1 && (
+                <button
+                  type="button"
+                  className="Home_btnPreviousHome"
+                  onClick={previousHome}
+                  aria-label="Catégorie précédente"
+                >
+                  ←
+                </button>
+              )}
+
+              <div className="Home_content-top">
+                <h1
+                  className="Home_title"
+                  style={{
+                    "--title-gap": `${safeTitleGap}px`
+                  }}
+                >
+                  <span>{firstWord}</span>
+
+                  {remainingWords && (
+                    <span>{remainingWords}</span>
+                  )}
+                </h1>
+              </div>
+
+              <div className="Home_image-wrapper">
+                <Link to="/Boutique" className="Home_imageLink">
+                  <img
+                    src={currentCategory.image_url}
+                    alt={categoryTitle}
+                    className="Home_image"
+                  />
+                </Link>
+              </div>
+              
+              {/* FLECHE DROITE */}
+              {filterHome.length > 1 && (
+                <button
+                  type="button"
+                  className="Home_btnNextHome"
+                  onClick={nextHome}
+                  aria-label="Catégorie suivante"
+                >
+                  →
+                </button>
+              )}
+
+            </div>
+
+            {/* DESCRIPTION + LIEN BOUTIQUE */}
+            <div className="Home_carrousel-infos">
+
+              <h2>{currentCategory.description_text}</h2>
+
+              <Link
+                to="/Boutique"
+                className="Home_carrousel-boutique"
+              >
+                Venez découvrir nos produits dans la boutique
+              </Link>
+
+            </div>
+
+          </div>
+        )}
+
+
+      </div>
+
+      {/* ==========================================
+          PRODUITS PHARES
+      ========================================== */}
+
+      <section className="Home_carrousel_products">
+
+        <h1>Nos produits phares</h1>
+
+        {filterProducts.length > 1 && (
           <button
-            className="Home_btnPreviousHome"
-            onClick={previousHome}
+            type="button"
+            className="Home_btnNext_products"
+            onClick={previousProducts}
+            aria-label="Produits précédents"
           >
             ←
           </button>
- 
-          <div className="Home_content-top">
-            {visibleHome.map((item) => {
-            const titleWords = item.description.split(" ");
-              return (
-                <h1
-                  key={item.id}
-                  className={`Home_title ${item.description_class || ""}`}
-                >
-                  <span>{titleWords[0]}</span>
-                  <span>{titleWords.slice(1).join(" ")}</span>
-                </h1>
-              );
-            })}
-          </div>
+        )}
 
-          {visibleHome.map((item) => (
-            <div
-              key={item.id}
-              className={`Home_image-wrapper Home_wrapper-${item.slug}`}
-            >
-              <img
-                src={item.image_url}
-                alt={item.description}
-                className={`Home_image Home_image-${item.slug}`}
-              />
-            </div>
+        <div className="Home_productsList_products">
+
+          {visibleProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              addToCart={addToCart}
+              removeFromCart={removeFromCart}
+              product={product}
+            />
           ))}
 
+        </div>
+
+        {filterProducts.length > 1 && (
           <button
-            className="Home_btnNextHome"
-            onClick={nextHome}
+            type="button"
+            className="Home_btnPrevious_products"
+            onClick={nextProducts}
+            aria-label="Produits suivants"
           >
             →
           </button>
-        </div>
+        )}
+
       </section>
 
-      {/*section produits en boutique*/}
-      <section className="Home_boutique">
-        <div className="Home_boutiqueLine"></div>
+      {/* ==========================================
+          QUI SOMMES-NOUS
+      ========================================== */}
 
-        <h2 className="Home_boutiqueTitle">EN BOUTIQUE</h2>
-
-        <div className="Home_boutiqueList">
-          {visibleProducts.map((product, index) => (
-            <div
-              key={product.id}
-              className={`Home_boutiqueCard Home_boutiqueCard${index + 1}`}
-            >
-              <div className="Home_boutiqueImageShadow">
-                <div className={`Home_boutiqueImageWrapper Home_shape${index + 1}`}>
-                  <img
-                    src={product.image_url}
-                    alt={product.name}
-                    className="Home_boutiqueImage"
-                  />
-                </div>
-              </div>
-
-              <div className="Home_boutiqueLabel">
-                <span>{product.name}</span>
-                <span className="Home_boutiqueArrow">→</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="Home_boutiqueLine Home_boutiqueLineBottom"></div>
-      </section>
-
-      
-      
-      {/*section produits en vedette*/}
-      <section className="Home_carrousel_products">
-        <h1>Les plus commandés</h1>
-        <button
-          className="Home_btnNext_products"
-          onClick={nextProducts}
-        >
-        🡸
-        </button>
-        <div className="Home_productsList_products">
-          {visibleProducts
-            .map((product) => (
-              <ProductCard
-                key = {product.id} 
-                addToCart = {addToCart} 
-                removeFromCart = {removeFromCart}
-                product = {product} 
-              />
-            ))    
-          }
-        </div>
-        <button
-          className="Home_btnPrevious_products"
-          onClick={previousProducts}
-        >
-          🡺
-        </button>      
-      </section>  
-
-      {/*section qui sommes nous*/}
       <section className="Home_AboutUs">
         <AboutUs />
       </section>
 
-      {/*section avis clients*/}
-      <section>
+      {/* ==========================================
+          AVIS CLIENTS
+      ========================================== */}
+
+      <section className="Home_Reviews">
         <Reviews />
       </section>
 
-    </section> 
+    </section>
   );
 }

@@ -1,0 +1,201 @@
+
+/* ==========================================
+   VERSION ORDINATEUR
+========================================== */
+
+.Retractation_page {
+  min-height: 100vh;
+  padding: 150px 40px 90px;
+  box-sizing: border-box;
+  background-color: #d9c7b2;
+  color: #5a3528;
+}
+
+.Retractation_container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.Retractation_container h1 {
+  margin: 0 0 35px;
+  font-family: "LimelightCustom", serif;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.2;
+  text-align: center;
+  color: #74402d;
+}
+
+.Retractation_intro {
+  margin: 0 auto 40px;
+  font-family: "JosefinSans", sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.Retractation_box {
+  padding: 35px;
+  box-sizing: border-box;
+  background-color: #fffaf3;
+  border-radius: 16px;
+}
+
+.Retractation_box h2 {
+  margin: 0 0 25px;
+  font-family: "JosefinSans", sans-serif;
+  font-size: 25px;
+  color: #74402d;
+}
+
+.Retractation_box p {
+  font-family: "JosefinSans", sans-serif;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.Retractation_box form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.Retractation_box label {
+  font-family: "JosefinSans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.Retractation_box input,
+.Retractation_box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #c9a985;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #3a2111;
+  font: 16px "JosefinSans", sans-serif;
+}
+
+.Retractation_box textarea {
+  resize: vertical;
+}
+
+.Retractation_box input:focus,
+.Retractation_box textarea:focus {
+  outline: 2px solid #74402d;
+  outline-offset: 2px;
+}
+
+.Retractation_box button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6a3f2b;
+  color: #fffaf3;
+  font-family: "JosefinSans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.Retractation_box button:hover:not(:disabled) {
+  background-color: #4b2e14;
+}
+
+.Retractation_box button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.Retractation_box form button {
+  margin-top: 12px;
+}
+
+.Retractation_summary {
+  padding: 18px;
+  margin: 20px 0;
+  background-color: #ead8bf;
+  border-radius: 8px;
+}
+
+.Retractation_summary p {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+}
+
+.Retractation_summary p:last-child {
+  margin-bottom: 0;
+}
+
+.Retractation_actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.Retractation_actions button {
+  flex: 1;
+}
+
+.Retractation_box button.Retractation_back {
+  background-color: #d9c7b2;
+  color: #5a3528;
+}
+
+.Retractation_error {
+  margin-top: 20px;
+  color: #9b3d2e;
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   Jusqu'à 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+  .Retractation_page {
+    padding: 15px 20px 50px;
+  }
+
+  .Retractation_container h1 {
+    font-size: clamp(26px, 7vw, 36px);
+    margin-bottom: 25px;
+  }
+
+  .Retractation_intro {
+    font-size: 15px;
+    text-align: left;
+    margin-bottom: 30px;
+  }
+
+  .Retractation_box {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+
+  .Retractation_box h2 {
+    font-size: 21px;
+  }
+
+  .Retractation_box label {
+    font-size: 15px;
+  }
+
+  .Retractation_box input,
+  .Retractation_box textarea {
+    font-size: 15px;
+  }
+
+  .Retractation_actions {
+    flex-direction: column;
+  }
+
+  .Retractation_box button {
+    width: 100%;
+  }
+}

@@ -3,6 +3,7 @@ import '../styles/Cart.css';
 import { useState, useEffect } from "react";
 import Cart_summary from "../Components/Cart_summary.jsx";
 import Cart_products from '../Components/Cart_products.jsx';
+import { Link } from "react-router-dom";
 
 
 function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, cart, products, loadingProducts,session}) {
@@ -13,8 +14,8 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
   const [promoCode, setPromoCode] = useState("");
   const [promoMessage, setPromoMessage] = useState("");
   const [discount, setDiscount] = useState(0);
+  const [acceptedCGV, setAcceptedCGV] = useState(false);
 
-  const token = session?.access_token;
   const totalCartPrice = cart.reduce((acc, item) => acc + item.price*item.quantity,0)
 
 
@@ -38,6 +39,35 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
 
   const deliveryPrice = (selectedDelivery?.price_cents ?? 0) / 100;
 
+  const hasCatering = cart.some((item) => {
+    const product = products.find((p) => p.id === item.id);
+
+    return product?.product_category_id === 3;
+  });
+
+  const hasShipping = cart.some((item) => {
+    const product = products.find((p) => p.id === item.id);
+
+    return product?.product_category_id !== 3;
+  });
+
+  const cartType =
+    hasCatering && hasShipping
+      ? "mixed"
+      : hasCatering
+        ? "catering"
+        : "shipping";
+
+  useEffect(() => {
+    if (cartType === "catering") {
+      setDeliveryMethod("pickup");
+    }
+
+    if (cartType !== "catering") {
+      setDeliveryMethod("");
+    }
+  }, [cartType]);
+
   const handlePromoCode = async() => {
 
     const response = await fetch("http://localhost:4242/api/promo/check",{
@@ -53,28 +83,50 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
 
     const data = await response.json();
 
+
     if (!response.ok) {
-      setDiscount(0);
-      setPromoMessage(data.message || "Code promo invalide.");
-      return;
+    setDiscount(0);
+    setPromoMessage(data.message || "Code promo invalide.");
+    return;
     }
 
     setDiscount(data.discountAmount);
+    setPromoMessage(data.message || "Code promo appliqué !");
 
   };
 
   const finalTotal = Math.max(totalCartPrice - discount + deliveryPrice,0);
 
   const handleCheckout = async () => {
+    // Vérification de l'acceptation des CGU/CGV
+    if (!acceptedCGV) {
+      return;
+    }
 
+    // Vérification du mode de livraison
+    if (!deliveryMethod) {
+      return;
+    }
     try{
+
+      // 1. Récupérer la session Supabase actuelle
+      const {
+          data: { session: currentSession },
+          error: sessionError
+      } = await supabase.auth.getSession();
+
+      if (sessionError) {
+          throw sessionError;
+      }
 
       const headers = {
       "Content-Type" : "application/json",
       };
 
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
+      // 3. Ajouter le token si le client est connecté
+      if (currentSession?.access_token) {
+          headers.Authorization =
+              `Bearer ${currentSession.access_token}`;
       }
 
       const response = await fetch("http://localhost:4242/api/stripe/create-checkout-session",{
@@ -84,6 +136,7 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
           cart,
           deliveryMethod,
           promoCode,
+          acceptedCGV,
         })
       })
 
@@ -136,18 +189,97 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
 
         <div className="Cart_checkout">
 
+          
           <section className="Cart_delivery">
-            <select
-                value={deliveryMethod}
-                onChange={(e) => setDeliveryMethod(e.target.value)}
-            >
-              <option value="">Choisir un mode de livraison</option>
-              {deliveryMethods.map((method) => (
-              <option key={method.code} value={method.code}>
-                {method.label} - {(method.price_cents / 100).toFixed(2)} €
-              </option>
-              ))}
-            </select>
+
+            {cartType === "shipping" && (
+              <>
+                <h2>Mode de livraison</h2>
+
+                <select
+                  value={deliveryMethod}
+                  onChange={(e) => setDeliveryMethod(e.target.value)}
+                >
+                  <option value="">Choisir un mode de livraison</option>
+
+                  {deliveryMethods.map((method) => (
+                    <option key={method.code} value={method.code}>
+                      {method.label} - {" "}
+                      {(method.price_cents / 100).toFixed(2)} €
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
+
+            {cartType === "catering" && (
+              <>
+                <h2>Retrait de votre commande</h2>
+
+                <p>
+                  Les nems et samoussas sont disponibles
+                  uniquement en retrait à domicile
+                  sur rendez-vous. Veuillez nous contacter par mail ou par téléphone pour convenir d'un créneau.
+                </p>
+
+                <p>
+                  Aucun frais de livraison n'est appliqué.
+                </p>
+              </>
+            )}
+
+            {cartType === "mixed" && (
+              <>
+                <h2>Livraison et retrait</h2>
+
+                <p>
+                  Les nems et samoussas sont à retirer
+                  à domicile sur rendez-vous.
+                </p>
+
+                <p>
+                  Les autres produits seront expédiés
+                  selon le mode de livraison choisi :
+                </p>
+
+                <select
+                  value={deliveryMethod}
+                  onChange={(e) => setDeliveryMethod(e.target.value)}
+                >
+                  <option value="">Choisir un mode de livraison</option>
+
+                  {deliveryMethods.map((method) => (
+                    <option key={method.code} value={method.code}>
+                      {method.label} - {" "}
+                      {(method.price_cents / 100).toFixed(2)} €
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
+
+          </section>
+
+          <section className="Cart_CGV">
+            <label className="Cart_CGV_label">
+              <input
+                type="checkbox"
+                checked={acceptedCGV}
+                onChange={(e) => setAcceptedCGV(e.target.checked)}
+              />
+
+              <span>
+                J'ai lu et j'accepte les{" "}
+                <Link
+                  to="/CGUCGV"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Conditions Générales d'Utilisation
+                  et de Vente (CGU/CGV)
+                </Link>.
+              </span>
+            </label>
           </section>
 
           <section className="Cart_summaryContent">
@@ -161,7 +293,10 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
               handlePromoCode={handlePromoCode}
               handleCheckout={handleCheckout}  
               deliveryMethod={deliveryMethod}
-              deliveryPrice={deliveryPrice}       
+              deliveryPrice={deliveryPrice}
+              acceptedCGV={acceptedCGV}   
+              setPromoMessage={setPromoMessage}
+              setDiscount={setDiscount}
             />
           </section>
 

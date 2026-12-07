@@ -1,0 +1,109 @@
+
+/* ==========================================
+   ORDER ITEMS CARD - L&F RAZA
+========================================== */
+
+.OrderItemsCard {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 12px;
+    padding: 12px;
+
+    background-color: #f7eadb;
+    border: 1px solid #e2cbb1;
+    border-radius: 10px;
+}
+
+/* TITRE */
+
+.OrderItemsCard .OrderItemsCard_title {
+    margin: 0 0 4px;
+
+    font-size: 12px;
+    font-weight: 700;
+    color: #80634e;
+
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* CARTE PRODUIT */
+
+.OrderItemsCard_item {
+    min-width: 0;
+    padding: 12px;
+
+    background-color: #fffaf3;
+    border: 1px solid #ead5bd;
+    border-radius: 8px;
+}
+
+/* NOM ET PRIX */
+
+.OrderItemsCard_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.OrderItemsCard_name {
+    flex: 1 1 100px;
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #3a2111;
+
+    overflow-wrap: anywhere;
+}
+
+.OrderItemsCard_price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4b2e14;
+    white-space: nowrap;
+}
+
+/* QUANTITÉ */
+
+.OrderItemsCard .OrderItemsCard_quantity {
+    margin: 8px 0 0;
+
+    font-size: 12px;
+    font-weight: 400;
+    color: #80634e;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE - MAX 768 PX
+========================================== */
+
+@media (max-width: 768px) {
+
+    .OrderItemsCard {
+        gap: 8px;
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    .OrderItemsCard_item {
+        padding: 10px;
+    }
+
+    .OrderItemsCard_name,
+    .OrderItemsCard_price {
+        font-size: 12px;
+    }
+
+    .OrderItemsCard .OrderItemsCard_quantity {
+        font-size: 11px;
+    }
+}

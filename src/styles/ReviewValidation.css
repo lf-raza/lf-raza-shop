@@ -1,0 +1,276 @@
+
+/* ==========================================
+   REVIEW VALIDATION - L&F RAZA
+========================================== */
+
+.ReviewValidation {
+    width: 100%;
+    min-width: 0;
+    margin: 25px 0 40px;
+    color: #2f1b0c;
+}
+
+/* ==========================================
+   TABLEAU - ORDINATEUR
+========================================== */
+
+.ReviewValidation > table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff8ef;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(47, 27, 12, 0.12);
+}
+
+/* En-tête principal */
+
+.ReviewValidation > table > thead {
+    background-color: #5a3420;
+    color: #fff8ef;
+}
+
+.ReviewValidation > table > thead th {
+    padding: 16px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Lignes et cellules */
+
+.ReviewValidation > table > tbody > tr.reviews_list {
+    background-color: #fff8ef;
+    transition: background-color 0.2s ease;
+}
+
+.ReviewValidation > table > tbody > tr.reviews_list:hover {
+    background-color: #f5eadc;
+}
+
+.ReviewValidation > table > tbody > tr.reviews_list > td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2cdb6;
+    font-size: 13px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.ReviewValidation > table > tbody > tr:last-child > td {
+    border-bottom: none;
+}
+
+/* Note */
+
+.ReviewValidation > table > tbody > tr > td:nth-child(3) {
+    font-weight: 700;
+    color: #6a3f2b;
+    white-space: nowrap;
+}
+
+/* Commentaire */
+
+.ReviewValidation > table > tbody > tr > td:nth-child(4) {
+    min-width: 160px;
+    max-width: 350px;
+    line-height: 1.6;
+}
+
+/* Date */
+
+.ReviewValidation > table > tbody > tr > td:nth-child(5) {
+    min-width: 110px;
+}
+
+/* ==========================================
+   BOUTON DÉTAILS
+========================================== */
+
+.ReviewValidation .orderItems_open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #6a3f2b;
+    color: #fff8ef;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.ReviewValidation .orderItems_open:hover {
+    background-color: #4b2e14;
+}
+
+/* ==========================================
+   TABLEAU DES PRODUITS
+========================================== */
+
+.ReviewValidation .orderItems {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    background-color: #f7eadb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ReviewValidation .orderItems thead {
+    background-color: #8a5a38;
+    color: #fff8ef;
+}
+
+.ReviewValidation .orderItems th,
+.ReviewValidation .orderItems td {
+    padding: 10px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.ReviewValidation .orderItems td {
+    border-bottom: 1px solid #ddc2a5;
+}
+
+.ReviewValidation .orderItems tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   SELECT VALIDATION
+========================================== */
+
+.ReviewValidation select {
+    width: 100%;
+    min-width: 130px;
+    padding: 9px 10px;
+    border: 1px solid #b99370;
+    border-radius: 8px;
+    background-color: #fffaf3;
+    color: #3a2111;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ReviewValidation select:focus-visible,
+.ReviewValidation .orderItems_open:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   MOBILE - MAX 768 PX
+========================================== */
+
+@media (max-width: 768px) {
+
+    .ReviewValidation {
+        width: 100%;
+        margin: 20px 0 30px;
+    }
+
+    /* Transformer le tableau en cartes */
+
+    .ReviewValidation > table {
+        display: block;
+        width: 100%;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .ReviewValidation > table > thead {
+        display: none;
+    }
+
+    .ReviewValidation > table > tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    /* Chaque avis devient une carte */
+
+    .ReviewValidation > table > tbody > tr.reviews_list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        padding: 18px;
+        border-radius: 12px;
+        background-color: #fff8ef;
+        box-shadow: 0 4px 12px rgba(47, 27, 12, 0.10);
+    }
+
+    /* Chaque cellule devient un champ */
+
+    .ReviewValidation > table > tbody > tr.reviews_list > td {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 0 0 10px;
+        border-bottom: 1px solid #e2cdb6;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .ReviewValidation > table > tbody > tr.reviews_list > td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    /* Libellés mobiles */
+
+    .ReviewValidation > table > tbody > tr.reviews_list > td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        color: #80634e;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Bouton détails */
+
+    .ReviewValidation .orderItems_open {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Produits associés */
+
+    .ReviewValidation .orderItems {
+        width: 100%;
+        table-layout: fixed;
+        margin-top: 10px;
+    }
+
+    .ReviewValidation .orderItems th,
+    .ReviewValidation .orderItems td {
+        padding: 8px 5px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Select */
+
+    .ReviewValidation select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 14px;
+    }
+}

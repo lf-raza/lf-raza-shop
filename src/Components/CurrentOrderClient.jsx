@@ -1,94 +1,175 @@
 import OrderItemsCard from "./OrderItemsCard";
-import { useState} from "react";
+import { useState } from "react";
+import "../styles/CurrentOrderClient.css";
 
-function CurrentOrderClient({orders, orderItems}) {   
+function CurrentOrderClient({ orders, orderItems, downloadInvoice }) {
 
     const [openOrderId, setOpenOrderId] = useState(null);
-   
+
     const openOrderItems = (orderId) => {
-        setOpenOrderId((currentOrderId) => currentOrderId === orderId ?
-        (
-           null
-        ) : orderId
-        )
-    }
+        setOpenOrderId((currentOrderId) =>
+            currentOrderId === orderId ? null : orderId
+        );
+    };
+
+    const statusLabels = {
+        pending: "En attente de paiement",
+        paid: "Commande confirmée",
+        processing: "En préparation",
+        shipped: "Expédiée",
+        delivered: "Livrée",
+        cancelled: "Annulée"
+    };
+
+    const formatPrice = (amount) => {
+        const value = Number(amount);
+
+        return Number.isFinite(value)
+            ? value.toLocaleString("fr-FR", {
+                style: "currency",
+                currency: "EUR"
+            })
+            : "Montant indisponible";
+    };
+
+    const formatDate = (date) => {
+        if (!date) return "Date indisponible";
+
+        const parsedDate = new Date(date);
+
+        if (Number.isNaN(parsedDate.getTime())) {
+            return "Date indisponible";
+        }
+
+        return parsedDate.toLocaleString("fr-FR", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    };
 
     if (orders.length === 0) {
         return (
-            <h1>Vous n'avez aucune commandes en cours</h1>
-        )
+            <p className="no-current-orders">
+                Vous n'avez aucune commande en cours.
+            </p>
+        );
     }
 
     return (
         <div className="CurrentOrderClient">
-            <table>
-                <thead>
-                    <tr>
-                        <th>id</th>
-                        <th>créée le</th>
-                        <th>user id</th>
-                        <th>email</th>
-                        <th>Nom</th>
-                        <th>téléphone</th>
-                        <th>Montant</th>
-                        <th>statut</th>
-                        <th>détails</th>
-                    </tr>
-                </thead>
 
-                <tbody>
-                    {orders
-                        .filter((order) => ["delivered", "cancelled"].includes(order.status) )
-                        .map((order) => (
-                        <tr key = {order.id} className="orders">
-                            <td>{order.id}</td>
-                            <td>
-                                {new Date(order.created_at).toLocaleString("fr-FR", {
-                                    day: "2-digit",
-                                    month: "2-digit",
-                                    year: "numeric",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                })}
-                            </td>
-                            <td>{order.user_id}</td>
-                            <td>{order.customer_email}</td>
-                            <td>{order.customer_name}</td>
-                            <td>{order.customer_phone}</td>
-                            <td>{order.total_amount} €</td>
-                            <td>
-                                <select
-                                    value={order.status}
-                                    onChange={(e) => updateOrderStatus(order.id, e.target.value)}
-                                >
-                                    <option value="paid">Nouvelle Commande</option>
-                                    <option value="processing">En préparation</option>
-                                    <option value="shipped">Expédiée</option>
-                                    <option value="delivered">Livrée</option>
-                                    <option value="cancelled">Annulée</option>
-                                </select>
-                            </td>
-                            <td>
-                                <button 
-                                    className="orderItems_open"
-                                    onClick={()=> openOrderItems(order.id)}
-                                >
-                                    {openOrderId === order.id ? "-" : "+"}
-                                </button>
+            {orders.map((order) => {
 
-                                {openOrderId === order.id && (
+                const isOpen = openOrderId === order.id;
+
+                const currentOrderItems = (orderItems ?? []).filter(
+                    (item) => item.order_id === order.id
+                );
+
+                return (
+                    <article
+                        key={order.id}
+                        className="CurrentOrderClient_card"
+                    >
+
+                        {/* EN-TÊTE */}
+
+                        <div className="CurrentOrderClient_header">
+
+                            <div className="CurrentOrderClient_identity">
+                                <h2>Commande n°{order.id}</h2>
+
+                                <p className="CurrentOrderClient_date">
+                                    {formatDate(order.created_at)}
+                                </p>
+                            </div>
+
+                            <span
+                                className={`CurrentOrderClient_status status-${order.status}`}
+                            >
+                                {statusLabels[order.status] ?? order.status}
+                            </span>
+
+                        </div>
+
+                        {/* MONTANT */}
+
+                        <div className="CurrentOrderClient_total">
+                            <span>Montant total</span>
+
+                            <strong>
+                                {formatPrice(order.total_amount)}
+                            </strong>
+                        </div>
+
+                        {/* DÉTAILS PRODUITS */}
+
+                        <div className="CurrentOrderClient_details">
+
+                            <button
+                                type="button"
+                                className="CurrentOrderClient_detailsButton"
+                                onClick={() => openOrderItems(order.id)}
+                                aria-expanded={isOpen}
+                                aria-controls={`order-details-${order.id}`}
+                            >
+                                <span>
+                                    {isOpen
+                                        ? "Masquer les produits"
+                                        : "Voir les produits commandés"}
+                                </span>
+
+                                <span aria-hidden="true">
+                                    {isOpen ? "−" : "+"}
+                                </span>
+                            </button>
+
+                            {isOpen && (
+                                <div
+                                    id={`order-details-${order.id}`}
+                                    className="CurrentOrderClient_items"
+                                >
                                     <OrderItemsCard
-                                        orderItems = {orderItems}
+                                        orderItems={currentOrderItems}
                                     />
-                                )}
-                            </td>
-                        </tr>
-                        ))      
-                    }
-                </tbody>                
-            </table>
+                                </div>
+                            )}
+
+                        </div>
+
+                        {/* FACTURE */}
+
+                        <div className="CurrentOrderClient_actions">
+
+                            <button
+                                type="button"
+                                className="invoice-download"
+                                onClick={async () => {
+                                    try {
+                                        await downloadInvoice(order.id);
+                                    } catch (error) {
+                                        console.error(error);
+                                        alert(
+                                            error.message ||
+                                            "Impossible de télécharger la facture."
+                                        );
+                                    }
+                                }}
+                            >
+                                Télécharger ma facture
+                            </button>
+
+                        </div>
+
+                    </article>
+                );
+            })}
+
         </div>
-    )
+    );
 }
 
 export default CurrentOrderClient;

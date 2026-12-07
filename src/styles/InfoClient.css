@@ -1,0 +1,591 @@
+
+/* ==========================================
+   INFO CLIENT — L&F RAZA
+   VERSION ORDINATEUR
+========================================== */
+
+/* CONTENEUR PRINCIPAL */
+
+.InfoClient {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    color: #3a2111;
+    font-family: inherit;
+}
+
+/* ==========================================
+   TITRE
+========================================== */
+
+.InfoClient h1 {
+    margin: 0 0 clamp(20px, 2.5vw, 28px);
+
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    color: #4b2e14;
+}
+
+/* ==========================================
+   BOUTON MODIFIER LES INFORMATIONS
+========================================== */
+
+.InfoClient > button {
+    float: right;
+
+    min-height: 44px;
+    margin: 0 0 20px 15px;
+    padding: 10px clamp(12px, 1.5vw, 18px);
+
+    border: 1px solid #d7bfa5;
+    border-radius: 8px;
+
+    background-color: #ead8c3;
+    color: #4b2e14;
+
+    font: inherit;
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.InfoClient > button:hover {
+    background-color: #dec3a5;
+    border-color: #b99370;
+}
+
+/* ==========================================
+   MESSAGES DE CONFIRMATION ET D'ERREUR
+========================================== */
+
+.InfoClient_message {
+    clear: both;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 18px;
+    margin: 0 0 20px;
+
+    background-color: #f5ecdf;
+    border: 1px solid #d5bda3;
+    border-radius: 10px;
+
+    color: #4b2e14;
+
+    font-size: clamp(13px, 1vw, 15px);
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.InfoClient_error {
+    background-color: #f9e9e6;
+    border-color: #d7a8a0;
+    color: #8b3028;
+}
+
+/* ==========================================
+   AFFICHAGE DES INFORMATIONS
+========================================== */
+
+.InfoClient_affichage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(12px, 1.5vw, 18px);
+
+    clear: both;
+}
+
+/* CHAQUE INFORMATION */
+
+.InfoClient_affichage p {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+    margin: 0;
+    padding: clamp(14px, 1.5vw, 20px);
+
+    border: 1px solid #ead5bd;
+    border-radius: 12px;
+
+    background-color: #fff8ef;
+    color: #4b2e14;
+
+    font-size: clamp(14px, 1.1vw, 16px);
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* LIBELLÉS */
+
+.InfoClient_affichage p strong {
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
+    color: #80634e;
+}
+
+/* ==========================================
+   FORMULAIRE DE MODIFICATION
+========================================== */
+
+.InfoClient_update {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: clamp(14px, 2vw, 22px);
+    row-gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: clamp(18px, 2vw, 24px);
+
+    border: 1px solid #ead5bd;
+    border-radius: 14px;
+
+    background-color: #fff8ef;
+}
+
+/* LABELS */
+
+.InfoClient_update > label:not(:has(input)) {
+    display: flex;
+    align-items: flex-end;
+
+    min-width: 0;
+    margin-top: 8px;
+
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
+
+    color: #4b2e14;
+}
+
+/* INPUTS */
+
+.InfoClient_update > input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    box-sizing: border-box;
+
+    padding: 11px 14px;
+
+    border: 1px solid #d7bfa5;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    color: #3a2111;
+
+    font: inherit;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   POSITIONNEMENT DES CHAMPS
+   VERSION ORDINATEUR / TABLETTE
+========================================== */
+
+/* COLONNE GAUCHE */
+
+.InfoClient_update > label[for="firstname"],
+.InfoClient_update > input#firstname,
+.InfoClient_update > label[for="email"],
+.InfoClient_update > input#email,
+.InfoClient_update > label[for="birthdate"],
+.InfoClient_update > input#birthdate {
+    grid-column: 1;
+}
+
+/* COLONNE DROITE */
+
+.InfoClient_update > label[for="lastname"],
+.InfoClient_update > input#lastname,
+.InfoClient_update > label[for="phone"],
+.InfoClient_update > input#phone {
+    grid-column: 2;
+}
+
+/* PREMIÈRE LIGNE */
+
+.InfoClient_update > label[for="firstname"],
+.InfoClient_update > label[for="lastname"] {
+    grid-row: 1;
+}
+
+.InfoClient_update > input#firstname,
+.InfoClient_update > input#lastname {
+    grid-row: 2;
+}
+
+/* DEUXIÈME LIGNE */
+
+.InfoClient_update > label[for="email"],
+.InfoClient_update > label[for="phone"] {
+    grid-row: 3;
+}
+
+.InfoClient_update > input#email,
+.InfoClient_update > input#phone {
+    grid-row: 4;
+}
+
+/* TROISIÈME LIGNE */
+
+.InfoClient_update > label[for="birthdate"] {
+    grid-row: 5;
+}
+
+.InfoClient_update > input#birthdate {
+    grid-row: 6;
+}
+
+/* PLACEHOLDER */
+
+.InfoClient_update > input::placeholder {
+    color: #947f70;
+}
+
+/* FOCUS */
+
+.InfoClient_update > input:focus {
+    outline: none;
+
+    border-color: #6a3f2b;
+
+    box-shadow: 0 0 0 3px rgba(106, 63, 43, 0.15);
+}
+
+/* ==========================================
+   NEWSLETTER
+========================================== */
+
+.InfoClient_update > label:has(input[type="checkbox"]) {
+    grid-column: 1 / -1;
+    grid-row: 7;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+    min-width: 0;
+    margin-top: 12px;
+
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4b2e14;
+
+    cursor: pointer;
+}
+
+.InfoClient_update input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    margin: 2px 0 0;
+
+    accent-color: #6a3f2b;
+
+    cursor: pointer;
+}
+
+/* ==========================================
+   BOUTONS ENREGISTRER / ANNULER
+========================================== */
+
+.InfoClient .saveButton {
+    grid-column: 1 / -1;
+    grid-row: 8;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.InfoClient .saveButton button {
+    min-height: 44px;
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #854f36;
+    color: #fffaf3;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.InfoClient .saveButton button:hover:not(:disabled) {
+    background-color: #4b2e14;
+}
+
+/* BOUTON ANNULER */
+
+.InfoClient .saveButton button:nth-child(2) {
+    background-color: #ead8c3;
+    color: #4b2e14;
+}
+
+.InfoClient .saveButton button:nth-child(2):hover:not(:disabled) {
+    background-color: #dec3a5;
+}
+
+/* BOUTONS DÉSACTIVÉS */
+
+.InfoClient .saveButton button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   ACCESSIBILITÉ
+========================================== */
+
+.InfoClient button:focus-visible,
+.InfoClient input:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   VERSION TABLETTE
+   DE 769px À 1024px
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* TITRE */
+
+    .InfoClient h1 {
+        font-size: clamp(24px, 3vw, 30px);
+    }
+
+    /* BOUTON MODIFIER */
+
+    .InfoClient > button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    /* AFFICHAGE INFORMATIONS */
+
+    .InfoClient_affichage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: clamp(12px, 1.5vw, 16px);
+    }
+
+    .InfoClient_affichage p {
+        padding: clamp(14px, 2vw, 18px);
+        font-size: clamp(13px, 1.5vw, 15px);
+    }
+
+    /* FORMULAIRE */
+
+    .InfoClient_update {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        column-gap: clamp(12px, 2vw, 20px);
+        padding: clamp(16px, 2vw, 22px);
+    }
+
+    .InfoClient_update > input {
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    /* BOUTONS */
+
+    .InfoClient .saveButton {
+        gap: clamp(10px, 1.5vw, 14px);
+    }
+
+    .InfoClient .saveButton button {
+        flex: 1 1 180px;
+    }
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   JUSQU'À 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* CONTENEUR */
+
+    .InfoClient {
+        display: flex;
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    /* TITRE */
+
+    .InfoClient h1 {
+        order: 0;
+
+        margin: 0;
+
+        font-size: clamp(20px, 5vw, 26px);
+        line-height: 1.25;
+    }
+
+    /* BOUTON MODIFIER */
+
+    .InfoClient > button {
+        order: 2;
+
+        float: none;
+
+        width: 100%;
+        min-height: 44px;
+
+        margin: 0;
+        padding: 11px 14px;
+
+        font-size: 13px;
+    }
+
+    /* MESSAGES */
+
+    .InfoClient_message {
+        order: 1;
+
+        padding: 12px 14px;
+        margin: 0;
+
+        font-size: 13px;
+    }
+
+    /* AFFICHAGE INFORMATIONS */
+
+    .InfoClient_affichage {
+        order: 1;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+        clear: none;
+    }
+
+    .InfoClient_affichage p {
+        padding: 14px 16px;
+
+        gap: 5px;
+        border-radius: 10px;
+
+        font-size: 14px;
+    }
+
+    .InfoClient_affichage p strong {
+        font-size: 12px;
+    }
+
+    /* ======================================
+       FORMULAIRE
+    ====================================== */
+
+    .InfoClient_update {
+        order: 1;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+
+        min-width: 0;
+
+        padding: clamp(14px, 4vw, 18px);
+
+        border-radius: 12px;
+    }
+
+    /* LABELS */
+
+    .InfoClient_update > label:not(:has(input)) {
+        margin-top: 12px;
+        font-size: 13px;
+    }
+
+    .InfoClient_update > label:not(:has(input)):first-child {
+        margin-top: 0;
+    }
+
+    /* INPUTS */
+
+    .InfoClient_update > input {
+        min-height: 44px;
+        padding: 10px 12px;
+
+        font-size: 16px;
+    }
+
+    /* NEWSLETTER */
+
+    .InfoClient_update > label:has(input[type="checkbox"]) {
+        display: flex;
+        align-items: flex-start;
+
+        gap: 10px;
+        margin-top: 15px;
+
+        font-size: 13px;
+    }
+
+    .InfoClient_update input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* BOUTONS */
+
+    .InfoClient .saveButton {
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .InfoClient .saveButton button {
+        width: 100%;
+        min-height: 44px;
+
+        font-size: 13px;
+    }
+}

@@ -6,17 +6,20 @@ import ProductPage from "./Pages/ProductPage";
 import Cart from "./Pages/Cart";
 import ContactForm from "./Pages/ContactForm";
 import MyAccount from "./Pages/MyAccount";
-import CGV from "./Pages/Legal/CGV";
+import CGUCGV from "./Pages/Legal/CGUCGV";
 import Livraison from "./Pages/Legal/Livraison";
 import MentionsLegales from "./Pages/Legal/MentionsLegales";
 import Privacy from "./Pages/Legal/Privacy";
 import FAQ from "./Pages/Legal/FAQ";
+import CookiesPolicy from "./Pages/Legal/CookiesPolicy";
 import Success from "./Pages/Success";
 import AdminPage from "./Pages/AdminPage";
 import LoginPage from "./Pages/LoginPage";
 import ProtectedAdminRoute from "./Components/ProtectedAdminRoute";
 import ProtectedMyAccountRoute from "./Components/ProtectedMyAccountRoute";
-import { useState } from "react";
+import Retractation from "./Components/Retractation.jsx";
+import ForgotPassword from "./Pages/ForgotPassword";
+import ResetPassword from "./Pages/ResetPassword";
 
 
 function AppRoutes({ addToCart, removeFromCart, increaseQuantity, decreaseQuantity, cart, setCart, products, loadingProducts, productCategory, loadingProductCategory, user, profile, setProfile, checkUserIdentity, loadingUser, loadingProfile, session }) {
@@ -107,9 +110,9 @@ function AppRoutes({ addToCart, removeFromCart, increaseQuantity, decreaseQuanti
                 }
             />  
             <Route
-                path="/CGV"
+                path="/CGUCGV"
                 element={
-                <CGV
+                <CGUCGV
                     
                 />
                 }
@@ -142,6 +145,14 @@ function AppRoutes({ addToCart, removeFromCart, increaseQuantity, decreaseQuanti
                 path="/MentionsLegales"
                 element={
                 <MentionsLegales
+                    
+                />
+                }
+            /> 
+            <Route
+                path="/CookiesPolicy"
+                element={
+                <CookiesPolicy
                     
                 />
                 }
@@ -181,7 +192,31 @@ function AppRoutes({ addToCart, removeFromCart, increaseQuantity, decreaseQuanti
                     loadingProfile={loadingProfile}                  
                 />
                 }
-            />        
+            />
+            <Route
+                path="/Retractation"
+                element={
+                <Retractation
+                                 
+                />
+                }
+            />
+            <Route
+                path="/forgot-password"
+                element={
+                <ForgotPassword
+                                 
+                />
+                }
+            />   
+            <Route
+                path="/reset-password"
+                element={
+                <ResetPassword
+                                 
+                />
+                }
+            />                             
         </Routes>
     );
 }

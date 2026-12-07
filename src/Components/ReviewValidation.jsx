@@ -1,6 +1,6 @@
 import '../styles/ReviewValidation.css';
 import {supabase} from "../lib/supabaseClient";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function ReviewValidation() {
 
@@ -76,12 +76,13 @@ function ReviewValidation() {
           }
 
 
-          setReviews((currentReviews) => currentReviews.map((review) => 
-            review.id === reviewId ?
-                {...review, ...updateData}
-            :    review       
-          )          
-          )
+          if (!data?.length) {
+            throw new Error("Aucun avis modifié dans Supabase");
+          }
+
+          setReviews((currentReviews) =>
+            currentReviews.filter((review) => review.id !== reviewId)
+          );
     
         } catch (error) {
           console.error(`Erreur inattendue updateReview :`, error);
@@ -96,6 +97,9 @@ function ReviewValidation() {
 
     return (
         <div className="ReviewValidation">
+
+            <h1>Avis à valider ({reviews.length})</h1>
+
             <table>
                 <thead>
                     <tr>
@@ -153,6 +157,7 @@ function ReviewValidation() {
                                     value={review.status}
                                     onChange={(e) => updateReviewStatus(review.id, e.target.value)}
                                 >
+                                    <option value="pending">Approuver ou refuser</option>
                                     <option value="approved">Validé</option>
                                     <option value="rejected">Refuser</option>
                                 </select>

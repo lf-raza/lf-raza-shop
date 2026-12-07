@@ -11,7 +11,7 @@ function Cart_products({cart, increaseQuantity, decreaseQuantity, removeFromCart
                 >
                     <div className="Cart_info">
                     <h2>{product.name}</h2>
-                    <p>{product.price} €</p>
+                    <p>Prix unitaire : {product.price.toFixed(2)} €</p>
                     <span> <img src={product.image_url} alt={product.name} className="Cart_img" /> </span>
                     </div>
                     <div className="Cart_quantity">
@@ -31,7 +31,7 @@ function Cart_products({cart, increaseQuantity, decreaseQuantity, removeFromCart
                     </button>
                     </div> 
                     <p className="Cart_lineTotal">
-                    {(product.price * product.quantity).toFixed(2)} €                   
+                    Sous-total : {(product.price * product.quantity).toFixed(2)} €                   
                     </p>
                     <button 
                     className="Cart_removeFromCart"

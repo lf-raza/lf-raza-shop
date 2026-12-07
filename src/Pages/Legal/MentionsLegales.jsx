@@ -1,4 +1,5 @@
 import "../../styles/MentionsLegales.css";
+import { Link } from "react-router-dom";
 
 export default function MentionsLegales() {
   return (
@@ -17,22 +18,43 @@ export default function MentionsLegales() {
           <p>
             Le présent site est édité par :
           </p>
-
+       
           <ul>
-            <li><strong>L&F RAZA</strong></li>
-            <li>Statut juridique : [micro-entreprise / entreprise individuelle / société]</li>
-            <li>SIRET : [numéro SIRET]</li>
-            <li>Siège social : [adresse complète]</li>
-            <li>Email : lnf.raza.vanille@gmail.com</li>
-            <li>Téléphone : [numéro de téléphone]</li>
+            <li>
+              <strong>Nom commercial :</strong> L&F RAZA
+            </li>
+            <li>
+              <strong>Entrepreneur individuel :</strong>
+              {" "}Frédéric RAZAFINDRABE (EI)
+            </li>
+            <li>
+              <strong>Régime :</strong> Micro-entrepreneur
+            </li>
+            <li>
+              <strong>Immatriculation :</strong>
+              {" "}RNE : 999 678 907
+                   RCS : Colmar 999 678 907
+                   SIRET : 999 678 907 00018
+            </li>
+            <li>
+              <strong>Siège social :</strong>
+              {" "}32 rue Vauban, 68000 Colmar, France
+            </li>
+            <li>
+              <strong>Email :</strong> lnf.raza.vanille@gmail.com
+            </li>
+            <li>
+              <strong>Téléphone :</strong> 06 10 27 43 93
+            </li>
           </ul>
+
         </div>
 
         <div className="mentions-block">
           <h2>2. Directeur de la publication</h2>
 
           <p>
-            Le directeur de la publication est : [Nom et prénom du responsable].
+            Le directeur de la publication est : RAZAFINDRABE Frédéric
           </p>
         </div>
 
@@ -44,9 +66,18 @@ export default function MentionsLegales() {
           </p>
 
           <ul>
-            <li>Hébergeur : [Vercel / Netlify / autre]</li>
-            <li>Adresse : [adresse de l’hébergeur]</li>
-            <li>Site internet : [site de l’hébergeur]</li>
+            <li><strong>Hébergeur :</strong> Vercel Inc.</li>
+            <li><strong>Adresse :</strong> 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis</li>
+            <li><strong>Téléphone :</strong> +1 559 288 7060</li>
+            <li><strong>Site internet :</strong>{" "}
+              <a
+                href="https://vercel.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://vercel.com
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -54,8 +85,11 @@ export default function MentionsLegales() {
           <h2>4. Activité</h2>
 
           <p>
-            L&F RAZA propose à la vente des produits alimentaires et/ou produits
-            d’origine malgache, notamment de la vanille Bourbon de Madagascar.
+            L&F RAZA est une boutique en ligne
+            spécialisée dans la vente de produits
+            d'origine malgache, notamment la vanille
+            Bourbon de Madagascar, les produits
+            artisanaux et les spécialités alimentaires.
           </p>
         </div>
 
@@ -79,16 +113,20 @@ export default function MentionsLegales() {
           <h2>6. Données personnelles</h2>
 
           <p>
-            Les informations collectées via le site sont utilisées uniquement
-            pour le traitement des commandes, la relation client, la livraison
-            et, le cas échéant, l’envoi d’informations commerciales si le client
-            y a consenti.
+            L&F RAZA traite certaines données personnelles
+            dans le cadre de la gestion des commandes,
+            des paiements, des livraisons,
+            des comptes clients et de la relation client.
           </p>
 
           <p>
-            Le client peut demander l’accès, la rectification ou la suppression
-            de ses données personnelles en contactant :
-            <strong> lnf.raza.vanille@gmail.com</strong>.
+            Pour connaître les finalités des traitements,
+            les durées de conservation, les destinataires
+            des données et les modalités d'exercice
+            de vos droits, consultez notre{" "}
+            <Link to="/Privacy">
+              politique de confidentialité
+            </Link>.
           </p>
         </div>
 
@@ -96,30 +134,41 @@ export default function MentionsLegales() {
           <h2>7. Cookies</h2>
 
           <p>
-            Le site peut utiliser des cookies nécessaires à son bon
-            fonctionnement, notamment pour la gestion du panier et l’amélioration
-            de l’expérience utilisateur.
+            Le site utilise des technologies de stockage
+            nécessaires à certaines fonctionnalités,
+            notamment la mémorisation du panier.
           </p>
 
           <p>
-            Si des cookies de mesure d’audience ou publicitaires sont utilisés,
-            une information spécifique et un choix seront proposés à
-            l’utilisateur.
+            Pour en savoir davantage sur les technologies
+            utilisées et leur gestion, consultez notre{" "}
+            <Link to="/CookiesPolicy">
+              politique de cookies
+            </Link>.
           </p>
         </div>
-
+        
         <div className="mentions-block">
           <h2>8. Responsabilité</h2>
 
           <p>
-            L&F RAZA s’efforce d’assurer l’exactitude des informations diffusées
-            sur le site. Toutefois, des erreurs ou omissions peuvent survenir.
+            L&F RAZA s'efforce d'assurer l'exactitude
+            et la mise à jour des informations
+            diffusées sur son site internet.
           </p>
 
           <p>
-            L&F RAZA ne pourra être tenue responsable d'une mauvaise utilisation
-            du site, d'une interruption temporaire du service ou d’un dommage
-            résultant de l’utilisation du site.
+            Des erreurs, omissions ou interruptions
+            temporaires du service peuvent néanmoins
+            survenir.
+          </p>
+
+          <p>
+            L&F RAZA ne saurait être tenue responsable
+            des conséquences résultant d'une utilisation
+            du site contraire à sa destination,
+            sous réserve des dispositions légales
+            impératives applicables.
           </p>
         </div>
 
@@ -135,6 +184,48 @@ export default function MentionsLegales() {
             <strong>lnf.raza.vanille@gmail.com</strong>
           </p>
         </div>
+
+
+        <div className="mentions-block">
+          <h2>10. Médiation de la consommation</h2>
+
+          <p>
+            En cas de litige, le consommateur
+            est invité à contacter préalablement
+            L&F RAZA afin de rechercher
+            une solution amiable.
+          </p>
+
+          <p>
+            Conformément aux dispositions du Code
+            de la consommation, le consommateur
+            peut recourir gratuitement à un médiateur
+            de la consommation dans les conditions
+            prévues par la réglementation.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Médiateur :</strong>
+              {" "}CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice
+            </li>
+            <li>
+              <strong>Adresse :</strong>
+              {" "}49 rue de Ponthieu, 75008 Paris, France
+            </li>
+            <li>
+              <strong>Site internet :</strong>{" "}	
+              <a
+                href="https://www.cm2c.net"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                 www.cm2c.net
+              </a>
+            </li>
+          </ul>
+        </div>
+
       </div>
     </section>
   );

@@ -1,79 +1,415 @@
+
+/* ==========================================
+   FOOTER L&F RAZA — ORDINATEUR
+========================================== */
+
 .Footer {
-  color: #4b241b;
-  padding: 0 70px 10px;
-  background-color: #d9c7b2;
-  margin-top: -60px;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding:
+        clamp(25px, 3vw, 50px)
+        clamp(25px, 4vw, 70px)
+        clamp(15px, 2vw, 30px);
+
+    background-color: #d9c7b2;
+    color: #4b241b;
+    font-family: "Josefin Sans", sans-serif;
 }
 
-.Footer_top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0;
-}
+/* ==========================================
+   TRAIT DE SÉPARATION SUPÉRIEUR
+========================================== */
 
 .Footer_line {
-  width: 70%;
-  margin: 0 auto -50px;
-  border-top: 1px dotted #8b6a55;
+    width: 70%;
+    max-width: 1200px;
+
+    margin: 0 auto clamp(25px, 3vw, 45px);
+
+    border-top: 1px dotted #8b6a55;
 }
 
+/* ==========================================
+   PARTIE HAUTE — CONTACT + LOGO
+========================================== */
+
+.Footer_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: clamp(30px, 5vw, 100px);
+
+    width: 100%;
+    margin: 0 0 clamp(30px, 4vw, 60px);
+    padding: 0;
+}
+
+/* CONTACT */
+
+.Footer_top-left {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
 
 .Footer_top-left h1 {
-  margin: 0 0 30px;
-  font-size: 64px;
-  text-transform: uppercase;
-  color: #4b241b;
+    margin: 0 0 clamp(15px, 2vw, 30px);
+
+    color: #4b241b;
+    font-size: clamp(32px, 3vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
 }
 
 .Footer_top-left p {
-  margin: 0 0 35px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #4b241b;
+    margin: 0 0 clamp(12px, 1.5vw, 25px);
+
+    color: #4b241b;
+    font-size: clamp(15px, 1.2vw, 18px);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
+.Footer_top-left p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
 .Footer_top-right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-right: 50px;
-  padding-top: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 1 auto;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
 }
 
 .Footer_logo-img {
-  width: 350px;
-  height: auto;
-  object-fit: contain;
+    display: block;
+
+    width: clamp(180px, 20vw, 350px);
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
 }
 
+/* ==========================================
+   PARTIE BASSE — COPYRIGHT + LIENS
+========================================== */
+
 .Footer_bottom {
-  border-top: 1px dotted #8b6a55;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: clamp(15px, 2vw, 35px);
+
+    width: 100%;
+    padding-top: clamp(12px, 1.5vw, 20px);
+
+    border-top: 1px dotted #8b6a55;
+
+    font-size: clamp(11px, 0.9vw, 13px);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* COPYRIGHT */
+
+.Footer_bottom-left {
+    flex: 0 1 auto;
+    min-width: 0;
+
+    line-height: 1.5;
+}
+
+/* LIENS JURIDIQUES */
+
+.Footer_bottom-right {
+    min-width: 0;
 }
 
 .Footer_bottom-right ul {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: clamp(12px, 2vw, 34px);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.Footer_bottom-right li {
+    margin: 0;
+    padding: 0;
 }
 
 .Footer_bottom-right a {
-  text-decoration: none;
-  color: #7a4a34;
-  font-weight: 700;
-  font-size: 16px;
+    display: inline-block;
+
+    color: #7a4a34;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
 }
 
 .Footer_bottom-right a:hover {
-  color: #3a2415;
+    color: #3a2415;
+}
+
+/* ==========================================
+   BOUTON GÉRER MES COOKIES
+========================================== */
+
+.Footer_cookieButton {
+    display: inline-block;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background-color: transparent;
+
+    color: #7a4a34;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.Footer_cookieButton:hover {
+    color: #3a2415;
+}
+
+/* ACCESSIBILITÉ */
+
+.Footer a:focus-visible,
+.Footer button:focus-visible {
+    outline: 2px solid #74402d;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   FOOTER — MOBILE (MAX 768 PX)
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* CONTENEUR */
+
+    .Footer {
+        width: 100%;
+
+        margin: 0;
+        padding:
+            clamp(25px, 6vw, 35px)
+            clamp(15px, 5vw, 25px)
+            25px;
+    }
+
+    /* TRAIT SUPÉRIEUR */
+
+    .Footer_line {
+        width: 70%;
+
+        margin: 0 auto 35px;
+    }
+
+    /* ======================================
+       PARTIE HAUTE
+    ====================================== */
+
+    .Footer_top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: clamp(25px, 7vw, 35px);
+
+        width: 100%;
+        margin: 0 0 clamp(35px, 9vw, 55px);
+        padding: 0;
+    }
+
+    /* CONTACT CENTRÉ */
+
+    .Footer_top-left {
+        flex: none;
+
+        width: 100%;
+        text-align: center;
+    }
+
+    .Footer_top-left h1 {
+        margin: 0 0 8px;
+
+        font-size: clamp(18px, 5vw, 22px);
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .Footer_top-left p {
+        margin: 0 0 6px;
+
+        font-size: clamp(13px, 3.5vw, 14px);
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    .Footer_top-left p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* LOGO CENTRÉ */
+
+    .Footer_top-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex: none;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .Footer_logo-img {
+        display: block;
+
+        width: clamp(160px, 55vw, 250px);
+        max-width: 75%;
+        height: auto;
+
+        object-fit: contain;
+    }
+
+    /* ======================================
+       PARTIE BASSE
+    ====================================== */
+
+    .Footer_bottom {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        justify-content: center;
+
+        gap: clamp(25px, 7vw, 35px);
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        border-top: none;
+
+        text-align: center;
+    }
+
+    /* LIENS JURIDIQUES EN COLONNE */
+
+    .Footer_bottom-right {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .Footer_bottom-right ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        list-style: none;
+    }
+
+    .Footer_bottom-right li {
+        width: 100%;
+        box-sizing: border-box;
+
+        border-bottom: 1px solid rgba(116, 64, 45, 0.2);
+    }
+
+    .Footer_bottom-right li:first-child {
+        border-top: 1px solid rgba(116, 64, 45, 0.2);
+    }
+
+    .Footer_bottom-right li a {
+        display: block;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 13px 10px;
+
+        font-size: 14px;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    /* BOUTON COOKIES */
+
+    .Footer_cookieButton {
+        display: block;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        margin: 0;
+        padding: 13px 10px;
+
+        background-color: transparent;
+        border: none;
+
+        color: #7a4a34;
+        font-family: "Josefin Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    /* COPYRIGHT EN BAS */
+
+    .Footer_bottom-left {
+        flex: none;
+
+        width: 100%;
+
+        font-size: 12px;
+        line-height: 1.4;
+        text-align: center;
+    }
 }

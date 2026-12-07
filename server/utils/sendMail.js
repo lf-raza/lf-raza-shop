@@ -1,93 +1,820 @@
+
 import nodemailer from "nodemailer";
 
+const ADMIN_EMAIL = "lnf.raza.vanille@gmail.com";
+
+const SITE_URL = (
+  process.env.SITE_URL || ""
+).replace(/\/$/, "");
+
 const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.MAIL_USER,
-    pass: process.env.MAIL_PASS,
-  },
+    service: "gmail",
+
+    auth: {
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS,
+    },
+
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 30000,
 });
 
-export const sendOrderEmail = async (session) => {
-  await transporter.sendMail({
-    from: `"L&F RAZA" <${process.env.MAIL_USER}>`,
-    to: session.customer_details?.email,
-    subject: "Confirmation de votre commande L&F RAZA",
-    html: `
-      <h1>Merci pour votre commande !</h1>
-      <p>Votre paiement a bien été confirmé.</p>
-      <p>Montant payé : ${session.amount_total / 100} ${session.currency.toUpperCase()}</p>
-      <p>Référence Stripe : ${session.id}</p>
-      <p>Nous préparons votre commande avec soin.</p>
-    `,
+const FROM = `"L&F RAZA" <${process.env.MAIL_USER}>`;
+
+// ==========================================
+// FONCTIONS COMMUNES
+// ==========================================
+
+// Éviter que les données des clients
+// soient interprétées comme du HTML.
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const display = (value) =>
+  value === null || value === undefined || value === ""
+    ? "Non renseigné"
+    : escapeHtml(value);
+
+const formatPrice = (amountCents, currency = "EUR") => {
+  const amount = Number(amountCents);
+
+  if (!Number.isFinite(amount)) {
+    return "Montant indisponible";
+  }
+
+  try {
+    return new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency: String(currency || "EUR").toUpperCase(),
+    }).format(amount / 100);
+  } catch {
+    return `${(amount / 100).toFixed(2)} €`;
+  }
+};
+
+const formatDate = (date) => {
+  const parsed = new Date(date);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return "Date indisponible";
+  }
+
+  return parsed.toLocaleString("fr-FR", {
+    timeZone: "Europe/Paris",
+    dateStyle: "long",
+    timeStyle: "short",
   });
 };
+
+// Une ligne d'informations
+const emailRow = (label, value) => `
+  <tr>
+    <td style="
+      padding:10px 0;
+      color:#795341;
+      font-size:14px;
+      vertical-align:top;
+      border-bottom:1px solid #e6d6c5;
+    ">
+      ${escapeHtml(label)}
+    </td>
+
+    <td style="
+      padding:10px 0;
+      color:#5a3528;
+      font-size:14px;
+      font-weight:bold;
+      text-align:right;
+      vertical-align:top;
+      border-bottom:1px solid #e6d6c5;
+      overflow-wrap:anywhere;
+    ">
+      ${display(value)}
+    </td>
+  </tr>
+`;
+
+// Tableau récapitulatif
+const emailDetails = (rows) => `
+  <table
+    role="presentation"
+    cellpadding="0"
+    cellspacing="0"
+    width="100%"
+    style="border-collapse:collapse;"
+  >
+    ${rows.map(([label, value]) =>
+      emailRow(label, value)
+    ).join("")}
+  </table>
+`;
+
+// Bouton réutilisable
+const emailButton = (label, url) => `
+  <table
+    role="presentation"
+    cellpadding="0"
+    cellspacing="0"
+    style="margin:26px auto;"
+  >
+    <tr>
+      <td
+        align="center"
+        bgcolor="#74402d"
+        style="border-radius:9px;"
+      >
+        <a
+          href="${escapeHtml(url)}"
+          style="
+            display:inline-block;
+            padding:15px 24px;
+            color:#fffaf3;
+            font-size:15px;
+            font-weight:bold;
+            text-decoration:none;
+          "
+        >
+          ${escapeHtml(label)}
+        </a>
+      </td>
+    </tr>
+  </table>
+`;
+
+// Modèle commun à tous les emails
+const emailTemplate = ({ title, content, subtitle }) => `
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(title)}</title>
+</head>
+
+<body style="
+  margin:0;
+  padding:24px 12px;
+  background-color:#e9e0d5;
+  font-family:Arial,Helvetica,sans-serif;
+">
+
+  <table
+    role="presentation"
+    cellpadding="0"
+    cellspacing="0"
+    width="100%"
+    style="border-collapse:collapse;"
+  >
+    <tr>
+      <td align="center">
+
+        <table
+          role="presentation"
+          cellpadding="0"
+          cellspacing="0"
+          width="100%"
+          style="
+            max-width:600px;
+            border-collapse:collapse;
+            background-color:#fffaf3;
+          "
+        >
+
+          <!-- EN-TÊTE -->
+          <tr>
+            <td
+              align="center"
+              style="
+                padding:30px 20px;
+                background-color:#74402d;
+              "
+            >
+              <div style="
+                color:#fffaf3;
+                font-size:30px;
+                font-weight:bold;
+                letter-spacing:2px;
+              ">
+                L&F RAZA
+              </div>
+
+              <div style="
+                margin-top:10px;
+                color:#f2e1cf;
+                font-size:13px;
+                line-height:1.6;
+              ">
+                Vanille Bourbon · Saveurs de Madagascar
+              </div>
+            </td>
+          </tr>
+
+          <!-- CONTENU -->
+          <tr>
+            <td style="
+              padding:36px 30px;
+              color:#5a3528;
+              font-size:15px;
+              line-height:1.8;
+            ">
+
+              <h1 style="
+                margin:0 0 24px;
+                color:#74402d;
+                font-size:25px;
+                line-height:1.3;
+              ">
+                ${escapeHtml(title)}
+              </h1>
+
+              ${content}
+
+              ${
+                subtitle
+                  ? `<p style="
+                      margin:25px 0 0;
+                      color:#795341;
+                      font-size:13px;
+                    ">
+                      ${escapeHtml(subtitle)}
+                    </p>`
+                  : ""
+              }
+
+            </td>
+          </tr>
+
+          <!-- PIED DE PAGE -->
+          <tr>
+            <td
+              align="center"
+              style="
+                padding:25px 20px;
+                background-color:#f3e7d8;
+                border-top:1px solid #dec7ae;
+              "
+            >
+              <p style="
+                margin:0 0 8px;
+                color:#74402d;
+                font-size:14px;
+                font-weight:bold;
+              ">
+                L&F RAZA
+              </p>
+
+              <p style="
+                margin:0 0 8px;
+                color:#795341;
+                font-size:12px;
+              ">
+                Colmar, France
+              </p>
+
+              <a
+                href="mailto:${ADMIN_EMAIL}"
+                style="
+                  color:#74402d;
+                  font-size:12px;
+                  text-decoration:underline;
+                "
+              >
+                ${ADMIN_EMAIL}
+              </a>
+
+              <p style="
+                margin:14px 0 0;
+                color:#795341;
+                font-size:11px;
+              ">
+                Merci de votre confiance.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+`;
+
+// ==========================================
+// 1. CONFIRMATION COMMANDE CLIENT
+// ==========================================
+
+export const sendOrderEmail = async (session, invoice) => {
+  const email = session.customer_details?.email;
+
+  if (!email) {
+    throw new Error("Email client manquant.");
+  }
+
+  const content = `
+    <p>Bonjour,</p>
+
+    <p>
+      Nous avons le plaisir de vous confirmer
+      que votre paiement a bien été reçu.
+    </p>
+
+    <p>
+      Merci d'avoir choisi L&F RAZA !
+    </p>
+
+    <div style="
+      padding:20px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-radius:10px;
+    ">
+
+      <h2 style="
+        margin:0 0 16px;
+        font-size:18px;
+        color:#74402d;
+      ">
+        Récapitulatif de votre paiement
+      </h2>
+
+      ${emailDetails([
+        ["Montant payé", formatPrice(
+          session.amount_total,
+          session.currency
+        )],
+        ["Référence", session.id],
+      ])}
+
+    </div>
+
+    <p>
+      Nous allons maintenant nous occuper
+      de votre commande avec soin.
+    </p>
+
+    
+    <p>
+      Les informations concernant l'expédition
+      ou le retrait vous seront communiquées
+      selon les modalités de votre commande.
+    </p>
+
+    <div style="
+      padding:18px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-left:4px solid #74402d;
+      border-radius:8px;
+    ">
+      <p style="margin:0 0 8px; font-weight:bold;">
+        Information importante — Produits traiteur
+      </p>
+
+      <p style="margin:0;">
+        Si votre commande contient des nems ou des samoussas,
+        ces produits sont exclusivement disponibles
+        en retrait sur rendez-vous.
+        Les éventuels frais de livraison concernent
+        uniquement les autres produits expédiables.
+        Nous vous contacterons pour organiser le retrait.
+      </p>
+    </div>
+
+    <p>
+      À bientôt,<br />
+      <strong>L'équipe L&F RAZA</strong>
+    </p>
+
+  `;
+
+  if (!invoice?.pdfBuffer || !invoice?.invoice_number) {
+    throw new Error("Facture PDF manquante pour l'email client");
+  }
+
+  await transporter.sendMail({
+    from: FROM,
+    to: email,
+    subject: "Votre commande est confirmée - L&F RAZA",
+    html: emailTemplate({
+      title: "Merci pour votre commande !",
+      content,
+      subtitle: "Conservez cet email pour votre suivi.",
+    }),
+    attachments: [
+    {
+        filename: `${invoice.invoice_number}.pdf`,
+        content: invoice.pdfBuffer,
+        contentType: "application/pdf"
+    }
+    ]
+  });
+};
+
+// ==========================================
+// 2. NOUVELLE COMMANDE - ADMIN
+// ==========================================
 
 export const sendAdminOrderEmail = async (session) => {
+  const content = `
+    <p>
+      Une nouvelle commande vient d'être payée
+      sur la boutique L&F RAZA.
+    </p>
+
+    <div style="
+      padding:20px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-radius:10px;
+    ">
+
+      <h2 style="
+        margin:0 0 16px;
+        color:#74402d;
+        font-size:18px;
+      ">
+        Paiement
+      </h2>
+
+      ${emailDetails([
+        ["Session Stripe", session.id],
+        ["Statut", session.payment_status],
+        ["Montant", formatPrice(
+          session.amount_total,
+          session.currency
+        )],
+      ])}
+
+      <h2 style="
+        margin:28px 0 16px;
+        color:#74402d;
+        font-size:18px;
+      ">
+        Client
+      </h2>
+
+      ${emailDetails([
+        ["Nom", session.customer_details?.name],
+        ["Email", session.customer_details?.email],
+      ])}
+
+    </div>
+
+    <p>
+      Consulte le tableau de bord
+      pour préparer et suivre la commande.
+    </p>
+  `;
+
   await transporter.sendMail({
-    from: `"L&F RAZA" <${process.env.MAIL_USER}>`,
-    to: "lnf.raza.vanille@gmail.com",
-    subject: `"Nouvelle commande reçue : " ${session.id}`,
-    html: `
-      <h1>Nouvelle commande L&F RAZA</h1>
-
-      <p>Une nouvelle commande vient d'être payée sur le site.</p>
-
-      <h2>Informations Stripe</h2>
-      <p><strong>Session Stripe :</strong> ${session.id}</p>
-      <p><strong>Statut paiement :</strong> ${session.payment_status}</p>
-      <p><strong>Montant payé :</strong> ${(session.amount_total / 100).toFixed(2)} €</p>
-      <p><strong>Devise :</strong> ${session.currency?.toUpperCase()}</p>
-
-      <h2>Client</h2>
-      <p><strong>Email :</strong> ${session.customer_details?.email || "Non renseigné"}</p>
-      <p><strong>Nom :</strong> ${session.customer_details?.name || "Non renseigné"}</p>
-
-      <p>Connecte-toi à Stripe pour voir le détail complet de la commande.</p>
-    `,
+    from: FROM,
+    to: ADMIN_EMAIL,
+    subject: `Nouvelle commande L&F RAZA - ${session.id}`,
+    html: emailTemplate({
+      title: "Nouvelle commande reçue",
+      content,
+    }),
   });
 };
 
-export const contactFormEmail = async (session) => {
+// ==========================================
+// 3. FORMULAIRE DE CONTACT - ADMIN
+// ==========================================
+
+export const contactFormEmail = async (formData) => {
+  const {
+    name,
+    email,
+    message,
+  } = formData;
+
+  const content = `
+    <p>
+      Un nouveau message a été envoyé
+      depuis le formulaire de contact.
+    </p>
+
+    <div style="
+      padding:20px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-radius:10px;
+    ">
+
+      ${emailDetails([
+        ["Nom", name],
+        ["Email", email],
+      ])}
+
+    </div>
+
+    <h2 style="
+      color:#74402d;
+      font-size:18px;
+    ">
+      Message
+    </h2>
+
+    <div style="
+      padding:18px;
+      background-color:#f3e7d8;
+      border-radius:10px;
+      color:#5a3528;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+    ">${display(message)}</div>
+  `;
+
   await transporter.sendMail({
-    from: `"L&F RAZA" <${process.env.MAIL_USER}>`,
-    to: "lnf.raza.vanille@gmail.com",
-    subject: `"Nouveau formulaire reçu`,
-    html: `
-      <h1>Nouveau formulaire de contact reçu</h1>  
-    `,
+    from: FROM,
+    to: ADMIN_EMAIL,
+    replyTo: email || undefined,
+    subject: "Nouveau message de contact - L&F RAZA",
+    html: emailTemplate({
+      title: "Nouveau message de contact",
+      content,
+    }),
   });
 };
 
-export const SignUpFormEmail = async (session) => {
+// ==========================================
+// 4. NOUVELLE INSCRIPTION - ADMIN
+// ==========================================
+
+export const signUpFormEmail = async (member) => {
+  const content = `
+    <p>
+      Un nouveau membre vient de s'inscrire
+      sur L&F RAZA.
+    </p>
+
+    <div style="
+      padding:20px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-radius:10px;
+    ">
+
+      ${emailDetails([
+        ["Prénom", member?.firstname],
+        ["Nom", member?.lastname],
+        ["Email", member?.email],
+      ])}
+
+    </div>
+
+    <p>
+      Cette notification est destinée
+      à l'administration de L&F RAZA.
+    </p>
+  `;
+
   await transporter.sendMail({
-    from: `"L&F RAZA" <${process.env.MAIL_USER}>`,
-    to: "lnf.raza.vanille@gmail.com",
-    subject: `"Bienvenue nouveau Membre L&F RAZA`,
-    html: `
-      <h1>
-        Votre compte a bien été créé
-        Bienvenue à vous nouveau membre L&F RAZA
-      </h1> 
-    `,
+    from: FROM,
+    to: ADMIN_EMAIL,
+    subject: "Nouvelle inscription - L&F RAZA",
+    html: emailTemplate({
+      title: "Un nouveau membre s'est inscrit",
+      content,
+    }),
   });
 };
+
+// ==========================================
+// 5. EMAIL DE BIENVENUE - CLIENT
+// ==========================================
+
+export const welcomeCustomerEmail = async (member) => {
+  const content = `
+    <p>Bonjour ${escapeHtml(member.firstname)},</p>
+
+    <p>
+      Bienvenue chez <strong>L&F RAZA</strong> !
+    </p>
+
+    <p>
+      Nous sommes ravis de vous accueillir
+      dans notre boutique dédiée à la vanille
+      et aux saveurs de Madagascar.
+    </p>
+
+    <p>
+      Votre compte est désormais confirmé.
+      Vous pouvez vous connecter pour découvrir
+      nos produits et passer vos commandes.
+    </p>
+
+    <p>
+      À très bientôt,<br>
+      <strong>L'équipe L&F RAZA</strong>
+    </p>
+  `;
+
+  await transporter.sendMail({
+    from: FROM,
+    to: member.email,
+    subject: "Bienvenue chez L&F RAZA !",
+    html: emailTemplate({
+      title: "Bienvenue chez L&F RAZA",
+      content,
+    }),
+  });
+};
+
+// ==========================================
+// 6. DEMANDE D'AVIS CLIENT
+// ==========================================
 
 export const sendReviewEmail = async (order) => {
+  if (!order?.email) {
+    throw new Error("Email client manquant pour l'avis.");
+  }
+
+  if (!order?.review_token || !SITE_URL) {
+    throw new Error(
+      "Token d'avis ou SITE_URL manquant."
+    );
+  }
+
+  const reviewUrl =
+    `${SITE_URL}/review/${encodeURIComponent(
+      order.review_token
+    )}`;
+
+  const content = `
+    <p>Bonjour,</p>
+
+    <p>
+      Merci encore d'avoir choisi L&F RAZA !
+    </p>
+
+    <p>
+      Nous espérons que votre commande
+      vous a apporté entière satisfaction.
+    </p>
+
+    <p>
+      Votre avis nous aiderait beaucoup
+      à faire connaître nos produits
+      et à améliorer notre boutique.
+    </p>
+
+    ${emailButton("Donner mon avis", reviewUrl)}
+
+    <p>
+      Cela ne prend que quelques instants.
+      Merci pour votre soutien !
+    </p>
+
+    <p>
+      À bientôt,<br />
+      <strong>L'équipe L&F RAZA</strong>
+    </p>
+  `;
+
   await transporter.sendMail({
-    from: `"L&F RAZA" <${process.env.MAIL_USER}>`,
+    from: FROM,
     to: order.email,
-    subject: `"Laissez nous un avis sur votre commande`,
-    html: `
-      <h2>Merci pour votre commande !</h2>
+    subject: "Votre avis compte pour nous - L&F RAZA",
+    html: emailTemplate({
+      title: "Votre avis nous intéresse !",
+      content,
+    }),
+  });
+};
 
-      <p>Nous espérons que vous êtes satisfait de votre achat.</p>
+// ==========================================
+// 7. RÉTRACTATION
+// ==========================================
 
-      <p>
-        <a href="https://ton-site.fr/review/${review.review_token}">
-          Donner mon avis
-        </a>
-      </p>
-    `,
+export const sendRetractationEmail = async (retractation) => {
+  const {
+    id,
+    created_at,
+    order_reference,
+    customer_name,
+    customer_email,
+    products,
+  } = retractation;
+
+  const receivedAt = formatDate(created_at);
+
+  // EMAIL CLIENT
+
+  const clientContent = `
+    <p>
+      Bonjour ${display(customer_name)},
+    </p>
+
+    <p>
+      Nous vous confirmons avoir reçu
+      votre déclaration de rétractation.
+    </p>
+
+    <div style="
+      padding:20px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-radius:10px;
+    ">
+
+      <h2 style="
+        margin:0 0 16px;
+        color:#74402d;
+        font-size:18px;
+      ">
+        Récapitulatif de votre demande
+      </h2>
+
+      ${emailDetails([
+        ["Référence de la demande", id],
+        ["Date de réception", receivedAt],
+        ["Commande", order_reference],
+        ["Produits concernés", products],
+      ])}
+
+    </div>
+
+    <p>
+      Votre déclaration a bien été enregistrée.
+      Nous examinerons votre demande
+      conformément aux dispositions légales
+      applicables.
+    </p>
+
+    <p>
+      Cet accusé de réception confirme
+      la réception de votre déclaration.
+      Il ne constitue pas une confirmation
+      de remboursement.
+    </p>
+
+    <p>
+      Cordialement,<br />
+      <strong>L'équipe L&F RAZA</strong>
+    </p>
+  `;
+
+  // EMAIL ADMIN
+
+  const adminContent = `
+    <p>
+      Une nouvelle déclaration
+      de rétractation a été reçue.
+    </p>
+
+    <div style="
+      padding:20px;
+      margin:24px 0;
+      background-color:#f3e7d8;
+      border-radius:10px;
+    ">
+
+      ${emailDetails([
+        ["Référence", id],
+        ["Date", receivedAt],
+        ["Commande", order_reference],
+        ["Client", customer_name],
+        ["Email", customer_email],
+        ["Produits", products],
+      ])}
+
+    </div>
+
+    <p>
+      Consulte la table
+      <strong>retractations</strong>
+      dans Supabase pour examiner
+      et traiter cette déclaration.
+    </p>
+  `;
+
+  await transporter.sendMail({
+    from: FROM,
+    to: customer_email,
+    subject: "Accusé de réception de votre rétractation - L&F RAZA",
+    html: emailTemplate({
+      title: "Votre déclaration a été reçue",
+      content: clientContent,
+    }),
+  });
+
+  await transporter.sendMail({
+    from: FROM,
+    to: ADMIN_EMAIL,
+    subject: `Nouvelle rétractation - ${order_reference}`,
+    html: emailTemplate({
+      title: "Nouvelle demande de rétractation",
+      content: adminContent,
+    }),
   });
 };

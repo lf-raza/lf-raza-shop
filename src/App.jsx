@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
+import CookieBanner from "./Pages/Legal/CookieBanner";
+import Tracking from "./Components/Tracking";
 import AppRoutes from "./AppRoutes";
 import {supabase} from "./lib/supabaseClient";
 
@@ -218,7 +220,8 @@ function App() {
         session={session}
       />
 
-      
+      <Tracking />
+   
       <main className="app-main">
         <AppRoutes 
           addToCart={addToCart}
@@ -243,6 +246,9 @@ function App() {
 
 
       <Footer />
+
+      <CookieBanner />
+      
     </div>
   );
 }

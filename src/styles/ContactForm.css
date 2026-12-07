@@ -1,6 +1,313 @@
+
+/* ==========================================
+   VERSION ORDINATEUR
+========================================== */
+
 .ContactForm {
   width: 100%;
-  min-height: 70vh;
-  padding: 40px 20px;
+  min-height: 100vh;
   box-sizing: border-box;
+
+  padding: 150px 40px 90px;
+
+  background-color: #d9c7b2;
+  color: #5a3528;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* TITRE */
+
+.ContactForm h1 {
+  margin: 0 0 55px;
+
+  font-family: "LimelightCustom", serif;
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+  text-align: center;
+  color: #74402d;
+}
+
+/* CONTENEUR FORMULAIRE */
+
+.ContactForm form {
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 45px 50px;
+
+  background-color: #ead8bf;
+  border: 1px solid rgba(116, 64, 45, 0.18);
+  border-radius: 16px;
+
+  box-shadow: 0 12px 30px rgba(70, 45, 35, 0.10);
+}
+
+/* LABELS */
+
+.ContactForm label {
+  margin-top: 12px;
+
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+
+  color: #5a3528;
+}
+
+/* CHAMPS INPUT ET TEXTAREA */
+
+.ContactForm input,
+.ContactForm textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 12px 16px;
+
+  background-color: #fff8ec;
+  border: 1px solid #c9aa90;
+  border-radius: 8px;
+
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 16px;
+  color: #3a2415;
+
+  outline: none;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+/* CHAMPS INPUT */
+
+.ContactForm input {
+  height: 48px;
+}
+
+/* CHAMP MESSAGE TEXTAREA */
+
+.ContactForm textarea {
+  min-height: 130px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* PLACEHOLDERS */
+
+.ContactForm input::placeholder,
+.ContactForm textarea::placeholder {
+  color: #a58a76;
+  opacity: 1;
+}
+
+/* CHAMP SÉLECTIONNÉ */
+
+.ContactForm input:focus,
+.ContactForm textarea:focus {
+  border-color: #74402d;
+  box-shadow: 0 0 0 3px rgba(116, 64, 45, 0.12);
+}
+
+/* BOUTON ENVOYER */
+
+.ContactForm button {
+  width: 100%;
+  min-height: 50px;
+
+  margin-top: 25px;
+  padding: 14px 20px;
+
+  background-color: #74402d;
+  color: #fff8ec;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.ContactForm button:hover {
+  background-color: #5a2f21;
+  transform: translateY(-2px);
+}
+
+.ContactForm button:active {
+  transform: translateY(0);
+}
+
+.ContactForm button:focus-visible {
+  outline: 3px solid #b2855c;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   VERSION TABLETTE
+   De 769px à 1024px
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .ContactForm {
+    padding: 130px 35px 70px;
+  }
+
+  /* TITRE */
+
+  .ContactForm h1 {
+    font-size: 48px;
+    margin-bottom: 40px;
+  }
+
+  /* FORMULAIRE */
+
+  .ContactForm form {
+    max-width: 600px;
+    padding: 35px 40px;
+  }
+
+  /* LABELS */
+
+  .ContactForm label {
+    font-size: 15px;
+  }
+
+  /* INPUTS */
+
+  .ContactForm input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  /* TEXTAREA */
+
+  .ContactForm textarea {
+    min-height: 120px;
+    font-size: 16px;
+  }
+
+  /* BOUTON */
+
+  .ContactForm button {
+    min-height: 48px;
+  }
+
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   Jusqu'à 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+  /* SECTION PRINCIPALE */
+
+  .ContactForm {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 30px 16px 50px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* TITRE */
+
+  .ContactForm h1 {
+    margin: 0 0 30px;
+
+    font-size: clamp(25px, 7vw, 36px);
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  /* FORMULAIRE */
+
+  .ContactForm form {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    border-radius: 12px;
+  }
+
+  /* LABELS */
+
+  .ContactForm label {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  /* INPUTS */
+
+  .ContactForm input {
+    width: 100%;
+    height: 46px;
+
+    padding: 10px 12px;
+
+    font-size: 16px;
+    border-radius: 6px;
+  }
+
+  /* TEXTAREA */
+
+  .ContactForm textarea {
+    width: 100%;
+    min-height: 120px;
+
+    padding: 12px;
+
+    font-size: 16px;
+    line-height: 1.5;
+    border-radius: 6px;
+
+    resize: vertical;
+  }
+
+  /* BOUTON */
+
+  .ContactForm button {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 20px;
+
+    font-size: 15px;
+    border-radius: 6px;
+  }
+
 }

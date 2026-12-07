@@ -5,10 +5,17 @@ import Stripe from "stripe";
 import stripeRoute from "./Routes/stripeRoute.js";
 import webhookRoute from "./Routes/webhookRoute.js";
 import contactFormRoute from "./Routes/contactFormRoute.js";
-import signUpFormRoute from "./Routes/signUpFormRoute.js";
+//import signUpFormRoute from "./Routes/signUpFormRoute.js";
+import welcomeEmailsCron from "./Routes/welcomeEmailsCron.js";
 import sendReviewRoute from "./Routes/sendReviewRoute.js";
 import reviewRoute from "./Routes/reviewRoute.js";
 import promoRoute from "./Routes/promoRoute.js";
+import retractationRoute from "./Routes/retractationRoute.js";
+import retryOrderEmailsRouter from "./Routes/retryOrderEmails.js";
+import accountDeleteRequest from "./Routes/accountDeleteRequest.js";
+import accountDeletionCron from "./Routes/accountDeletionCron.js";
+import invoiceRoute from "./Routes/invoiceRoute.js";
+
 
 
 
@@ -25,14 +32,25 @@ app.use(express.json());
 
 app.use("/api/stripe", stripeRoute);
 
+app.use("/invoices", invoiceRoute);
+
 app.use("/api/contactForm", contactFormRoute);
 
-app.use("/api/signUpForm", signUpFormRoute);
+//app.use("/api/signUpForm", signUpFormRoute);
+app.use("/api/cron/welcome-emails", welcomeEmailsCron);
 
 app.use("/api/sendReview", sendReviewRoute);
 app.use("/api/reviewRoute", reviewRoute);
 
 app.use("/api/promo", promoRoute);
+
+app.use("/api/retractation", retractationRoute);
+
+app.use("/api/cron/retry-order-emails", retryOrderEmailsRouter);
+
+app.use("/api/account/delete-request", accountDeleteRequest);
+
+app.use("/api/cron/account-deletion", accountDeletionCron);
 
 app.listen(4242, () => {
      console.log("serveur stripe lancé sur http://localhost:4242");

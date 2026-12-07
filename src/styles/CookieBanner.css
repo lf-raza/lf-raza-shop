@@ -1,0 +1,200 @@
+
+/* ==========================================
+   VERSION ORDINATEUR
+========================================== */
+
+.CookieBanner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  width: calc(100% - 40px);
+  max-width: 850px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  padding: 25px;
+  background-color: #fffaf3;
+  border: 1px solid #c9a985;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(75, 46, 20, 0.18);
+}
+
+.CookieBanner_content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.CookieBanner h2 {
+  margin: 0;
+  font-family: "JosefinSans", sans-serif;
+  font-size: 23px;
+  color: #74402d;
+}
+
+.CookieBanner p {
+  margin: 0;
+  font-family: "JosefinSans", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5a3528;
+}
+
+.CookieBanner a {
+  color: #74402d;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.CookieBanner_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.CookieBanner button {
+  flex: 1;
+  min-width: 140px;
+  padding: 13px 16px;
+
+  border-radius: 10px;
+  border: 1px solid #6a3f2b;
+
+  font-family: "JosefinSans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.CookieBanner_accept,
+.CookieBanner_save {
+  background-color: #6a3f2b;
+  color: #fffaf3;
+}
+
+.CookieBanner_refuse {
+  background-color: #fffaf3;
+  color: #6a3f2b;
+}
+
+.CookieBanner_customize {
+  background-color: #ead8bf;
+  color: #5a3528;
+}
+
+.CookieBanner button:hover {
+  opacity: 0.85;
+}
+
+.CookieBanner button:focus-visible,
+.CookieBanner a:focus-visible {
+  outline: 2px solid #74402d;
+  outline-offset: 3px;
+}
+
+/* PERSONNALISATION */
+
+.CookieBanner_settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 18px;
+  background-color: #f3e7d8;
+  border-radius: 10px;
+}
+
+.CookieBanner_option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.CookieBanner_option > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.CookieBanner_option h3 {
+  margin: 0 0 6px;
+  font-family: "JosefinSans", sans-serif;
+  font-size: 16px;
+  color: #74402d;
+}
+
+.CookieBanner_option p {
+  font-size: 14px;
+}
+
+.CookieBanner_option span {
+  font-size: 13px;
+  color: #795341;
+  white-space: nowrap;
+}
+
+.CookieBanner_option input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #74402d;
+  cursor: pointer;
+}
+
+.CookieBanner_save {
+  width: 100%;
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .CookieBanner {
+    bottom: 12px;
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .CookieBanner h2 {
+    font-size: 20px;
+  }
+
+  .CookieBanner p {
+    font-size: 14px;
+  }
+
+  .CookieBanner_actions {
+    flex-direction: column;
+  }
+
+  .CookieBanner button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .CookieBanner_option {
+    gap: 12px;
+  }
+
+  .CookieBanner_option h3 {
+    font-size: 15px;
+  }
+
+  .CookieBanner_option p {
+    font-size: 13px;
+  }
+
+  .CookieBanner_option span {
+    font-size: 12px;
+  }
+
+}

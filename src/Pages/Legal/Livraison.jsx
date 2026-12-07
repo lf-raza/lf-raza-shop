@@ -13,14 +13,51 @@ export default function Livraison() {
 
         <div className="livraison-block">
           <h2>Zones de livraison</h2>
+          
           <p>
-            Les commandes sont expédiées en France métropolitaine.
+            Les produits éligibles à l'expédition,
+            notamment la vanille et les articles artisanaux,
+            sont livrés en France métropolitaine.
           </p>
+          
           <p>
             Pour toute demande de livraison vers une autre zone, vous pouvez nous
             contacter avant de passer commande.
           </p>
         </div>
+
+
+        <div className="livraison-block">
+          <h2>Retrait et livraison des produits traiteur</h2>
+
+          <p>
+            Les produits traiteur proposés par L&F RAZA,
+            notamment les nems et les samoussas,
+            sont disponibles uniquement en retrait
+            à domicile, sur rendez-vous.
+          </p>
+
+          <p>
+            L'adresse et les modalités de retrait
+            sont communiquées au client lors
+            de la confirmation de sa commande.
+          </p>
+
+          <p>
+            Pour les commandes destinées à des événements,
+            une livraison peut être organisée directement
+            par L&F RAZA, sur demande préalable
+            et après validation des modalités
+            de livraison.
+          </p>
+
+          <p>
+            Les produits traiteur ne sont pas expédiés
+            par transporteur postal ou service
+            de livraison de colis.
+          </p>
+        </div>
+
 
         <div className="livraison-block">
           <h2>Délais de préparation</h2>
@@ -50,20 +87,22 @@ export default function Livraison() {
             Les frais de livraison sont indiqués dans le panier avant la validation
             définitive de la commande.
           </p>
-          <p>
-            La livraison est offerte à partir de 30 € d’achat.
-          </p>
         </div>
 
         <div className="livraison-block">
           <h2>Adresse de livraison</h2>
+
           <p>
-            Le client est responsable de l’exactitude des informations de livraison
-            fournies lors de la commande.
+            Le client est invité à vérifier l'exactitude
+            de son adresse de livraison avant de confirmer
+            sa commande.
           </p>
+
           <p>
-            En cas d’erreur dans l’adresse indiquée, L&F RAZA ne pourra être tenue
-            responsable d’un retard ou d’une impossibilité de livraison.
+            En cas d'erreur dans les informations transmises,
+            le client est invité à contacter rapidement
+            L&F RAZA afin de rechercher une solution adaptée,
+            sans préjudice de ses droits légaux.
           </p>
         </div>
 

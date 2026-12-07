@@ -1,111 +1,308 @@
+
+/* ==========================================
+   PRODUCT PAGE - L&F RAZA
+========================================== */
+
 .product-page {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 120px;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    box-sizing: border-box;
 
-  padding: 40px 700px 40px 120px;
-  background-color: #d9c9b7;
-  color: #6a3f2b;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
-  min-height: auto;
+    align-items: center;
+    column-gap: clamp(40px, 6vw, 120px);
+
+    padding:
+        clamp(40px, 5vw, 80px)
+        clamp(30px, 6vw, 120px);
+
+    background-color: #d9c9b7;
+    color: #6a3f2b;
 }
 
-/* LEFT */
+/* ==========================================
+   PARTIE GAUCHE - TITRE ET IMAGE
+========================================== */
 
 .product-page_left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    gap: clamp(20px, 3vw, 40px);
 }
+
+/* TITRE */
 
 .product-page_left h1 {
-  margin-bottom: 40px;
+    width: 100%;
+    max-width: 650px;
 
-  text-align: center;
-  text-transform: uppercase;
+    margin: 0;
 
-  font-size: 64px;
-  line-height: 0.9;
+    text-align: center;
+    text-transform: uppercase;
 
-  color: #6a3f2b;
+    font-size: clamp(30px, 3.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+
+    color: #6a3f2b;
+
+    overflow-wrap: anywhere;
 }
+
+/* IMAGE PRODUIT */
 
 .product-page_img {
-  width: 340px;
-  height: 520px;
+    display: block;
 
-  object-fit: cover;
+    width: min(100%, 380px);
+    height: auto;
+    aspect-ratio: 3 / 4;
 
-  border-radius: 45% 55% 45% 55% / 35% 45% 55% 65%;
+    object-fit: cover;
+
+    border-radius:
+        45% 55% 45% 55% /
+        35% 45% 55% 65%;
 }
 
-/* RIGHT */
+/* ==========================================
+   PARTIE DROITE - INFORMATIONS
+========================================== */
 
 .product-page_right {
-  position: relative;
-  width: 800px;
-  max-width: 1000px;
-  top: -20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 650px;
+
+    gap: 24px;
 }
+
+/* ==========================================
+   PRIX ET QUANTITÉ
+========================================== */
 
 .product-page_right-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 8px 14px;
+
+    width: 100%;
 }
+
+/* PRIX */
 
 .product-page_right h2 {
-  margin-bottom: 30px;
-  font-size: 58px;
-  font-weight: 700;
-  color: #6a3f2b;
+    margin: 0;
+
+    font-size: clamp(30px, 3.2vw, 58px);
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: #6a3f2b;
 }
+
+/* DESCRIPTION QUANTITÉ */
 
 .product-page_right span {
-  font-size: 45px;
-  color: #7b523d;
-  position: relative;
-  top: 7px;
+    position: static;
+
+    font-size: clamp(16px, 1.8vw, 28px);
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #7b523d;
 }
 
-.product-page_right h3 {
-  font-size: 26px;
-  line-height: 1.3;
-  font-weight: 400;
-  color:  #7b523d;
-  position: relative;
-  bottom: 14px;
+/* ==========================================
+   DESCRIPTION DU PRODUIT
+========================================== */
+
+.product-page_description {
+    width: 100%;
+    margin: 0;
+
+    font-size: clamp(17px, 1.5vw, 24px);
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: #7b523d;
+    overflow-wrap: anywhere;
 }
 
-.product-page_right h3 strong {
-  font-weight: 800;
-  color: #4a2415;
+.product-page_description strong {
+    font-weight: 800;
+    color: #4a2415;
 }
 
-/* BUTTON */
+/* ==========================================
+   BOUTON AJOUTER AU PANIER
+========================================== */
 
 .product-page_right button {
-  margin-top: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-  padding: 18px 34px;
+    min-height: 52px;
 
-  background-color: #a17a60;
-  color: white;
+    margin: 12px 0 0;
+    padding: 15px 30px;
 
-  border: none;
-  border-radius: 14px;
+    border: none;
+    border-radius: 12px;
 
-  font-size: 20px;
-  font-weight: 700;
+    background-color: #a17a60;
+    color: #ffffff;
 
-  cursor: pointer;
+    font: inherit;
+    font-size: clamp(15px, 1.2vw, 19px);
+    font-weight: 700;
 
-  transition: 0.2s ease;
-  display: block;
-  margin: 40px auto 0;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .product-page_right button:hover {
-  background-color: #7b523d;
+    background-color: #7b523d;
+    transform: translateY(-2px);
+}
+
+.product-page_right button:active {
+    transform: translateY(0);
+}
+
+.product-page_right button:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+.product-page_right button.product-page_outOfStockButton,
+.product-page_right button.product-page_outOfStockButton:hover {
+    background-color: #e7e2dc;
+    color: #756e68;
+    cursor: not-allowed;
+    opacity: 1;
+    transform: none;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE - MAX 768 PX
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* PAGE */
+
+    .product-page {
+        min-height: auto;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 30px;
+
+        padding: 30px 18px 50px;
+    }
+
+    /* ======================================
+       PARTIE GAUCHE
+    ====================================== */
+
+    .product-page_left {
+        width: 100%;
+        gap: 24px;
+    }
+
+    /* TITRE */
+
+    .product-page_left h1 {
+        max-width: 100%;
+
+        font-size: clamp(25px, 6vw, 38px);
+        line-height: 1.15;
+    }
+
+    /* IMAGE */
+
+    .product-page_img {
+        width: min(75%, 320px);
+        aspect-ratio: 3 / 4;
+
+        object-fit: cover;
+    }
+
+    /* ======================================
+       PARTIE DROITE
+    ====================================== */
+
+    .product-page_right {
+        width: 100%;
+        max-width: 480px;
+
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* PRIX ET QUANTITÉ */
+
+    .product-page_right-row {
+        justify-content: center;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    .product-page_right h2 {
+        font-size: clamp(28px, 7vw, 40px);
+    }
+
+    .product-page_right span {
+        font-size: clamp(15px, 4vw, 20px);
+    }
+
+    /* DESCRIPTION */
+
+    .product-page_description {
+        font-size: clamp(15px, 4vw, 18px);
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    /* BOUTON */
+
+    .product-page_right button {
+        width: min(100%, 350px);
+        min-height: 48px;
+
+        margin-top: 10px;
+        padding: 14px 20px;
+
+        font-size: 16px;
+        border-radius: 10px;
+    }
+
+    /* Pas de déplacement au survol tactile */
+
+    .product-page_right button:hover {
+        transform: none;
+    }
 }

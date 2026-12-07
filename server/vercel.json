@@ -3,6 +3,19 @@
         {
             "path": "/api/sendReview",
             "schedule": "0 8 * * *"
+        },
+        {
+        "path": "/api/cron/retry-order-emails",
+        "schedule": "0 8 * * *"
+        },
+        {
+        "path": "/api/cron/account-deletion",
+        "schedule": "0 3 * * *"
+        },
+        {
+        "path": "/api/cron/welcome-emails",
+        "schedule": "/5 * * * *"
         }
     ]
 }
+

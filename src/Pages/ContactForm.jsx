@@ -104,13 +104,13 @@ function ContactForm() {
           />
 
           <label htmlFor="message">Message</label>
-          <input 
+          <textarea
             id="message"
-            type="text" 
             name="message"
             value={formData.message}
             onChange={handleChange}
             placeholder="Votre message"
+            rows={5}
             required
           />
 

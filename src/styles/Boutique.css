@@ -1,152 +1,436 @@
+/* ==========================================
+   BOUTIQUE L&F RAZA — VERSION ORDINATEUR
+   3 PRODUITS PAR LIGNE
+========================================== */
+
+/* SECTION PRINCIPALE */
+
 .Boutique {
-  padding-left: 8%;
-  padding-right: 8%;
-  padding-bottom: 350px;
-  padding-top: 120px;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
 
-  background-color: #d9c7b2;
-  color: #4b241b;
+    padding:
+        clamp(50px, 5vw, 100px)
+        clamp(20px, 5vw, 90px)
+        clamp(80px, 8vw, 150px);
 
-  min-height: 100vh;
+    background-color: #d9c7b2;
+    color: #4b241b;
 }
 
-/* Titre principal BOUTIQUE */
+/* TITRE PRINCIPAL BOUTIQUE */
 
 .Boutique h1 {
-  font-size: 130px;
-  margin-bottom: 180px;
-  margin-top: 8px;
-  
-  letter-spacing: 10px;
-  color: #4b241b;
-  text-align: center;
-  text-transform: uppercase;
+    margin: 0 0 clamp(60px, 7vw, 130px);
 
-  font-family: "LimelightCustom", serif !important;
-  font-weight: 900;
+    font-family: "LimelightCustom", serif;
+    font-size: clamp(60px, 6vw, 110px);
+    font-weight: 900;
+    line-height: 1.15;
+
+    letter-spacing: clamp(3px, 0.5vw, 10px);
+
+    text-align: center;
+    text-transform: uppercase;
+    color: #4b241b;
 }
 
-/* Bloc complet d'une catégorie */
+/* BLOC COMPLET D'UNE CATÉGORIE */
 
 .Boutique_category {
-  max-width: 1200px;
-  margin: 0 auto 0px;
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto clamp(70px, 7vw, 130px);
 }
 
-/* Traits au-dessus et en-dessous du titre */
+/* PAS D'ESPACE SUPPLÉMENTAIRE
+   APRÈS LA DERNIÈRE CATÉGORIE */
+
+.Boutique_category:last-child {
+    margin-bottom: 0;
+}
+
+/* TRAITS AUTOUR DES TITRES */
 
 .Boutique_category-line {
-  width: 400px;
-  max-width: 70%;
-  height: 1px;
+    width: clamp(180px, 30vw, 400px);
+    max-width: 70%;
+    height: 1px;
 
-  margin: 0 auto 22px;
+    margin: 0 auto clamp(15px, 2vw, 22px);
 
-  border-top: 1px dotted #8b6a55;
+    border-top: 1px dotted #8b6a55;
+    box-sizing: border-box;
 }
 
-/* Titre VANILLE / SACS / HUILE ESSENTIELLE / MAISON */
+/* TITRE DES CATÉGORIES */
 
 .Boutique_category h2 {
-  text-align: center;
+    margin: 0;
 
-  font-size: clamp(3rem, 5vw, 5rem);
-  color: #74402d;
+    font-family: "LimelightCustom", serif;
+    font-size: clamp(32px, 4vw, 65px);
+    font-weight: 900;
+    line-height: 1.2;
 
-  margin: 0;
+    letter-spacing: 1px;
 
-  letter-spacing: 1px;
-  text-transform: uppercase;
+    text-align: center;
+    text-transform: uppercase;
+    color: #74402d;
 
-  font-family: "LimelightCustom", serif !important;
-  font-weight: 900;
-  line-height: 1;
+    overflow-wrap: break-word;
 }
 
-/* Le deuxième trait après le titre */
+/* DEUXIÈME TRAIT APRÈS LE TITRE */
 
 .Boutique_category h2 + .Boutique_category-line {
-  margin-top: 20px;
-  margin-bottom: 130px;
+    margin-top: clamp(15px, 2vw, 20px);
+    margin-bottom: clamp(35px, 4vw, 60px);
 }
 
-/* Zone produits */
+/* GRILLE DES PRODUITS */
 
 .Boutique_products {
-  display: grid;
-  grid-template-columns: repeat(2, 290px);
+    display: grid;
 
-  row-gap: 90px;
-  column-gap: 120px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-  justify-content: start;
-  align-items: start;
-}
+    column-gap: clamp(20px, 3vw, 55px);
+    row-gap: clamp(45px, 5vw, 90px);
 
-/* Quand il n'y a qu'un seul produit dans une catégorie */
-
-.Boutique_products:has(> :only-child) {
-  grid-template-columns: 280px;
-}
-
-/* Exceptions par catégorie venant de product.slug */
-
-.Boutique_category_vanille {
-  margin-bottom: 150px;
-}
-
-.Boutique_category_rafia {
-  margin-bottom: 150px;
-}
-
-.Boutique_category_cabas {
-  margin-bottom: 150px;
-}
-
-.Boutique_category_huile {
-  margin-bottom: 150px;
-}
-
-/* Responsive tablette */
-
-@media (max-width: 900px) {
-  .Boutique {
-    padding-left: 6%;
-    padding-right: 6%;
-    padding-top: 100px;
-  }
-
-  .Boutique_products {
-    grid-template-columns: repeat(2, minmax(180px, 240px));
-    column-gap: 50px;
-    row-gap: 70px;
-  }
-
-  .Boutique_category h2 {
-    font-size: clamp(2.5rem, 7vw, 4rem);
-  }
-}
-
-/* Responsive mobile */
-
-@media (max-width: 600px) {
-  .Boutique {
-    padding-left: 24px;
-    padding-right: 24px;
-    padding-top: 90px;
-  }
-
-  .Boutique_products {
-    grid-template-columns: 1fr;
+    align-items: start;
     justify-items: center;
-    gap: 60px;
-  }
 
-  .Boutique_category {
-    margin-bottom: 120px;
-  }
+    width: 100%;
+    max-width: 1100px;
 
-  .Boutique_category-line {
-    width: 220px;
-  }
+    margin: 0 auto;
+}
+
+/* CARTES PRODUITS */
+
+.Boutique_products > .ProductCard {
+    width: 100%;
+    max-width: 290px;
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+/* CONTENEUR IMAGE */
+
+.Boutique_products .ProductCard_imgContainer {
+    max-width: 100%;
+}
+
+/* UN SEUL PRODUIT :
+   CENTRÉ DANS LA GRILLE */
+
+.Boutique_products > .ProductCard:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* INFORMATIONS SERVICE TRAITEUR */
+
+.Boutique_traiteur-info {
+    width: 100%;
+    max-width: 850px;
+    box-sizing: border-box;
+
+    margin: 0 auto clamp(30px, 4vw, 55px);
+    padding: clamp(20px, 2.5vw, 32px);
+
+    background-color: #f5ecdf;
+    border: 1px solid #d5bda3;
+    border-radius: 16px;
+
+    color: #5a3528;
+}
+
+.Boutique_traiteur-info h3 {
+    margin: 0 0 15px;
+    font-size: clamp(19px, 1.7vw, 25px);
+    color: #74402d;
+}
+
+.Boutique_traiteur-info p {
+    margin: 0 0 12px;
+    font-size: clamp(15px, 1.1vw, 17px);
+    line-height: 1.6;
+}
+
+.Boutique_traiteur-info p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   VERSION TABLETTE
+   DE 769px À 1024px
+   2 PRODUITS PAR LIGNE
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* SECTION PRINCIPALE */
+
+    .Boutique {
+        padding:
+            clamp(40px, 5vw, 65px)
+            clamp(20px, 4vw, 45px)
+            clamp(70px, 8vw, 110px);
+    }
+
+    /* TITRE PRINCIPAL */
+
+    .Boutique h1 {
+        font-size: clamp(55px, 7vw, 80px);
+        letter-spacing: clamp(2px, 0.4vw, 6px);
+
+        margin-bottom: clamp(50px, 6vw, 80px);
+    }
+
+    /* ESPACEMENT CATÉGORIES */
+
+    .Boutique_category {
+        margin-bottom: clamp(60px, 7vw, 100px);
+    }
+
+    .Boutique_category:last-child {
+        margin-bottom: 0;
+    }
+
+    /* TITRE CATÉGORIES */
+
+    .Boutique_category h2 {
+        font-size: clamp(35px, 4.5vw, 50px);
+    }
+
+    /* GRILLE PRODUITS */
+
+    .Boutique_products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        column-gap: clamp(20px, 4vw, 50px);
+        row-gap: clamp(45px, 6vw, 70px);
+
+        max-width: 700px;
+    }
+
+    /* CARTES */
+
+    .Boutique_products > .ProductCard {
+        width: 100%;
+        max-width: 290px;
+    }
+
+    /* ==========================================
+      CENTRAGE PRODUCTCARD — TABLETTE
+    ========================================== */
+
+    /* CARTE PRODUIT */
+
+    .Boutique_products > .ProductCard {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 100%;
+        max-width: 290px;
+        min-width: 0;
+
+        text-align: center;
+    }
+
+    /* TITRE PRODUIT */
+
+    .Boutique_products .ProductCard h3 {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        margin: 0 0 clamp(15px, 2vw, 22px);
+        padding: 0;
+
+        border-left: none;
+
+        text-align: center;
+        font-size: clamp(18px, 2.2vw, 22px);
+    }
+
+    /* IMAGE */
+
+    .Boutique_products .ProductCard_imgContainer {
+        width: min(100%, 240px);
+        height: auto;
+        aspect-ratio: 6 / 5;
+
+        margin: 0 auto clamp(10px, 1.5vw, 15px);
+    }
+
+    .Boutique_products .ProductCard_img {
+        display: block;
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+    }
+
+    /* DESCRIPTION ET PRIX */
+
+    .Boutique_products .ProductCard_description,
+    .Boutique_products .ProductCard_price {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* BOUTON + LIEN */
+
+    .Boutique_products .ProductCard_actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 100%;
+        gap: clamp(6px, 1vw, 10px);
+    }
+
+    .Boutique_products .ProductCard_actions button {
+        margin-right: 0;
+        transform: none;
+    }
+
+    .Boutique_products .ProductCard_actions .ProductCard_produit {
+        transform: none;
+    }
+
+    /* CENTRAGE DU LIEN CONTENANT LE TITRE */
+
+    .Boutique_products .ProductCard > .ProductCard_produit {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   JUSQU'À 768px
+   1 PRODUIT PAR LIGNE
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* SECTION PRINCIPALE */
+
+    .Boutique {
+        width: 100%;
+
+        padding:
+            clamp(20px, 5vw, 35px)
+            clamp(16px, 5vw, 25px)
+            clamp(50px, 10vw, 80px);
+    }
+
+    /* TITRE PRINCIPAL */
+
+    .Boutique h1 {
+        margin: 0 0 clamp(35px, 8vw, 60px);
+
+        font-size: clamp(36px, 9vw, 60px);
+        line-height: 1.2;
+
+        letter-spacing: clamp(1px, 0.5vw, 3px);
+
+        text-align: center;
+    }
+
+    /* BLOCS CATÉGORIES */
+
+    .Boutique_category {
+        width: 100%;
+
+        margin-bottom: clamp(55px, 12vw, 90px);
+    }
+
+    .Boutique_category:last-child {
+        margin-bottom: 0;
+    }
+
+    /* TRAITS */
+
+    .Boutique_category-line {
+        width: min(60%, 220px);
+
+        margin-bottom: 15px;
+    }
+
+    /* TITRES CATÉGORIES */
+
+    .Boutique_category h2 {
+        font-size: clamp(25px, 6.5vw, 38px);
+        line-height: 1.25;
+
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    /* DEUXIÈME TRAIT */
+
+    .Boutique_category h2 + .Boutique_category-line {
+        margin-top: 15px;
+        margin-bottom: clamp(25px, 7vw, 40px);
+    }
+
+    /* GRILLE PRODUITS */
+
+    .Boutique_products {
+        grid-template-columns: minmax(0, 1fr);
+
+        justify-items: center;
+        align-items: start;
+
+        width: 100%;
+        max-width: 430px;
+
+        margin: 0 auto;
+
+        gap: clamp(35px, 8vw, 60px);
+    }
+
+    /* CARTES PRODUITS */
+
+    .Boutique_products > .ProductCard {
+        width: 100%;
+        max-width: 330px;
+
+        margin: 0 auto;
+    }
+
+    /* UN PRODUIT SEUL */
+
+    .Boutique_products > .ProductCard:only-child {
+        grid-column: 1;
+    }
+
+    .Boutique_traiteur-info {
+        padding: 18px 16px;
+        margin-bottom: 30px;
+    }
+
+    .Boutique_traiteur-info h3 {
+        font-size: clamp(18px, 5vw, 22px);
+    }
+
+    .Boutique_traiteur-info p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
 }

@@ -1,31 +1,43 @@
 
+import "../styles/OrderItemsCard.css";
 
-function OrderItemsCard({orderItems}) {
+function OrderItemsCard({ orderItems }) {
+
     return (
         <div className="OrderItemsCard">
-            <table className="orderItems">
-                <thead>
-                    <tr>
-                        <th>Nom item</th>
-                        <th>quantité</th>
-                        <th>Prix</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {orderItems
-                        .filter((item) => order.id === item.order_id )
-                        .map((item) => (
-                        <tr key = {item.id} className="orderItemsUnit">
-                            <td>{item.products?.name}</td>
-                            <td>{item.quantity}</td>
-                            <td>{item.unit_price} €</td>
-                        </tr>
-                        ))
-                    }
-                </tbody>
-            </table>
+
+            <p className="OrderItemsCard_title">
+                Produits commandés
+            </p>
+
+            {orderItems.map((item) => (
+
+                <div
+                    key={item.id}
+                    className="OrderItemsCard_item"
+                >
+
+                    <div className="OrderItemsCard_header">
+
+                        <span className="OrderItemsCard_name">
+                            {item.products?.name}
+                        </span>
+
+                        <span className="OrderItemsCard_price">
+                            {Number(item.unit_price).toFixed(2)} €
+                        </span>
+
+                    </div>
+
+                    <p className="OrderItemsCard_quantity">
+                        Quantité : {item.quantity}
+                    </p>
+
+                </div>
+            ))}
+
         </div>
-    )
+    );
 }
 
 export default OrderItemsCard;

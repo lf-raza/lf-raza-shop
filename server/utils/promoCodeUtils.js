@@ -10,7 +10,7 @@ export const checkPromoCode = async ({code, cartTotal}) => {
         }
     }
 
-    const cleanCode = code.trim().tuUpperCase();
+    const cleanCode = code.trim().toUpperCase();
 
     const {data : promo, error} = await supabase 
         .from("promo_codes")
@@ -44,7 +44,7 @@ export const checkPromoCode = async ({code, cartTotal}) => {
         }
     }
 
-    if (promo.ends_at && new Date(promo.ends_at) < now) {
+    if (promo.end_at && new Date(promo.end_at) < now) {
         return {
             isValid: false,
             discountAmount: 0,
@@ -79,6 +79,7 @@ export const checkPromoCode = async ({code, cartTotal}) => {
     }
 
     discountAmount = Math.min(discountAmount, cartTotal);
+    discountAmount = Math.round(discountAmount * 100) / 100;
 
     return {
         isValid: true,

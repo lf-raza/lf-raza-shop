@@ -1,184 +1,458 @@
+
+/* ==========================================
+   ADMIN PAGE - L&F RAZA
+========================================== */
+
 .AdminPage {
-  min-height: 100vh;
-  padding: 50px 60px;
-  background-color: #e4d2bd;
-  color: #2f1b0c;
-  font-family: inherit;
+    min-height: 100vh;
+    min-width: 0;
+    padding: 45px 40px;
+    background-color: #e4d2bd;
+    color: #2f1b0c;
+    font-family: inherit;
 }
 
-/* Titres de sections */
+/* ==========================================
+   TITRES ADAPTATIFS
+========================================== */
+
 .AdminPage h1 {
-  margin: 0 0 28px;
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 800;
-  color: #2f1b0c;
-  letter-spacing: 0.5px;
+    margin: 0 0 24px;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+    color: #2f1b0c;
 }
 
-/* Espacement entre les blocs de commandes */
-.AdminPage h1:not(:first-child) {
-  margin-top: 70px;
+/* Espacement entre les sections */
+
+.AdminPage > h1:not(:first-child) {
+    margin-top: 55px;
 }
 
-/* Table principale */
-.AdminPage > table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 40px;
-  background-color: #fff8ef;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(47, 27, 12, 0.12);
+/* ==========================================
+   CONTENEUR DES TABLEAUX
+========================================== */
+
+.AdminPage .admin-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    margin-bottom: 35px;
+    border-radius: 14px;
+    background-color: #fff8ef;
+    box-shadow: 0 6px 20px rgba(47, 27, 12, 0.12);
 }
 
-/* En-tête */
-.AdminPage thead {
-  background-color: #5a3420;
-  color: #fff8ef;
+/* ==========================================
+   TABLEAUX PRINCIPAUX
+========================================== */
+
+.AdminPage .admin-table-wrapper > table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
 }
 
-.AdminPage th {
-  padding: 16px 14px;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  white-space: nowrap;
+/* En-têtes */
+
+.AdminPage .admin-table-wrapper > table > thead {
+    background-color: #5a3420;
+    color: #fff8ef;
+}
+
+.AdminPage .admin-table-wrapper > table > thead th {
+    padding: 15px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 /* Cellules */
-.AdminPage td {
-  padding: 14px;
-  font-size: 14px;
-  vertical-align: top;
-  border-bottom: 1px solid #e2cdb6;
+
+.AdminPage .admin-table-wrapper > table > tbody > tr > td {
+    padding: 14px 12px;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2cdb6;
 }
 
-/* Lignes */
-.AdminPage tbody tr.orders {
-  background-color: #fff8ef;
-  transition: background-color 0.2s ease;
+/* Lignes de commande */
+
+.AdminPage .admin-table-wrapper > table > tbody > tr.orders {
+    background-color: #fff8ef;
+    transition: background-color 0.2s ease;
 }
 
-.AdminPage tbody tr.orders:hover {
-  background-color: #f5eadc;
+.AdminPage .admin-table-wrapper > table > tbody > tr.orders:hover {
+    background-color: #f5eadc;
 }
 
-/* Colonnes longues */
-.AdminPage td:nth-child(3),
-.AdminPage td:nth-child(4) {
-  max-width: 220px;
-  word-break: break-word;
+.AdminPage .admin-table-wrapper > table > tbody > tr:last-child > td {
+    border-bottom: none;
+}
+
+/* Identifiant client et email */
+
+.AdminPage .admin-table-wrapper > table > tbody > tr.orders > td:nth-child(3),
+.AdminPage .admin-table-wrapper > table > tbody > tr.orders > td:nth-child(4) {
+    min-width: 140px;
+    max-width: 220px;
+    overflow-wrap: anywhere;
 }
 
 /* Montant */
-.AdminPage td:nth-child(7) {
-  font-weight: 700;
-  color: #4b2e14;
-  white-space: nowrap;
+
+.AdminPage .admin-table-wrapper > table > tbody > tr.orders > td:nth-child(7) {
+    font-weight: 700;
+    color: #4b2e14;
+    white-space: nowrap;
 }
 
-/* Select statut */
+/* ==========================================
+   SELECT STATUT
+========================================== */
+
 .AdminPage select {
-  min-width: 150px;
-  padding: 8px 10px;
-  border: 1px solid #b99370;
-  border-radius: 8px;
-  background-color: #fffaf3;
-  color: #3a2111;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.AdminPage select:focus {
-  outline: none;
-  border-color: #6a3f2b;
-  box-shadow: 0 0 0 2px rgba(106, 63, 43, 0.18);
-}
-
-/* Bouton + / - */
-.orderItems_open {
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: 50%;
-  background-color: #6a3f2b;
-  color: #fff8ef;
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.orderItems_open:hover {
-  background-color: #4b2e14;
-  transform: scale(1.05);
-}
-
-/* Table détails produits */
-.orderItems {
-  width: 100%;
-  margin-top: 14px;
-  border-collapse: collapse;
-  background-color: #f7eadb;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: inset 0 0 0 1px #e0c5a9;
-}
-
-.orderItems thead {
-  background-color: #8a5a38;
-  color: #fff8ef;
-}
-
-.orderItems th {
-  padding: 10px 12px;
-  font-size: 13px;
-}
-
-.orderItems td {
-  padding: 10px 12px;
-  font-size: 13px;
-  border-bottom: 1px solid #ddc2a5;
-}
-
-.orderItemsUnit:last-child td {
-  border-bottom: none;
-}
-
-/* Message chargement */
-.AdminPage > div,
-.AdminPage .loading {
-  font-size: 20px;
-  font-weight: 600;
-  color: #4b2e14;
-}
-
-.admin-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  margin-bottom: 40px;
-  border-radius: 14px;
-}
-
-/* Responsive tablette/mobile */
-@media (max-width: 900px) {
-  .AdminPage {
-    padding: 32px 18px;
-  }
-
-  .AdminPage h1 {
-    font-size: 34px;
-  }
-
-  .AdminPage > table,
-  .admin-table-wrapper table {
-    min-width: 950px;
-  }
-
-  .AdminPage th,
-  .AdminPage td {
+    min-width: 145px;
+    padding: 9px 10px;
+    border: 1px solid #b99370;
+    border-radius: 8px;
+    background-color: #fffaf3;
+    color: #3a2111;
+    font: inherit;
     font-size: 13px;
-    padding: 12px 10px;
-  }
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.AdminPage select:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   BOUTON DÉTAILS + / -
+========================================== */
+
+.AdminPage .orderItems_open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #6a3f2b;
+    color: #fff8ef;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.AdminPage .orderItems_open:hover {
+    background-color: #4b2e14;
+}
+
+.AdminPage .orderItems_open:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   BOUTON TÉLÉCHARGEMENT FACTURE
+========================================== */
+
+.AdminPage .invoice-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #6a3f2b;
+    color: #fff8ef;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.AdminPage .invoice-download:hover {
+    background-color: #4b2e14;
+}
+
+.AdminPage .invoice-download:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLEAU DÉTAILS PRODUITS
+========================================== */
+
+.AdminPage .orderItems {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    background-color: #f7eadb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.AdminPage .orderItems thead {
+    background-color: #8a5a38;
+    color: #fff8ef;
+}
+
+.AdminPage .orderItems th,
+.AdminPage .orderItems td {
+    padding: 10px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.AdminPage .orderItems td {
+    border-bottom: 1px solid #ddc2a5;
+}
+
+.AdminPage .orderItems tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   INCIDENTS DE PAIEMENT
+========================================== */
+
+.AdminPage .admin-incidents {
+    margin-bottom: 50px;
+}
+
+.AdminPage .admin-incidents p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.AdminPage .admin-incidents p[role="alert"] {
+    color: #a12727;
+    font-weight: 600;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE - MAX 768 PX
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* PAGE */
+
+    .AdminPage {
+        padding: 25px 15px;
+    }
+
+    /* TITRES */
+
+    .AdminPage h1 {
+        margin-bottom: 18px;
+        font-size: clamp(20px, 4vw, 26px);
+        line-height: 1.25;
+        letter-spacing: 0;
+    }
+
+    .AdminPage > h1:not(:first-child) {
+        margin-top: 38px;
+    }
+
+    /* CONTENEURS */
+
+    .AdminPage .admin-table-wrapper {
+        margin-bottom: 28px;
+    }
+
+    /* ======================================
+       COMMANDES : CARTES MOBILES
+    ====================================== */
+
+    .AdminPage .admin-table-wrapper:has(tr.orders) {
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .AdminPage .admin-table-wrapper:has(tr.orders) > table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Masquer uniquement l'en-tête du
+       tableau principal des commandes */
+
+    .AdminPage .admin-table-wrapper:has(tr.orders) > table > thead {
+        display: none;
+    }
+
+    .AdminPage .admin-table-wrapper:has(tr.orders) > table > tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    /* Chaque commande devient une carte */
+
+    .AdminPage .admin-table-wrapper:has(tr.orders)
+    > table > tbody > tr.orders {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        padding: 18px;
+        border-radius: 12px;
+        background-color: #fff8ef;
+        box-shadow: 0 4px 12px rgba(47, 27, 12, 0.10);
+    }
+
+    /* Chaque cellule devient un champ */
+
+    .AdminPage .admin-table-wrapper:has(tr.orders)
+    > table > tbody > tr.orders > td {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 0 0 10px;
+        border-bottom: 1px solid #e2cdb6;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .AdminPage .admin-table-wrapper:has(tr.orders)
+    > table > tbody > tr.orders > td:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    /* Libellés des informations */
+
+    .AdminPage .admin-table-wrapper:has(tr.orders)
+    > table > tbody > tr.orders > td::before {
+        display: block;
+        margin-bottom: 4px;
+        color: #80634e;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .AdminPage tr.orders > td:nth-child(1)::before {
+        content: "Commande n°";
+    }
+
+    .AdminPage tr.orders > td:nth-child(2)::before {
+        content: "Date";
+    }
+
+    .AdminPage tr.orders > td:nth-child(3)::before {
+        content: "Identifiant client";
+    }
+
+    .AdminPage tr.orders > td:nth-child(4)::before {
+        content: "Email";
+    }
+
+    .AdminPage tr.orders > td:nth-child(5)::before {
+        content: "Nom";
+    }
+
+    .AdminPage tr.orders > td:nth-child(6)::before {
+        content: "Téléphone";
+    }
+
+    .AdminPage tr.orders > td:nth-child(7)::before {
+        content: "Montant";
+    }
+
+    .AdminPage tr.orders > td:nth-child(8)::before {
+        content: "Statut";
+    }
+
+    .AdminPage tr.orders > td:nth-child(9)::before {
+        content: "Produits commandés";
+    }
+
+    .AdminPage tr.orders > td:nth-child(10)::before {
+        content: "Facture PDF";
+    }
+
+    /* SELECT */
+
+    .AdminPage select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    /* BOUTONS */
+
+    .AdminPage .orderItems_open {
+        width: 40px;
+        height: 40px;
+    }
+
+    .AdminPage .invoice-download {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    /* DÉTAILS PRODUITS */
+
+    .AdminPage .orderItems {
+        width: 100%;
+        margin-top: 10px;
+        table-layout: fixed;
+    }
+
+    .AdminPage .orderItems th,
+    .AdminPage .orderItems td {
+        padding: 8px 5px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    /* ======================================
+       INCIDENTS : TABLEAU DÉFILANT
+    ====================================== */
+
+    .AdminPage .admin-incidents {
+        margin-bottom: 35px;
+    }
+
+    .AdminPage .admin-incidents .admin-table-wrapper {
+        overflow-x: auto;
+        border-radius: 10px;
+        background-color: #fff8ef;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .AdminPage .admin-incidents .admin-table-wrapper > table {
+        min-width: 650px;
+    }
+
+    .AdminPage .admin-incidents p {
+        font-size: 13px;
+    }
 }

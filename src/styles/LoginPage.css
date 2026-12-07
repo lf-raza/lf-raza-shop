@@ -1,0 +1,399 @@
+
+/* ==========================================
+   LOGIN PAGE - L&F RAZA
+========================================== */
+
+.LoginForm {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 24px;
+
+    background-color: #d9c7b2;
+    color: #2f1b0c;
+
+    font-family: inherit;
+}
+
+/* ==========================================
+   TITRE
+========================================== */
+
+.LoginForm h1 {
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 0 30px;
+
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+
+    color: #2f1b0c;
+}
+
+/* ==========================================
+   FORMULAIRE
+========================================== */
+
+.LoginForm form {
+    width: 100%;
+    max-width: 440px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 36px;
+
+    background-color: #fff8ef;
+    border: 1px solid #e2cdb6;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(47, 27, 12, 0.12);
+}
+
+/* ==========================================
+   LABELS
+========================================== */
+
+.LoginForm label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #3a2111;
+}
+
+/* Espacement entre les champs */
+
+.LoginForm input + label {
+    margin-top: 24px;
+}
+
+/* ==========================================
+   CHAMPS DE SAISIE
+========================================== */
+
+.LoginForm input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 14px;
+
+    border: 1px solid #b99370;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+    color: #2f1b0c;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.LoginForm input::placeholder {
+    color: #947f70;
+}
+
+.LoginForm input:focus {
+    outline: none;
+
+    border-color: #6a3f2b;
+    box-shadow: 0 0 0 3px rgba(106, 63, 43, 0.15);
+}
+
+/* ==========================================
+   MESSAGE D'ERREUR
+========================================== */
+
+.LoginForm .error-message {
+    margin: 18px 0 0;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e1b4b4;
+    border-radius: 8px;
+
+    background-color: #fff0f0;
+    color: #a12727;
+
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ==========================================
+   BOUTON CONNEXION
+========================================== */
+
+.LoginForm form > button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 28px;
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #6a3f2b;
+    color: #fff8ef;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.LoginForm form > button[type="submit"]:hover {
+    background-color: #4b2e14;
+    transform: translateY(-2px);
+}
+
+.LoginForm form > button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.LoginForm form > button[type="submit"]:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   LIEN INSCRIPTION - LOGIN PAGE
+========================================== */
+
+.LoginForm_signup {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Bouton Créer un compte */
+.LoginForm_signup button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-left: 4px;
+
+    color: #854f36;
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.LoginForm_signup button:hover {
+    color: #703c29;
+}
+
+.LoginForm_signup button:focus-visible {
+    outline: 2px solid #854f36;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+
+/* ==========================================
+   MOT DE PASSE OUBLIÉ
+========================================== */
+
+.LoginForm_forgotPassword {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    margin: 4px 0 12px;
+    padding: 0;
+}
+
+.LoginForm .LoginForm_forgotPassword button {
+    display: inline-block;
+
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 5px 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    color: #854f36;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: right;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+.LoginForm .LoginForm_forgotPassword button:hover {
+    color: #703c29;
+    background: transparent;
+}
+
+.LoginForm .LoginForm_forgotPassword button:focus-visible {
+    outline: 2px solid #854f36;
+    outline-offset: 4px;
+}
+
+.LoginForm_signupNotice {
+    background-color: #f3e7d8;
+    color: #5a3528;
+    border: 1px solid #dec7ae;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 20px 0 25px;
+    line-height: 1.6;
+}
+
+.LoginForm_signupNotice strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.LoginForm_signupNotice p {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.LoginForm_signupNotice p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE - MAX 768 PX
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* PAGE */
+
+    .LoginForm {
+        min-height: calc(100dvh - 80px);
+        padding: 40px 16px 60px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        transform: translateY(clamp(-60px, -6vh, -20px));
+    }
+
+    /* TITRE */
+
+    .LoginForm h1 {
+        max-width: 360px;
+
+        margin-bottom: 24px;
+
+        font-size: clamp(22px, 5vw, 28px);
+        line-height: 1.25;
+    }
+
+    /* FORMULAIRE */
+
+    .LoginForm form {
+        max-width: 440px;
+
+        padding: 26px 20px;
+
+        border-radius: 12px;
+    }
+
+    /* LABELS */
+
+    .LoginForm label {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .LoginForm input + label {
+        margin-top: 22px;
+    }
+
+    /* INPUTS */
+
+    .LoginForm input {
+        height: 46px;
+        padding: 0 12px;
+        font-size: 16px;
+    }
+
+    /* MESSAGE D'ERREUR */
+
+    .LoginForm .error-message {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    /* BOUTON */
+
+    .LoginForm form > button[type="submit"] {
+        min-height: 46px;
+        margin-top: 25px;
+        font-size: 14px;
+    }
+
+    /* Ne pas appliquer le déplacement au toucher */
+
+    .LoginForm form > button[type="submit"]:hover {
+        transform: none;
+    }
+
+    .LoginForm_signup {
+        margin-top: 20px;
+        padding: 0 12px;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .LoginForm .LoginForm_forgotPassword {
+        margin: 6px 0 14px;
+    }
+
+    .LoginForm .LoginForm_forgotPassword button {
+        font-size: 13px;
+    }
+
+    .LoginForm_signupNotice {
+        padding: 14px 16px;
+    }
+}

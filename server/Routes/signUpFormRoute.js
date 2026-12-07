@@ -15,7 +15,7 @@ router.post(
                 return res.status(400).json({message: "les champs obligatoires ne sont pas remplis"})
             }
 
-            const emailRegex = /^[^\s@]+\.[^\s@]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             if (!emailRegex.test(email)) {
                 return res.status(400).json({message: "le format de l'adresse email n'est pas valide"})

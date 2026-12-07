@@ -1,14 +1,15 @@
 import express from "express";
+import { checkPromoCode } from "../utils/promoCodeUtils.js";
 
 const router = express.Router();
 
 router.post("/check", async (req, res) => {
     try {
-        const {codePromo, totalCartPrice,} = req.body;
+        const {promoCode, totalCartPrice,} = req.body;
 
         const result = await checkPromoCode({
-            codePromo, 
-            totalCartPrice: Number(totalCartPrice),
+            code: promoCode, 
+            cartTotal: Number(totalCartPrice)
         })
 
         if (!result.isValid) {

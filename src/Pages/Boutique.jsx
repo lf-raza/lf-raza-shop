@@ -34,6 +34,29 @@ return (
 
             <div className="Boutique_category-line"></div>
 
+            {product.slug === "traiteur" && (
+              <div className="Boutique_traiteur-info">
+                <h3>Informations – Service traiteur</h3>
+
+                <p>Nos nems et samoussas sont préparés sur commande.</p>
+
+                <p>
+                  <strong>Retrait sur rendez-vous :</strong> à notre domicile,
+                  après confirmation de votre commande.
+                </p>
+
+                <p>
+                  <strong>Événements et commandes de plus de 30 € :</strong>{" "}
+                  contactez-nous pour une prestation adaptée.
+                  Livraison possible uniquement après accord préalable.
+                </p>
+
+                <p>
+                  Aucun envoi par transporteur pour les produits traiteur.
+                </p>
+              </div>
+            )}
+
             <div className="Boutique_products">
               {categoryProducts.map((products) => (
                 <ProductCard

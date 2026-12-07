@@ -1,0 +1,392 @@
+/* ==========================================
+   CURRENT ORDER CLIENT — L&F RAZA
+   VERSION ORDINATEUR
+========================================== */
+
+/* LISTE DES COMMANDES */
+
+.CurrentOrderClient {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    gap: clamp(18px, 2vw, 28px);
+    margin-top: clamp(15px, 2vw, 25px);
+}
+
+/* CARTE COMMANDE */
+
+.CurrentOrderClient_card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: clamp(22px, 2.5vw, 35px);
+
+    background-color: #fff8ef;
+    border: 1px solid #ead5bd;
+    border-radius: 18px;
+
+    box-shadow: 0 6px 20px rgba(75, 46, 20, 0.08);
+}
+
+/* EN-TÊTE */
+
+.CurrentOrderClient_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: clamp(12px, 2vw, 25px);
+    margin-bottom: clamp(18px, 2vw, 25px);
+}
+
+.CurrentOrderClient_identity {
+    min-width: 0;
+}
+
+.CurrentOrderClient_identity h2 {
+    margin: 0 0 8px;
+
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 800;
+
+    color: #4b2e14;
+}
+
+.CurrentOrderClient_date {
+    margin: 0;
+
+    font-size: clamp(13px, 1vw, 15px);
+    color: #795341;
+}
+
+/* STATUT */
+
+.CurrentOrderClient_status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 9px 14px;
+
+    background-color: #ead8c3;
+    border-radius: 999px;
+
+    color: #5a3420;
+
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
+
+    text-align: center;
+}
+
+/* COULEURS SELON STATUT */
+
+.CurrentOrderClient_status.status-paid {
+    background-color: #e6eddf;
+    color: #45633b;
+}
+
+.CurrentOrderClient_status.status-processing {
+    background-color: #f3e5c7;
+    color: #86601c;
+}
+
+.CurrentOrderClient_status.status-shipped {
+    background-color: #dce8f1;
+    color: #345b78;
+}
+
+.CurrentOrderClient_status.status-pending {
+    background-color: #f3e5c7;
+    color: #86601c;
+}
+
+.CurrentOrderClient_status.status-cancelled {
+    background-color: #f1dfdc;
+    color: #963d32;
+}
+
+/* MONTANT TOTAL */
+
+.CurrentOrderClient_total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: clamp(18px, 2vw, 25px) 0;
+
+    border-top: 1px solid #ead7c4;
+    border-bottom: 1px solid #ead7c4;
+}
+
+.CurrentOrderClient_total span {
+    font-size: clamp(14px, 1.2vw, 17px);
+    color: #795341;
+}
+
+.CurrentOrderClient_total strong {
+    font-size: clamp(20px, 2vw, 28px);
+    color: #4b2e14;
+
+    white-space: nowrap;
+}
+
+/* DÉTAILS DES PRODUITS */
+
+.CurrentOrderClient_details {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: clamp(15px, 2vw, 22px);
+}
+
+.CurrentOrderClient_detailsButton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 44px;
+
+    gap: 15px;
+    padding: 10px 0;
+
+    border: none;
+    background: transparent;
+
+    color: #5a3420;
+
+    font: inherit;
+    font-size: clamp(14px, 1.2vw, 17px);
+    font-weight: 700;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.CurrentOrderClient_detailsButton span:last-child {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* CONTENEUR DES PRODUITS COMMANDÉS */
+
+.CurrentOrderClient_items {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 12px;
+    padding: 15px;
+
+    box-sizing: border-box;
+
+    background-color: #f5ecdf;
+    border-radius: 12px;
+
+    overflow-x: auto;
+}
+
+/* ACTIONS */
+
+.CurrentOrderClient_actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: clamp(20px, 2vw, 28px);
+}
+
+/* BOUTON FACTURE */
+
+.CurrentOrderClient .invoice-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #6a3f2b;
+    color: #fff8ef;
+
+    font: inherit;
+    font-size: clamp(13px, 1vw, 15px);
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.CurrentOrderClient .invoice-download:hover {
+    background-color: #4b2e14;
+}
+
+/* ACCESSIBILITÉ */
+
+.CurrentOrderClient button:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+/* AUCUNE COMMANDE */
+
+.no-current-orders {
+    padding: clamp(20px, 3vw, 35px);
+
+    background-color: #fff8ef;
+    border-radius: 14px;
+
+    color: #795341;
+    text-align: center;
+}
+
+
+/* ==========================================
+   VERSION TABLETTE
+   DE 769px À 1024px
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .CurrentOrderClient {
+        gap: clamp(15px, 2vw, 22px);
+    }
+
+    .CurrentOrderClient_card {
+        padding: clamp(20px, 3vw, 30px);
+    }
+
+    .CurrentOrderClient_identity h2 {
+        font-size: clamp(20px, 2.5vw, 26px);
+    }
+
+    .CurrentOrderClient_status {
+        padding: 8px 12px;
+        font-size: clamp(12px, 1.4vw, 14px);
+    }
+
+    .CurrentOrderClient_total strong {
+        font-size: clamp(20px, 2.5vw, 26px);
+    }
+
+    .CurrentOrderClient .invoice-download {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   JUSQU'À 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* LISTE */
+
+    .CurrentOrderClient {
+        gap: clamp(14px, 4vw, 20px);
+        margin-top: 15px;
+    }
+
+    /* CARTE */
+
+    .CurrentOrderClient_card {
+        padding: clamp(16px, 4vw, 24px);
+        border-radius: 14px;
+    }
+
+    /* EN-TÊTE VERTICAL */
+
+    .CurrentOrderClient_header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .CurrentOrderClient_identity h2 {
+        font-size: clamp(19px, 5vw, 24px);
+    }
+
+    .CurrentOrderClient_date {
+        font-size: clamp(12px, 3.5vw, 14px);
+    }
+
+    /* STATUT */
+
+    .CurrentOrderClient_status {
+        flex-shrink: 1;
+
+        padding: 8px 12px;
+        font-size: clamp(12px, 3vw, 14px);
+
+        white-space: normal;
+    }
+
+    /* MONTANT */
+
+    .CurrentOrderClient_total {
+        gap: 10px;
+        padding: 18px 0;
+    }
+
+    .CurrentOrderClient_total span {
+        font-size: clamp(13px, 3.5vw, 15px);
+    }
+
+    .CurrentOrderClient_total strong {
+        font-size: clamp(18px, 5vw, 24px);
+    }
+
+    /* DÉTAILS */
+
+    .CurrentOrderClient_details {
+        margin-top: 12px;
+    }
+
+    .CurrentOrderClient_detailsButton {
+        font-size: clamp(13px, 3.5vw, 15px);
+    }
+
+    .CurrentOrderClient_items {
+        padding: 12px;
+    }
+
+    /* FACTURE */
+
+    .CurrentOrderClient_actions {
+        margin-top: 20px;
+    }
+
+    .CurrentOrderClient .invoice-download {
+        width: 100%;
+        min-height: 46px;
+
+        padding: 12px 15px;
+
+        font-size: clamp(13px, 3.5vw, 15px);
+    }
+
+    /* AUCUNE COMMANDE */
+
+    .no-current-orders {
+        padding: 20px 15px;
+        font-size: 14px;
+    }
+}

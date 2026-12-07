@@ -1,0 +1,357 @@
+
+/* ==========================================
+   VERSION ORDINATEUR
+========================================== */
+
+/* CONTENEUR PRINCIPAL */
+
+.CGV_page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  padding: 150px 40px 90px;
+
+  background-color: #d9c7b2;
+  color: #5a3528;
+}
+
+.CGV_container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* TITRE PRINCIPAL */
+
+.CGV_container h1 {
+  max-width: 1000px;
+  margin: 0 auto 35px;
+
+  font-family: "LimelightCustom", serif;
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 2px;
+
+  text-align: center;
+  text-transform: uppercase;
+  color: #74402d;
+}
+
+/* DATE DE MISE À JOUR */
+
+.CGV_updated {
+  max-width: 900px;
+  margin: 0 auto 45px;
+
+  font-family: "JosefinSans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: #7b523d;
+}
+
+/* PARAGRAPHES */
+
+.CGV_container p {
+  max-width: 900px;
+  margin: 0 auto 16px;
+
+  font-family: "JosefinSans", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+
+  color: #5a3528;
+}
+
+/* TITRES DES SECTIONS */
+
+.CGV_container h2 {
+  max-width: 900px;
+  margin: 40px auto 20px;
+
+  font-family: "JosefinSans", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  color: #74402d;
+}
+
+/* SOUS-TITRES */
+
+.CGV_container h3 {
+  max-width: 900px;
+  margin: 25px auto 12px;
+
+  font-family: "JosefinSans", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  color: #8a5a3d;
+}
+
+/* LISTES */
+
+.CGV_container ul {
+  max-width: 900px;
+  box-sizing: border-box;
+
+  margin: 15px auto 25px;
+  padding-left: 25px;
+}
+
+.CGV_container li {
+  margin-bottom: 12px;
+
+  font-family: "JosefinSans", sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+
+  color: #5a3528;
+  overflow-wrap: anywhere;
+}
+
+/* TEXTE EN GRAS */
+
+.CGV_container strong {
+  font-weight: 700;
+  color: #74402d;
+}
+
+/* LIENS */
+
+.CGV_container a {
+  color: #74402d;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.CGV_container a:hover {
+  color: #a17a60;
+}
+
+.CGV_container a:focus-visible {
+  outline: 2px solid #74402d;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   SÉPARATION CGU / CGV
+========================================== */
+
+.CGV_container h2.CGV_partTitle {
+  max-width: 900px;
+
+  margin: 75px auto 45px;
+  padding: 26px 20px;
+
+  border-top: 2px solid #b2855c;
+  border-bottom: 2px solid #b2855c;
+
+  font-family: "LimelightCustom", serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+  text-align: center;
+  color: #74402d;
+}
+
+/* SÉPARATION ENTRE LES SECTIONS */
+
+.CGV_container h2:not(.CGV_partTitle) {
+  padding-top: 22px;
+  border-top: 1px solid rgba(116, 64, 45, 0.2);
+}
+
+/* ==========================================
+   FORMULAIRE DE RÉTRACTATION
+========================================== */
+
+.CGV_withdrawal-box {
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+
+  margin: 25px auto 0;
+  padding: 30px 35px;
+
+  background-color: #ead8bf;
+  border: 1px solid rgba(116, 64, 45, 0.25);
+  border-radius: 12px;
+}
+
+.CGV_withdrawal-box p {
+  max-width: 100%;
+}
+
+.CGV_withdrawal-box ul {
+  max-width: 100%;
+  margin-bottom: 0;
+}
+
+
+/* ==========================================
+   VERSION TABLETTE
+   769px à 1024px
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .CGV_page {
+    padding: 130px 35px 70px;
+  }
+
+  .CGV_container h1 {
+    font-size: clamp(38px, 5vw, 52px);
+    margin-bottom: 30px;
+  }
+
+  .CGV_updated {
+    margin-bottom: 35px;
+  }
+
+  .CGV_container p,
+  .CGV_container li {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .CGV_container h2 {
+    font-size: 24px;
+    margin-top: 35px;
+  }
+
+  .CGV_container h3 {
+    font-size: 19px;
+  }
+
+  .CGV_container h2.CGV_partTitle {
+    margin: 60px auto 35px;
+    padding: 22px 16px;
+    font-size: clamp(24px, 3vw, 30px);
+  }
+
+  .CGV_withdrawal-box {
+    padding: 25px 30px;
+  }
+
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   Jusqu'à 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+  /* CONTENEUR PRINCIPAL */
+
+  .CGV_page {
+    padding: 30px 20px 50px;
+  }
+
+  .CGV_container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* TITRE PRINCIPAL */
+
+  .CGV_container h1 {
+    margin: 0 auto 25px;
+
+    font-size: clamp(26px, 7vw, 36px);
+    line-height: 1.2;
+    letter-spacing: 1px;
+
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  /* DATE */
+
+  .CGV_updated {
+    margin: 0 auto 30px;
+    font-size: 13px;
+  }
+
+  /* PARAGRAPHES */
+
+  .CGV_container p {
+    margin-bottom: 14px;
+
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  /* TITRES DES SECTIONS */
+
+  .CGV_container h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.4;
+  }
+
+  .CGV_container h2:not(.CGV_partTitle) {
+    padding-top: 18px;
+  }
+
+  /* SOUS-TITRES */
+
+  .CGV_container h3 {
+    margin: 20px auto 10px;
+
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  /* LISTES */
+
+  .CGV_container ul {
+    margin: 12px auto 20px;
+    padding-left: 20px;
+  }
+
+  .CGV_container li {
+    margin-bottom: 10px;
+
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* SÉPARATION CGU / CGV */
+
+  .CGV_container h2.CGV_partTitle {
+    margin: 45px auto 30px;
+    padding: 18px 10px;
+
+    font-size: clamp(19px, 5vw, 25px);
+    line-height: 1.35;
+    letter-spacing: 0.5px;
+  }
+
+  /* FORMULAIRE DE RÉTRACTATION */
+
+  .CGV_withdrawal-box {
+    margin-top: 20px;
+    padding: 20px 16px;
+
+    border-radius: 10px;
+  }
+
+}

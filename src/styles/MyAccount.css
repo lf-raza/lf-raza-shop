@@ -1,224 +1,826 @@
+
+/* ==========================================
+   MY ACCOUNT - L&F RAZA
+========================================== */
+
 .MyAccount {
-  min-height: 100vh;
-  padding: 60px 24px;
-  background-color: #faf4ec;
-  color: #3a2111;
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 36px;
+    width: 100%;
+    min-height: 100vh;
+    min-width: 0;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+
+    padding: 50px 40px;
+
+    background-color: #d9c7b2;
+    color: #3a2111;
+    font-family: inherit;
 }
 
-/* Menu latéral */
-.MyAccount_liste {
-  background-color: #fffaf3;
-  border-radius: 18px;
-  padding: 24px;
-  box-shadow: 0 8px 24px rgba(75, 46, 20, 0.12);
-  height: fit-content;
-  position: sticky;
-  top: 100px;
+/* ==========================================
+   MENU LATÉRAL
+========================================== */
+
+.MyAccount .MyAccount_liste {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    position: sticky;
+    top: 100px;
+
+    padding: 22px;
+
+    background-color: #fffaf3;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(75, 46, 20, 0.10);
 }
 
 .MyAccount_liste ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .MyAccount_liste li {
-  margin: 0;
+    min-width: 0;
+    margin: 0;
 }
 
-/* Boutons navigation */
-.MyAccountButton {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #d7bfa5;
-  border-radius: 999px;
-  background-color: #fff8ef;
-  color: #4b2e14;
-  font-size: 15px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.2s ease;
+/* ==========================================
+   BOUTONS NAVIGATION
+========================================== */
+
+.MyAccount .MyAccountButton {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d7bfa5;
+    border-radius: 10px;
+
+    background-color: #fff8ef;
+    color: #4b2e14;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-.MyAccountButton:hover {
-  background-color: #f2e2cf;
-  border-color: #b99370;
+.MyAccount .MyAccountButton:hover {
+    background-color: #f2e2cf;
+    border-color: #b99370;
 }
 
-.MyAccountButton.active {
-  background-color: #5a3420;
-  color: #fffaf3;
-  border-color: #5a3420;
-  box-shadow: 0 6px 16px rgba(90, 52, 32, 0.22);
+.MyAccount .MyAccountButton.active {
+    background-color: #5a3420;
+    color: #fffaf3;
+    border-color: #5a3420;
+    box-shadow: 0 4px 12px rgba(90, 52, 32, 0.18);
 }
 
-/* Zone contenu */
-.MyAccount > div:not(.MyAccount_liste) {
-  background-color: #fffaf3;
-  border-radius: 22px;
-  padding: 36px;
-  box-shadow: 0 8px 24px rgba(75, 46, 20, 0.12);
+.MyAccount .MyAccountButton:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
 }
+
+/* ==========================================
+   CONTENU PRINCIPAL
+========================================== */
+
+.MyAccount > div {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 32px;
+
+    background-color: #fffaf3;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(75, 46, 20, 0.10);
+}
+
+/* ==========================================
+   TITRES ADAPTATIFS
+========================================== */
 
 .MyAccount h1 {
-  margin: 0 0 30px;
-  font-size: clamp(34px, 4vw, 56px);
-  color: #4b2e14;
-  line-height: 1.05;
-}
+    margin: 0 0 26px;
 
-/* Sections internes */
-.MyAccount section {
-  margin-bottom: 28px;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+
+    color: #4b2e14;
 }
 
 .MyAccount h2 {
-  margin: 0 0 20px;
-  font-size: 28px;
-  color: #5a3420;
+    margin: 0 0 18px;
+
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: #5a3420;
+}
+
+.MyAccount h3 {
+    line-height: 1.3;
 }
 
 .MyAccount p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #4b2e14;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b2e14;
 }
 
-/* Cartes commandes */
-.order-card,
-.client-order-card,
-.account-info-card {
-  background-color: #fff8ef;
-  border: 1px solid #ead5bd;
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(75, 46, 20, 0.08);
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.MyAccount section {
+    margin-bottom: 26px;
 }
 
-.order-card h3,
-.client-order-card h3 {
-  margin: 0 0 12px;
-  font-size: 22px;
-  color: #4b2e14;
+.MyAccount section:last-child {
+    margin-bottom: 0;
 }
 
-.order-card p,
-.client-order-card p,
-.account-info-card p {
-  margin: 6px 0;
+/* ==========================================
+   CARTES COMMANDES ET INFORMATIONS CLIENT
+========================================== */
+
+.MyAccount .order-card,
+.MyAccount .client-order-card,
+.MyAccount .account-info-card {
+    min-width: 0;
+
+    padding: 20px;
+    margin-bottom: 18px;
+
+    background-color: #fff8ef;
+    border: 1px solid #ead5bd;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 12px rgba(75, 46, 20, 0.07);
 }
 
-/* Détails produits */
-.order-items,
-.client-order-items {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid #e2cbb1;
+.MyAccount .order-card:last-child,
+.MyAccount .client-order-card:last-child,
+.MyAccount .account-info-card:last-child {
+    margin-bottom: 0;
 }
 
-.order-item,
-.client-order-item {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid #ead8c3;
-  font-size: 15px;
+.MyAccount .order-card h3,
+.MyAccount .client-order-card h3 {
+    margin: 0 0 12px;
+
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 700;
+
+    color: #4b2e14;
 }
 
-.order-item:last-child,
-.client-order-item:last-child {
-  border-bottom: none;
+.MyAccount .order-card p,
+.MyAccount .client-order-card p,
+.MyAccount .account-info-card p {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
 }
 
-/* Formulaire infos client si bouton modifier */
-.account-edit-form {
-  display: grid;
-  gap: 18px;
+/* ==========================================
+   DÉTAILS DES PRODUITS
+========================================== */
+
+.MyAccount .order-items,
+.MyAccount .client-order-items {
+    min-width: 0;
+
+    margin-top: 16px;
+    padding-top: 14px;
+
+    border-top: 1px solid #e2cbb1;
 }
 
-.account-edit-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-weight: 700;
-  color: #4b2e14;
+.MyAccount .order-item,
+.MyAccount .client-order-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 12px 0;
+
+    border-bottom: 1px solid #ead8c3;
+    font-size: 14px;
 }
 
-.account-edit-form input {
-  padding: 12px 14px;
-  border: 1px solid #d7bfa5;
-  border-radius: 10px;
-  background-color: #fffaf3;
-  color: #3a2111;
-  font-size: 15px;
+.MyAccount .order-item:last-child,
+.MyAccount .client-order-item:last-child {
+    border-bottom: none;
 }
 
-.account-edit-form input:focus {
-  outline: none;
-  border-color: #6a3f2b;
-  box-shadow: 0 0 0 2px rgba(106, 63, 43, 0.16);
+.MyAccount .order-item > *,
+.MyAccount .client-order-item > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-.account-edit-form input[type="checkbox"] {
-  width: auto;
-  margin-right: 8px;
+/* ==========================================
+   FORMULAIRE INFORMATIONS CLIENT
+========================================== */
+
+.MyAccount .account-edit-form {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
 }
 
-/* Actions */
-.account-edit-actions,
-.account-actions {
-  display: flex;
-  gap: 14px;
-  margin-top: 20px;
+.MyAccount .account-edit-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: #4b2e14;
 }
 
-.account-edit-actions button,
-.account-actions button,
-.logout-button {
-  padding: 12px 22px;
-  border: none;
-  border-radius: 999px;
-  background-color: #6a3f2b;
-  color: #fffaf3;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
+.MyAccount .account-edit-form input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #d7bfa5;
+    border-radius: 8px;
+
+    background-color: #fffaf3;
+    color: #3a2111;
+
+    font: inherit;
+    font-size: 15px;
 }
 
-.account-edit-actions button:hover,
-.account-actions button:hover,
-.logout-button:hover {
-  background-color: #4b2e14;
-  transform: translateY(-1px);
+.MyAccount .account-edit-form input:focus {
+    outline: none;
+    border-color: #6a3f2b;
+    box-shadow: 0 0 0 3px rgba(106, 63, 43, 0.15);
+}
+
+.MyAccount .account-edit-form input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+    margin-right: 8px;
+}
+
+/* ==========================================
+   BOUTONS D'ACTION
+========================================== */
+
+.MyAccount .account-edit-actions,
+.MyAccount .account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.MyAccount .account-edit-actions button,
+.MyAccount .account-actions button,
+.MyAccount .logout-button {
+    min-height: 44px;
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #6a3f2b;
+    color: #fffaf3;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.MyAccount .account-edit-actions button:hover,
+.MyAccount .account-actions button:hover,
+.MyAccount .logout-button:hover {
+    background-color: #4b2e14;
 }
 
 /* Bouton secondaire */
-.account-edit-actions button:nth-child(2) {
-  background-color: #ead8c3;
-  color: #4b2e14;
+
+.MyAccount .account-edit-actions button:nth-child(2) {
+    background-color: #ead8c3;
+    color: #4b2e14;
 }
 
-.account-edit-actions button:nth-child(2):hover {
-  background-color: #dec3a5;
+.MyAccount .account-edit-actions button:nth-child(2):hover {
+    background-color: #dec3a5;
 }
 
-/* Chargement */
+/* Focus */
+
+.MyAccount .account-edit-actions button:focus-visible,
+.MyAccount .account-actions button:focus-visible,
+.MyAccount .logout-button:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   CHARGEMENT
+========================================== */
+
 .MyAccount-loading {
-  min-height: 60vh;
-  display: grid;
-  place-items: center;
-  background-color: #faf4ec;
-  color: #4b2e14;
-  font-size: 20px;
-  font-weight: 700;
+    min-height: 60vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    background-color: #faf4ec;
+    color: #4b2e14;
+
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE - MAX 768 PX
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* PAGE */
+
+    .MyAccount {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+
+        gap: 20px;
+        padding: 25px 15px;
+
+        min-height: 100vh;
+    }
+
+    /* ======================================
+       NAVIGATION HORIZONTALE
+    ====================================== */
+
+    .MyAccount .MyAccount_liste {
+        position: static;
+        top: auto;
+
+        padding: 12px;
+
+        border-radius: 12px;
+    }
+
+    .MyAccount_liste ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .MyAccount .MyAccountButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        min-height: 50px;
+
+        padding: 8px 6px;
+
+        border-radius: 8px;
+
+        font-size: clamp(10px, 2.5vw, 13px);
+        line-height: 1.3;
+        text-align: center;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* ======================================
+       CONTENU
+    ====================================== */
+
+    .MyAccount > div {
+        padding: 22px 16px;
+        border-radius: 12px;
+    }
+
+    /* ======================================
+       TITRES
+    ====================================== */
+
+    .MyAccount h1 {
+        margin-bottom: 20px;
+
+        font-size: clamp(20px, 5vw, 26px);
+        line-height: 1.25;
+    }
+
+    .MyAccount h2 {
+        margin-bottom: 16px;
+        font-size: clamp(18px, 4.5vw, 23px);
+    }
+
+    .MyAccount h3 {
+        font-size: 18px;
+    }
+
+    .MyAccount p {
+        font-size: 14px;
+    }
+
+    /* ======================================
+       CARTES
+    ====================================== */
+
+    .MyAccount .order-card,
+    .MyAccount .client-order-card,
+    .MyAccount .account-info-card {
+        padding: 16px;
+        margin-bottom: 14px;
+
+        border-radius: 10px;
+    }
+
+    .MyAccount .order-card h3,
+    .MyAccount .client-order-card h3 {
+        font-size: 18px;
+    }
+
+    /* ======================================
+       DÉTAILS PRODUITS
+    ====================================== */
+
+    .MyAccount .order-items,
+    .MyAccount .client-order-items {
+        margin-top: 14px;
+        padding-top: 12px;
+    }
+
+    .MyAccount .order-item,
+    .MyAccount .client-order-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+
+        padding: 10px 0;
+
+        font-size: 13px;
+    }
+
+    /* Le premier élément occupe toute la largeur */
+
+    .MyAccount .order-item > :first-child,
+    .MyAccount .client-order-item > :first-child {
+        grid-column: 1 / -1;
+        font-weight: 600;
+    }
+
+    /* ======================================
+       FORMULAIRE CLIENT
+    ====================================== */
+
+    .MyAccount .account-edit-form {
+        gap: 15px;
+    }
+
+    .MyAccount .account-edit-form label {
+        font-size: 13px;
+    }
+
+    .MyAccount .account-edit-form input {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    /* ======================================
+       BOUTONS
+    ====================================== */
+
+    .MyAccount .account-edit-actions,
+    .MyAccount .account-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .MyAccount .account-edit-actions button,
+    .MyAccount .account-actions button,
+    .MyAccount .logout-button {
+        width: 100%;
+        min-height: 44px;
+
+        font-size: 14px;
+    }
+
+    /* CHARGEMENT */
+
+    .MyAccount-loading {
+        min-height: 50vh;
+        padding: 20px;
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   MY ACCOUNT — VERSION TABLETTE
+   DE 769px À 1024px
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .MyAccount {
+        display: flex;
+        flex-direction: column;
+
+        gap: clamp(20px, 3vw, 30px);
+
+        padding:
+            clamp(25px, 4vw, 40px)
+            clamp(20px, 3vw, 35px);
+    }
+
+    /* NAVIGATION HORIZONTALE */
+
+    .MyAccount .MyAccount_liste {
+        position: static;
+
+        width: 100%;
+        padding: clamp(12px, 2vw, 18px);
+    }
+
+    .MyAccount_liste ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: clamp(8px, 1.5vw, 15px);
+    }
+
+    .MyAccount .MyAccountButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        min-height: 55px;
+
+        padding: 10px;
+
+        text-align: center;
+        font-size: clamp(12px, 1.5vw, 15px);
+    }
+
+    /* CONTENU PRINCIPAL */
+
+    .MyAccount > div {
+        width: 100%;
+        min-width: 0;
+
+        padding: clamp(20px, 3vw, 30px);
+    }
+
+    .MyAccount h1 {
+        font-size: clamp(24px, 3vw, 32px);
+    }
+}
+
+/* ==========================================
+   GESTION DU COMPTE — DECONNEXION / SUPPRESSION
+   Ajouts après les styles existants
+========================================== */
+
+/* Actions dans le menu latéral ou horizontal */
+.MyAccount .MyAccount_accountActions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e2cbb1;
+}
+
+.MyAccount .MyAccount_accountActions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+}
+
+.MyAccount .MyAccount_logout {
+    border: 1px solid #d7bfa5;
+    background-color: #ead8c3;
+    color: #4b2e14;
+}
+
+.MyAccount .MyAccount_logout:hover:not(:disabled) {
+    background-color: #dec3a5;
+    border-color: #b99370;
+}
+
+.MyAccount .MyAccount_delete {
+    border: 1px solid #c99790;
+    background: transparent;
+    color: #963d32;
+}
+
+.MyAccount .MyAccount_delete:hover:not(:disabled) {
+    background-color: #f9e9e6;
+}
+
+/* Retours d'erreur et d'enregistrement */
+.MyAccount .MyAccount_error,
+.MyAccount .MyAccount_deleteMessage {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.MyAccount .MyAccount_error { color: #963d32; }
+.MyAccount .MyAccount_deleteMessage { color: #5a3420; }
+
+/* ==========================================
+   FENETRE DE CONFIRMATION DE SUPPRESSION
+========================================== */
+
+/* Plus spécifique que .MyAccount > div, y compris
+   dans les media queries déjà présents. */
+.MyAccount > .MyAccount_modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100dvh;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px;
+    border-radius: 0;
+    background: rgba(35, 22, 14, 0.65);
+    box-shadow: none;
+}
+
+.MyAccount .MyAccount_modal {
+    width: 100%;
+    max-width: 470px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: clamp(20px, 4vw, 32px);
+    border-radius: 18px;
+    background-color: #fffaf3;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20);
+}
+
+.MyAccount .MyAccount_modal h2 {
+    margin: 0 0 18px;
+    font-size: clamp(21px, 3vw, 28px);
+    color: #4b2e14;
+}
+
+.MyAccount .MyAccount_modal p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.MyAccount .MyAccount_modal label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 14px;
+    color: #4b2e14;
+}
+
+.MyAccount .MyAccount_modal input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d7bfa5;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #3a2111;
+    font: inherit;
+    font-size: 16px;
+}
+
+.MyAccount .MyAccount_modalActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.MyAccount .MyAccount_modalActions button {
+    min-height: 44px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ead8c3;
+    color: #4b2e14;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.MyAccount .MyAccount_modalActions .MyAccount_confirmDelete {
+    background-color: #963d32;
+    color: #ffffff;
+}
+
+.MyAccount .MyAccount_accountActions button:disabled,
+.MyAccount .MyAccount_modalActions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.MyAccount .MyAccount_accountActions button:focus-visible,
+.MyAccount .MyAccount_modalActions button:focus-visible,
+.MyAccount .MyAccount_modal input:focus-visible {
+    outline: 2px solid #6a3f2b;
+    outline-offset: 3px;
+}
+
+/* TABLETTE : les actions passent sur une ligne si possible */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .MyAccount .MyAccount_accountActions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .MyAccount .MyAccount_accountActions button {
+        flex: 1 1 180px;
+        width: auto;
+    }
+}
+
+/* MOBILE : garder des boutons lisibles sur toute la largeur */
+@media (max-width: 768px) {
+    .MyAccount .MyAccount_accountActions {
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    .MyAccount .MyAccount_accountActions button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .MyAccount .MyAccount_modalActions {
+        flex-direction: column-reverse;
+    }
+
+    .MyAccount .MyAccount_modalActions button {
+        width: 100%;
+    }
 }

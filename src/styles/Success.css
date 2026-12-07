@@ -1,0 +1,238 @@
+
+/* ==========================================
+   SUCCESS - L&F RAZA
+   VERSION ORDINATEUR
+========================================== */
+
+/* PAGE PRINCIPALE */
+
+.Success {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 80vh;
+
+    box-sizing: border-box;
+
+    padding:
+        clamp(3rem, 6vw, 6rem)
+        clamp(1rem, 4vw, 3rem);
+
+    background-color: #d9c7b2;
+    font-family: "JosefinSans", sans-serif;
+}
+
+/* CARTE DE CONFIRMATION */
+
+.Success_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 38rem;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding: clamp(2rem, 4vw, 3.5rem);
+
+    background-color: #fffaf3;
+    border: 1px solid #e8dcd1;
+    border-radius: 1.25rem;
+
+    box-shadow: 0 8px 30px rgba(75, 46, 20, 0.1);
+
+    text-align: center;
+}
+
+/* ICÔNE DE VALIDATION */
+
+.Success_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(3.75rem, 6vw, 4.5rem);
+    height: clamp(3.75rem, 6vw, 4.5rem);
+
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+
+    background-color: #e7efe4;
+    color: #487347;
+
+    border-radius: 50%;
+
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+}
+
+/* TITRE */
+
+.Success_card h1 {
+    margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+
+    color: #4b2e14;
+
+    font-family: "LimelightCustom", serif;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.25;
+
+    text-align: center;
+}
+
+/* MESSAGE PRINCIPAL */
+
+.Success_message {
+    width: 100%;
+    max-width: 30rem;
+
+    margin: 0 0 1rem;
+
+    color: #704936;
+
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.6;
+
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* EMAIL DE CONFIRMATION */
+
+.Success_email {
+    width: 100%;
+    max-width: 30rem;
+
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+
+    color: #795341;
+
+    font-size: clamp(0.875rem, 1.3vw, 1rem);
+    line-height: 1.6;
+
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* BOUTON RETOUR ACCUEIL */
+
+.Success_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(85%, 20rem);
+    min-height: 3rem;
+
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 0.875rem 1.5rem;
+
+    background-color: #74402d;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* SURVOL */
+
+.Success_button:hover {
+    background-color: #5a3022;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ACCESSIBILITÉ */
+
+.Success_button:focus-visible {
+    outline: 3px solid #a87a57;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   VERSION MOBILE
+   JUSQU'À 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+    .Success {
+        min-height: 70vh;
+
+        padding:
+            clamp(1.5rem, 5vw, 2.5rem)
+            clamp(0.75rem, 4vw, 1.25rem);
+    }
+
+    /* CARTE */
+
+    .Success_card {
+        padding:
+            clamp(1.5rem, 5vw, 2rem)
+            clamp(1rem, 4vw, 1.5rem);
+
+        border-radius: 1rem;
+    }
+
+    /* ICÔNE */
+
+    .Success_icon {
+        width: 3.75rem;
+        height: 3.75rem;
+        margin-bottom: 1.25rem;
+        font-size: 1.875rem;
+    }
+
+    /* TITRE */
+
+    .Success_card h1 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        margin-bottom: 1rem;
+    }
+
+    /* TEXTES */
+
+    .Success_message {
+        font-size: clamp(0.9375rem, 3.5vw, 1rem);
+        line-height: 1.6;
+    }
+
+    .Success_email {
+        font-size: clamp(0.8125rem, 3vw, 0.9375rem);
+        margin-bottom: 1.75rem;
+    }
+
+    /* BOUTON */
+
+    .Success_button {
+        width: 85%;
+        max-width: none;
+
+        min-height: 3rem;
+        padding: 0.875rem 1rem;
+
+        font-size: 0.875rem;
+    }
+}

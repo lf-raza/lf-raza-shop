@@ -25,10 +25,13 @@ function Footer() {
             <nav className="Footer_bottom-right"> 
                 <ul>
                     <li>
-                        <Link to="/">Mentions légales</Link>
+                        <Link to="/MentionsLegales">Mentions légales</Link>
                     </li>
                     <li>
-                        <Link to="/CGV">CGU/CGV</Link>
+                        <Link to="/CGUCGV">CGU/CGV</Link>
+                    </li>
+                    <li>
+                        <Link to="/Retractation">Rétractation</Link>
                     </li>
                     <li>
                         <Link to="/Privacy">Politique de confidentialité</Link>
@@ -37,13 +40,28 @@ function Footer() {
                         <Link to="/Livraison">Livraison</Link>
                     </li>
                     <li>
-                        <Link to="/">Cookies</Link>
+                        <Link to="/CookiesPolicy">Cookies</Link>
                     </li>
                     <li>
                         <Link to="/FAQ">FAQ</Link>
                     </li>
+                    <li>
+                        <button
+                            type="button"
+                            className="Footer_cookieButton"
+                            onClick={() =>
+                                window.dispatchEvent(
+                                new Event("open-cookie-settings")
+                                )
+                            }
+                        >
+                            Gérer mes cookies
+                        </button>      
+                    </li>
                 </ul>                
-            </nav>          
+            </nav>  
+
+            
         </section>
     </div>
   );
