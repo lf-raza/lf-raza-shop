@@ -9,6 +9,7 @@ const router = express.Router();
 dotenv.config({ path: "./.env" });
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+const FRONTEND_URL = process.env.FRONTEND_URL;
 
 
 
@@ -246,8 +247,8 @@ router.post("/create-checkout-session", async (req, res) => {
             phone_number_collection: {
                 enabled: true
             },
-            success_url : "http://localhost:5173/Success",
-            cancel_url :  "http://localhost:5173/Cart",
+            success_url: `${FRONTEND_URL}/Success`,
+            cancel_url: `${FRONTEND_URL}/Cart`,
         }); 
 
         res.json({ url : session.url});

@@ -1,11 +1,9 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import Stripe from "stripe";
 import stripeRoute from "./Routes/stripeRoute.js";
 import webhookRoute from "./Routes/webhookRoute.js";
 import contactFormRoute from "./Routes/contactFormRoute.js";
-//import signUpFormRoute from "./Routes/signUpFormRoute.js";
 import welcomeEmailsCron from "./Routes/welcomeEmailsCron.js";
 import sendReviewRoute from "./Routes/sendReviewRoute.js";
 import reviewRoute from "./Routes/reviewRoute.js";
@@ -22,9 +20,22 @@ import invoiceRoute from "./Routes/invoiceRoute.js";
 dotenv.config({ path: "./.env" });
 
 const app = express();
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-app.use(cors());
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://lnf-raza.fr",
+    "https://www.lnf-raza.fr",
+];
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Origine CORS non autorisée"));
+    }
+}));
 
 app.use("/api/stripe/webhook", express.raw({ type: "application/json" }), webhookRoute);
 
@@ -36,7 +47,6 @@ app.use("/invoices", invoiceRoute);
 
 app.use("/api/contactForm", contactFormRoute);
 
-//app.use("/api/signUpForm", signUpFormRoute);
 app.use("/api/cron/welcome-emails", welcomeEmailsCron);
 
 app.use("/api/sendReview", sendReviewRoute);

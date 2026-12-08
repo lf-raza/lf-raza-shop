@@ -23,7 +23,7 @@ function ContactForm() {
     console.log("Données Formulaire :", formData)
 
     try{
-      const response = await fetch("http://localhost:4242/api/contactForm",{
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/contactForm`,{
         method: "post",
         headers: {
           "Content-Type" : "application/json",

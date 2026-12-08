@@ -34,7 +34,7 @@ function ReviewPage() {
 
 
     try{
-      const response = await fetch("http://localhost:4242/api/reviewRoute",{
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/reviewRoute`,{
         method: "post",
         headers: {
           "Content-Type" : "application/json",

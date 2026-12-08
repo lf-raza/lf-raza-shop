@@ -41,7 +41,7 @@ export default function Retractation() {
 
     try {
       const response = await fetch(
-        "http://localhost:4242/api/retractation",
+        `${import.meta.env.VITE_API_URL}/api/retractation`,
         {
           method: "POST",
           headers: {

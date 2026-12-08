@@ -70,7 +70,7 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
 
   const handlePromoCode = async() => {
 
-    const response = await fetch("http://localhost:4242/api/promo/check",{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/promo/check`,{
       method: "post",
       headers: {
         "Content-Type": "application/json"
@@ -129,7 +129,7 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
               `Bearer ${currentSession.access_token}`;
       }
 
-      const response = await fetch("http://localhost:4242/api/stripe/create-checkout-session",{
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/stripe/create-checkout-session`,{
         method: "post",
         headers: headers,
         body: JSON.stringify({
