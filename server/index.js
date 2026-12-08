@@ -52,6 +52,13 @@ app.use("/api/account/delete-request", accountDeleteRequest);
 
 app.use("/api/cron/account-deletion", accountDeletionCron);
 
-app.listen(4242, () => {
-     console.log("serveur stripe lancé sur http://localhost:4242");
-});
+
+const PORT = process.env.PORT || 4242;
+
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Serveur Express lancé sur http://localhost:${PORT}`);
+    });
+}
+
+export default app;
