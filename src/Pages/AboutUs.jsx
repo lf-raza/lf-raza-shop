@@ -33,15 +33,15 @@ function AboutUs() {
 
               <p>
                 <em>
-                  Fred est né et a grandi en Alsace à l’Est de la France, mais il a toujours baigné
+                  Fred est d'origine malgache et né en Alsace. Il a toujours baigné dans une atmosphère 
                 </em>
               </p>
             </div>
 
             <div className="About_column">
               <p>
-                dans une atmosphère et une culture familiale qui a fait de lui aujourd’hui un vrai
-                malgache dans le sang, mais surtout dans le cœur.
+                et une culture familiale qui lui rappelle son île, mais aussi en bon alsacien. Aujourd'hui, chacune
+                de ces cultures fait partie de lui et l'ont construit, il est tout autant malgache qu'alsacien !
               </p>
 
               <p>

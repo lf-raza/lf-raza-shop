@@ -643,6 +643,9 @@
 
     .Header_menu-liste {
         position: static;
+        top: auto;
+        left: auto;
+        transform: none;
 
         display: flex;
         flex-direction: column;

@@ -1,26 +1,71 @@
 
-import nodemailer from "nodemailer";
 
+
+
+
+
+
+// Envoi transactionnel via API Brevo (sans Nodemailer).
 const ADMIN_EMAIL = "lnf.raza.vanille@gmail.com";
 
 const SITE_URL = (
   process.env.SITE_URL || ""
 ).replace(/\/$/, "");
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
+// Adresse expéditrice préalablement vérifiée dans Brevo.
+const SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL;
+const FROM = `"L&F RAZA" <${SENDER_EMAIL}>`;
 
-    auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_PASS,
-    },
+// Compatibilité avec les fonctions existantes :
+// on conserve transporter.sendMail et tous les modèles HTML.
+const transporter = {
+  async sendMail({ from, to, subject, html, replyTo, attachments = [] }) {
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey || !SENDER_EMAIL) {
+      throw new Error("BREVO_API_KEY ou BREVO_SENDER_EMAIL manquant");
+    }
 
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 30000,
-});
+    if (from !== FROM) {
+      throw new Error("Expéditeur inattendu pour l'envoi Brevo");
+    }
 
-const FROM = `"L&F RAZA" <${process.env.MAIL_USER}>`;
+    const body = {
+      sender: { name: "L&F RAZA", email: SENDER_EMAIL },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+    };
+
+    if (replyTo) {
+      body.replyTo = { email: replyTo };
+    }
+
+    if (attachments.length) {
+      body.attachment = attachments.map(({ filename, content }) => ({
+        name: filename,
+        content: Buffer.from(content).toString("base64"),
+      }));
+    }
+
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": apiKey,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000),
+    });
+
+    if (!response.ok) {
+      const details = await response.text();
+      throw new Error(`Brevo HTTP ${response.status}: ${details.slice(0, 500)}`);
+    }
+
+    return response.json();
+  },
+};
 
 // ==========================================
 // FONCTIONS COMMUNES
@@ -818,3 +863,7 @@ export const sendRetractationEmail = async (retractation) => {
     }),
   });
 };
+
+
+
+
