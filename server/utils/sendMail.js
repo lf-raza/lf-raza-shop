@@ -1,10 +1,5 @@
 
 
-
-
-
-
-
 // Envoi transactionnel via API Brevo (sans Nodemailer).
 const ADMIN_EMAIL = "lnf.raza.vanille@gmail.com";
 
@@ -364,82 +359,106 @@ export const sendOrderEmail = async (session, invoice) => {
     throw new Error("Email client manquant.");
   }
 
-  const content = `
-    <p>Bonjour,</p>
+  
+const customerName = session.customer_details?.name;
+const safeCustomerName = customerName
+  ? escapeHtml(customerName)
+  : null;
 
-    <p>
-      Nous avons le plaisir de vous confirmer
-      que votre paiement a bien été reçu.
-    </p>
+const content = `
+  <p>
+    Bonjour${safeCustomerName ? ` ${safeCustomerName}` : ""},
+  </p>
 
-    <p>
-      Merci d'avoir choisi L&F RAZA !
-    </p>
+  <p>
+    Merci pour votre commande chez
+    <strong>L&amp;F RAZA</strong> !
+  </p>
 
-    <div style="
-      padding:20px;
-      margin:24px 0;
-      background-color:#f3e7d8;
-      border-radius:10px;
+  <p>
+    Nous avons bien reçu votre paiement.
+    Notre équipe va maintenant préparer votre
+    commande avec le plus grand soin.
+  </p>
+
+  <div style="
+    padding:20px;
+    margin:24px 0;
+    background-color:#f3e7d8;
+    border-radius:10px;
+  ">
+
+    <h2 style="
+      margin:0 0 16px;
+      font-size:18px;
+      color:#74402d;
     ">
+      Récapitulatif de votre commande
+    </h2>
 
-      <h2 style="
-        margin:0 0 16px;
-        font-size:18px;
-        color:#74402d;
-      ">
-        Récapitulatif de votre paiement
-      </h2>
+    ${emailDetails([
+      ["Référence de facture", invoice.invoice_number],
+      ["Statut du paiement", "Confirmé"],
+      ["Total payé", formatPrice(
+        session.amount_total,
+        session.currency
+      )],
+    ])}
+  </div>
 
-      ${emailDetails([
-        ["Montant payé", formatPrice(
-          session.amount_total,
-          session.currency
-        )],
-        ["Référence", session.id],
-      ])}
+  <h2 style="
+    color:#74402d;
+    font-size:18px;
+  ">
+    Et maintenant ?
+  </h2>
 
-    </div>
+  <p>
+    Nous préparons votre commande.
+    Les informations concernant son expédition
+    ou son retrait vous seront communiquées
+    selon le mode choisi lors de votre achat.
+  </p>
 
-    <p>
-      Nous allons maintenant nous occuper
-      de votre commande avec soin.
+  <div style="
+    padding:18px;
+    margin:24px 0;
+    background-color:#f3e7d8;
+    border-left:4px solid #74402d;
+    border-radius:8px;
+  ">
+    <p style="margin:0 0 8px; font-weight:bold;">
+      Votre facture est jointe
     </p>
 
-    
-    <p>
-      Les informations concernant l'expédition
-      ou le retrait vous seront communiquées
-      selon les modalités de votre commande.
+    <p style="margin:0;">
+      Retrouvez votre facture au format PDF
+      en pièce jointe de cet email.
+      Conservez-la pour vos archives.
     </p>
+  </div>
 
-    <div style="
-      padding:18px;
-      margin:24px 0;
-      background-color:#f3e7d8;
-      border-left:4px solid #74402d;
-      border-radius:8px;
-    ">
-      <p style="margin:0 0 8px; font-weight:bold;">
-        Information importante — Produits traiteur
-      </p>
+  <p>
+    Si votre commande contient des nems
+    ou des samoussas, nous vous contacterons
+    pour organiser leur retrait sur rendez-vous.
+  </p>
 
-      <p style="margin:0;">
-        Si votre commande contient des nems ou des samoussas,
-        ces produits sont exclusivement disponibles
-        en retrait sur rendez-vous.
-        Les éventuels frais de livraison concernent
-        uniquement les autres produits expédiables.
-        Nous vous contacterons pour organiser le retrait.
-      </p>
-    </div>
+  <p>
+    Une question concernant votre commande ?
+    Écrivez-nous à
+    <a href="mailto:lnf.raza.vanille@gmail.com"
+       style="color:#74402d;">
+      lnf.raza.vanille@gmail.com
+    </a>.
+  </p>
 
-    <p>
-      À bientôt,<br />
-      <strong>L'équipe L&F RAZA</strong>
-    </p>
+  <p>
+    À très bientôt,<br>
+    <strong>L'équipe L&amp;F RAZA</strong>
+  </p>
+`;
 
-  `;
 
   if (!invoice?.pdfBuffer || !invoice?.invoice_number) {
     throw new Error("Facture PDF manquante pour l'email client");
