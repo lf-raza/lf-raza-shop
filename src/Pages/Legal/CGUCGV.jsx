@@ -9,7 +9,7 @@ export default function CGUCGV() {
         <h1>Conditions Générales d'Utilisation et de Vente</h1>
 
         <p className="CGV_updated">
-          Dernière mise à jour : 21 novembre 2026
+          Dernière mise à jour : 12 décembre 2026
         </p>
 
         <p>
@@ -677,45 +677,52 @@ export default function CGUCGV() {
           </Link>.
         </p>
 
+
         <h2>24. Médiation de la consommation</h2>
 
         <p>
-          En cas de litige, le consommateur
-          doit préalablement adresser une
-          réclamation écrite à L&F RAZA.
-        </p>
-
-        <p>
-          Si aucune solution amiable
-          n'est trouvée, il peut recourir
-          gratuitement au médiateur
-          de la consommation désigné
-          par l'entreprise, dans les conditions
-          prévues par la réglementation.
+          Conformément aux dispositions du Code de la consommation
+          concernant « le processus de médiation des litiges de la
+          consommation », après nous avoir sollicités et à défaut
+          de réponse vous satisfaisant, vous avez la possibilité de
+          recourir gratuitement à une procédure de médiation de la
+          consommation auprès de :
         </p>
 
         <ul>
           <li>
-            <strong>Médiateur envisagé :</strong>
-            {" "}CM2C — sous réserve de confirmation
-            de l'adhésion de L&F RAZA
+            <strong>Médiateur :</strong> CM2C
           </li>
+
           <li>
-            <strong>Adresse :</strong>
-            {" "}49 rue de Ponthieu,
-            75008 Paris, France
+            <strong>Adresse :</strong>{" "}
+            49 rue de Ponthieu, 75 008 PARIS
           </li>
+
+          <li>
+            <strong>Téléphone :</strong>{" "}
+            01 89 47 00 14
+          </li>
+
           <li>
             <strong>Site internet :</strong>{" "}
             <a
-              href="https://www.cm2c.net"
+              href="https://www.cm2c.net/declarer-un-litige.php"
               target="_blank"
               rel="noopener noreferrer"
             >
-              www.cm2c.net
+              https://www.cm2c.net/declarer-un-litige.php
+            </a>
+          </li>
+
+          <li>
+            <strong>Email :</strong>{" "}
+            <a href="mailto:litiges@cm2c.net">
+              litiges@cm2c.net
             </a>
           </li>
         </ul>
+
 
         <h2>25. Droit applicable</h2>
 

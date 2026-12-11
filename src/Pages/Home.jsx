@@ -179,7 +179,9 @@ export default function Home({
                 to="/Boutique"
                 className="Home_carrousel-boutique"
               >
-                Venez découvrir nos produits dans la boutique
+                Découvrez
+                <br />
+                nos produits
               </Link>
 
             </div>
