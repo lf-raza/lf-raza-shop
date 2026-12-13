@@ -5,6 +5,7 @@ import CookieBanner from "./Pages/Legal/CookieBanner";
 import Tracking from "./Components/Tracking";
 import AppRoutes from "./AppRoutes";
 import {supabase} from "./lib/supabaseClient";
+import SeoMetadata from "./Components/SeoMetadata";
 
 
 
@@ -218,6 +219,11 @@ function App() {
         profile={profile}
         checkUserIdentity={checkUserIdentity}
         session={session}
+      />
+
+      <SeoMetadata 
+        products={products}
+        loadingProducts={loadingProducts} 
       />
 
       <Tracking />
