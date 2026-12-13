@@ -1,4 +1,4 @@
-
+import ProductStructuredData from "../Components/ProductStructuredData";
 import { useParams } from "react-router-dom";
 import '../styles/ProductPage.css';
 import DOMPurify from "dompurify";
@@ -24,6 +24,8 @@ function ProductPage({ addToCart, products, loadingProducts }) {
 
     return (
         <main className="product-page">
+
+            <ProductStructuredData product={product} />
 
             <section className="product-page_left">
                 <h1>{product.name}</h1>

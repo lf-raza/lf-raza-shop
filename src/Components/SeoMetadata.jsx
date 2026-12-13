@@ -139,6 +139,26 @@ export default function SeoMetadata({
 
     document.title = seo.title;
 
+
+    // Définir l'URL canonique de la page actuelle
+    const canonicalUrl = `https://lnf-raza.fr${pathname}`;
+
+    // Rechercher la balise canonical existante
+    let canonicalLink = document.querySelector(
+      'link[rel="canonical"]'
+    );
+
+    // La créer si elle n'existe pas
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalLink);
+    }
+
+    // Mettre à jour son adresse selon la page
+    canonicalLink.setAttribute("href", canonicalUrl);
+
+
     // Vérifier si la page doit être exclue de Google
     const shouldNoindex = noindexPages.includes(pathname);
 
