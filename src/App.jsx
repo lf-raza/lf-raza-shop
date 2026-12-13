@@ -6,6 +6,7 @@ import Tracking from "./Components/Tracking";
 import AppRoutes from "./AppRoutes";
 import {supabase} from "./lib/supabaseClient";
 import SeoMetadata from "./Components/SeoMetadata";
+import ScrollToTop from "./Components/ScrollToTop";
 
 
 
@@ -220,6 +221,9 @@ function App() {
         checkUserIdentity={checkUserIdentity}
         session={session}
       />
+
+      {/* Remonter en haut à chaque changement de page */}
+      <ScrollToTop />
 
       <SeoMetadata 
         products={products}
