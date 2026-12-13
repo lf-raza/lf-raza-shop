@@ -31,7 +31,7 @@ export default function CookieBanner() {
   });
 
 
-  const clearTrackingCookies = () => {
+  const clearTrackingCookies = (analyticsChoice, marketingChoice) => {
     const hostname = window.location.hostname;
     const parts = hostname.split(".");
 
@@ -44,8 +44,12 @@ export default function CookieBanner() {
     document.cookie.split(";").forEach((cookie) => {
       const name = cookie.split("=")[0].trim();
 
+      const isGoogleCookie = /^(_ga|_gid|_gat)/.test(name);
+      const isMetaCookie = /^(_fbp|_fbc)/.test(name);
+
       if (
-        /^(_ga|_gid|_gat|_fbp|_fbc)/.test(name)
+        (!analyticsChoice && isGoogleCookie) ||
+        (!marketingChoice && isMetaCookie)
       ) {
         domains.forEach((domain) => {
           const domainPart = domain
@@ -105,13 +109,28 @@ export default function CookieBanner() {
         COOKIE_KEY,
         JSON.stringify(preferences)
       );
-    } catch {
-      // Le stockage peut être indisponible
+    } catch (error) {
+      console.error(
+        "Erreur lors de l'enregistrement du consentement :",
+        error
+      );
+
+      try {
+        localStorage.removeItem(COOKIE_KEY);
+      } catch {
+        // Stockage inaccessible
+      }
+
+      clearTrackingCookies(false, false);
+
+      alert(
+        "Impossible d'enregistrer vos préférences de cookies."
+      );
+
+      return;
     }
 
-    if (!analyticsChoice || !marketingChoice) {
-      clearTrackingCookies();
-    }
+    clearTrackingCookies(analyticsChoice, marketingChoice);
 
     window.location.reload();
   };

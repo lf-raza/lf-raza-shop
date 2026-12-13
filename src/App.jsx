@@ -7,6 +7,7 @@ import AppRoutes from "./AppRoutes";
 import {supabase} from "./lib/supabaseClient";
 import SeoMetadata from "./Components/SeoMetadata";
 import ScrollToTop from "./Components/ScrollToTop";
+import { trackAddToCart, trackRemoveFromCart} from "./lib/tracking";
 
 
 
@@ -24,67 +25,120 @@ function App() {
   },[cart]);
 
   const addToCart = (product) => {
-    if (product.stock <= 0) {
-      return
+    if (Number(product.stock) <= 0) {
+      return;
     }
 
-    const existingProduct = cart.find((item) => item.id === product.id);
+    const existingProduct = cart.find(
+      (item) => item.id === product.id
+    );
+
     if (existingProduct) {
+
+      if (existingProduct.quantity >= Number(product.stock)) {
+        setCart(
+          cart.map((item) =>
+            item.id === product.id
+              ? { ...item, stock: product.stock }
+              : item
+          )
+        );
+        return;
+      }
+
       setCart(
-        cart.map((item) => 
-          item.id === product.id ? 
-            item.quantity < product.stock ?
-              {
+        cart.map((item) =>
+          item.id === product.id
+            ? {
                 ...item,
                 stock: product.stock,
-                quantity : item.quantity+1 
+                quantity: item.quantity + 1
               }
-            : {
-                ...item,
-                stock: product.stock
-              }            
-          :item
+            : item
         )
       );
+
     } else {
-      setCart([...cart, {...product, quantity :1}]);
+      setCart([...cart, { ...product, quantity: 1 }]);
     }
+
+    // Tracking ajout au panier
+    trackAddToCart({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price)
+    }, 1);
   };
 
   const increaseQuantity = (id) => {
+    const product = cart.find((item) => item.id === id);
+
+    if (!product || product.quantity >= Number(product.stock)) {
+      return;
+    }
+
     setCart(
-      cart.map((item) => {
-        if (item.id === id) {
-          if (item.quantity < item.stock) {
-            return {
-              ...item, quantity : item.quantity + 1
-            }
-          }
-          return item
-        }
-        return item          
-      })   
+      cart.map((item) =>
+        item.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
     );
+
+    // Tracking augmentation de quantité
+    trackAddToCart({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price)
+    }, 1);
   };
 
   const decreaseQuantity = (id) => {
-     setCart(
+    const product = cart.find((item) => item.id === id);
+
+    if (!product || product.quantity <= 0) {
+      return;
+    }
+
+    setCart(
       cart
-        .map((item) =>  
-          item.id === id ?
-          {...item, quantity : item.quantity - 1}
-          : item
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
         )
         .filter((item) => item.quantity > 0)
-    );      
+    );
+
+    // Tracking diminution de quantité
+    trackRemoveFromCart({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price)
+    }, 1);
   };
 
   const removeFromCart = (id) => {
-    console.log("id reçu :", id);
-    console.log("cart avant suppression :", cart);
-    setCart(
-      cart.filter((item) => Number(item.id) !== Number(id) )
+    const product = cart.find(
+      (item) => Number(item.id) === Number(id)
     );
+
+    if (!product) {
+      return;
+    }
+
+    setCart(
+      cart.filter(
+        (item) => Number(item.id) !== Number(id)
+      )
+    );
+
+    // Tracking suppression complète du produit
+    trackRemoveFromCart({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price)
+    }, product.quantity);
   };
 
   const [products, setProducts] = useState([]);

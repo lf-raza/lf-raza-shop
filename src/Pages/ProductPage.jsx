@@ -2,6 +2,8 @@ import ProductStructuredData from "../Components/ProductStructuredData";
 import { useParams } from "react-router-dom";
 import '../styles/ProductPage.css';
 import DOMPurify from "dompurify";
+import { useEffect, useRef } from "react";
+import { trackViewItem } from "../lib/tracking";
 
 function ProductPage({ addToCart, products, loadingProducts }) {
 
@@ -10,6 +12,24 @@ function ProductPage({ addToCart, products, loadingProducts }) {
     const product = products.find(
         (product) => product.id === Number(id)
     );
+
+    // Tracking consultation produit
+    const lastTrackedProduct = useRef(null);
+
+    useEffect(() => {
+        if (loadingProducts || !product) return;
+
+        if (lastTrackedProduct.current === product.id) return;
+
+        trackViewItem({
+            id: product.id,
+            name: product.name,
+            price: Number(product.price)
+        });
+
+        lastTrackedProduct.current = product.id;
+
+    }, [product, loadingProducts]);
 
     if (loadingProducts) {
         return <p>Chargement de la page produit...</p>;

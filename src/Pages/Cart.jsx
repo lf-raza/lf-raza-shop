@@ -1,13 +1,15 @@
 import { supabase } from '../lib/supabaseClient';
 import '../styles/Cart.css';
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import {trackViewCart, trackBeginCheckout} from "../lib/tracking"; 
 import Cart_summary from "../Components/Cart_summary.jsx";
 import Cart_products from '../Components/Cart_products.jsx';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 
 function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, cart, products, loadingProducts,session}) {
 
+  const navigate = useNavigate();
   
   const [deliveryMethods, setDeliveryMethods] = useState([]);
   const [deliveryMethod, setDeliveryMethod] = useState("");
@@ -15,6 +17,27 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
   const [promoMessage, setPromoMessage] = useState("");
   const [discount, setDiscount] = useState(0);
   const [acceptedCGV, setAcceptedCGV] = useState(false);
+
+  // Tracking consultation du panier
+  const cartTracked = useRef(false);
+
+  useEffect(() => {
+    if (loadingProducts || cart.length === 0) return;
+
+    if (cartTracked.current) return;
+
+    trackViewCart(
+      cart.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: Number(item.price),
+        quantity: item.quantity
+      }))
+    );
+
+    cartTracked.current = true;
+
+  }, [cart, loadingProducts]);
 
   const totalCartPrice = cart.reduce((acc, item) => acc + item.price*item.quantity,0)
 
@@ -141,12 +164,47 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
       })
 
       const data = await response.json();
-      console.log("Réponse backend :", data);
 
-      if (data.url) {
+      if (response.ok && data.url) {
+
+        // Sauvegarder temporairement la preuve de retour
+        try {
+          sessionStorage.removeItem("lnfraza_checkout");
+
+          if (data.sessionId && data.checkoutProof) {
+            sessionStorage.setItem(
+              "lnfraza_checkout",
+              JSON.stringify({
+                sessionId: data.sessionId,
+                checkoutProof: data.checkoutProof,
+                cartSnapshot: JSON.stringify(cart)
+              })
+            );
+          }
+        } catch {
+          console.warn(
+            "Vérification du retour indisponible dans cet onglet."
+          );
+        }
+
+        // Tracking début du paiement
+        trackBeginCheckout(
+          cart.map((item) => ({
+            id: item.id,
+            name: item.name,
+            price: Number(item.price),
+            quantity: item.quantity
+          }))
+        );
+
+        // Redirection vers Stripe
         window.location.href = data.url;
+
       } else {
-        console.log("Pas d'URL Stripe reçue");
+        console.error(
+          "Erreur création session Stripe :",
+          data.error || data.message
+        );
       }
       
     } catch(error) {
@@ -297,6 +355,8 @@ function Cart({addToCart, increaseQuantity, decreaseQuantity, removeFromCart, ca
               acceptedCGV={acceptedCGV}   
               setPromoMessage={setPromoMessage}
               setDiscount={setDiscount}
+              isLoggedIn={!!session}
+              onCreateAccount={() => navigate("/LoginPage?signup=true")}
             />
           </section>
 

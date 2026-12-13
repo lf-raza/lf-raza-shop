@@ -1,5 +1,5 @@
 
-import { useNavigate, Navigate } from "react-router-dom";
+import { useNavigate, Navigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import SignUp from "./SignUp";
@@ -15,7 +15,9 @@ function LoginPage({
 
   const navigate = useNavigate();
 
-  const [showSignUp, setShowSignUp] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const showSignUp = searchParams.get("signup") === "true";
 
   // Afficher un message après une demande d'inscription
   const [signupNotice, setSignupNotice] = useState(false);
@@ -114,7 +116,7 @@ function LoginPage({
       <SignUp
         onSignUpSuccess={() => {
           setSignupNotice(true);
-          setShowSignUp(false);
+          setSearchParams({}, { replace: true });
           setLoginError("");
         }}
       />
@@ -200,7 +202,7 @@ function LoginPage({
           type="button"
           onClick={() => {
             setSignupNotice(false);
-            setShowSignUp(true);
+            setSearchParams({ signup: "true" });
           }}
         >
           Créer un compte

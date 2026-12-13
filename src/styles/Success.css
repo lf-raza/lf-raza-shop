@@ -1,4 +1,3 @@
-
 /* ==========================================
    SUCCESS - L&F RAZA
    VERSION ORDINATEUR
@@ -13,7 +12,6 @@
 
     width: 100%;
     min-height: 80vh;
-
     box-sizing: border-box;
 
     padding:
@@ -34,17 +32,13 @@
     width: 100%;
     max-width: 38rem;
     min-width: 0;
-
     box-sizing: border-box;
-
     padding: clamp(2rem, 4vw, 3.5rem);
 
     background-color: #fffaf3;
     border: 1px solid #e8dcd1;
     border-radius: 1.25rem;
-
     box-shadow: 0 8px 30px rgba(75, 46, 20, 0.1);
-
     text-align: center;
 }
 
@@ -57,12 +51,10 @@
 
     width: clamp(3.75rem, 6vw, 4.5rem);
     height: clamp(3.75rem, 6vw, 4.5rem);
-
     margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
 
     background-color: #e7efe4;
     color: #487347;
-
     border-radius: 50%;
 
     font-size: clamp(1.75rem, 3vw, 2.25rem);
@@ -73,14 +65,12 @@
 
 .Success_card h1 {
     margin: 0 0 clamp(1rem, 2vw, 1.5rem);
-
     color: #4b2e14;
 
     font-family: "LimelightCustom", serif;
     font-size: clamp(1.75rem, 3vw, 2.75rem);
     font-weight: 800;
     line-height: 1.25;
-
     text-align: center;
 }
 
@@ -89,9 +79,7 @@
 .Success_message {
     width: 100%;
     max-width: 30rem;
-
     margin: 0 0 1rem;
-
     color: #704936;
 
     font-size: clamp(1rem, 1.5vw, 1.125rem);
@@ -107,9 +95,7 @@
 .Success_email {
     width: 100%;
     max-width: 30rem;
-
     margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-
     color: #795341;
 
     font-size: clamp(0.875rem, 1.3vw, 1rem);
@@ -119,7 +105,7 @@
     overflow-wrap: break-word;
 }
 
-/* BOUTON RETOUR ACCUEIL */
+/* STYLE COMMUN AUX DEUX BOUTONS */
 
 .Success_button {
     display: flex;
@@ -128,7 +114,6 @@
 
     width: min(85%, 20rem);
     min-height: 3rem;
-
     box-sizing: border-box;
 
     margin: 0 auto;
@@ -136,7 +121,6 @@
 
     background-color: #74402d;
     color: #ffffff;
-
     border: none;
     border-radius: 999px;
 
@@ -147,12 +131,20 @@
 
     text-align: center;
     text-decoration: none;
-
     cursor: pointer;
 
     transition:
         background-color 0.2s ease,
         transform 0.2s ease;
+}
+
+/* RETOUR À L'ACCUEIL QUAND IL SUIT « VÉRIFIER À NOUVEAU » */
+
+.Success_button + .Success_button {
+    margin-top: 1rem;
+    background-color: transparent;
+    color: #74402d;
+    box-shadow: inset 0 0 0 2px #74402d;
 }
 
 /* SURVOL */
@@ -163,6 +155,11 @@
     transform: translateY(-2px);
 }
 
+.Success_button + .Success_button:hover {
+    background-color: #f3e7dc;
+    color: #5a3022;
+}
+
 /* ACCESSIBILITÉ */
 
 .Success_button:focus-visible {
@@ -170,17 +167,14 @@
     outline-offset: 4px;
 }
 
-
 /* ==========================================
    VERSION MOBILE
    JUSQU'À 768px
 ========================================== */
 
 @media (max-width: 768px) {
-
     .Success {
         min-height: 70vh;
-
         padding:
             clamp(1.5rem, 5vw, 2.5rem)
             clamp(0.75rem, 4vw, 1.25rem);
@@ -192,7 +186,6 @@
         padding:
             clamp(1.5rem, 5vw, 2rem)
             clamp(1rem, 4vw, 1.5rem);
-
         border-radius: 1rem;
     }
 
@@ -224,15 +217,17 @@
         margin-bottom: 1.75rem;
     }
 
-    /* BOUTON */
+    /* BOUTONS */
 
     .Success_button {
         width: 85%;
         max-width: none;
-
         min-height: 3rem;
         padding: 0.875rem 1rem;
-
         font-size: 0.875rem;
+    }
+
+    .Success_button + .Success_button {
+        margin-top: 0.875rem;
     }
 }

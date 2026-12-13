@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import dotenv from "dotenv";
 import { supabase } from "../utils/supabaseClient.js";
 import { checkPromoCode } from "../utils/promoCodeUtils.js";
+import { randomBytes, createHash } from "node:crypto";
 
 const router = express.Router();
 
@@ -237,6 +238,13 @@ router.post("/create-checkout-session", async (req, res) => {
             metadata.user_id = userId;
         }
 
+        // Générer une preuve de retour de paiement
+        const checkoutProof = randomBytes(32).toString("hex");
+
+        metadata.return_hash = createHash("sha256")
+            .update(checkoutProof)
+            .digest("hex");
+
 
         const session = await stripe.checkout.sessions.create ({
             mode : "payment",
@@ -251,13 +259,221 @@ router.post("/create-checkout-session", async (req, res) => {
             cancel_url: `${FRONTEND_URL}/Cart`,
         }); 
 
-        res.json({ url : session.url});
+        res.set("Cache-Control", "no-store");
+
+        return res.json({
+            url: session.url,
+            sessionId: session.id,
+            checkoutProof
+        });
        
     } catch(error) {
         console.error("erreur backend strip", error);
         res.status(500).json({error : "Erreur création session stripe"});
     };
 
+});
+
+function purchaseLines(lines, total) {
+  const items = [];
+  let shipping = 0;
+  let sum = 0;
+
+  for (const line of lines) {
+    const product = line.price?.product;
+    const cents = line.amount_total;
+    const qty = line.quantity;
+
+    if (
+      !Number.isSafeInteger(cents) ||
+      cents < 0 ||
+      !Number.isSafeInteger(qty) ||
+      qty < 1 ||
+      line.currency !== "eur"
+    ) {
+      throw new Error("Ligne invalide");
+    }
+
+    sum += cents;
+
+    // Identifier les frais de livraison
+    if (product?.metadata?.type === "delivery") {
+      shipping += cents;
+      continue;
+    }
+
+    const id = product?.metadata?.product_id;
+    const name = product?.name;
+
+    if (!id || !name) {
+      throw new Error("Produit inconnu");
+    }
+
+    // Calcul du prix unitaire après remise
+    const unit = Math.floor(cents / qty);
+    const rest = cents % qty;
+
+    items.push({
+      id,
+      name,
+      price: unit / 100,
+      quantity: qty - rest
+    });
+
+    if (rest) {
+      items.push({
+        id,
+        name,
+        price: (unit + 1) / 100,
+        quantity: rest
+      });
+    }
+  }
+
+  if (!items.length || sum !== total) {
+    throw new Error("Total incohérent");
+  }
+
+  return {
+    items,
+    shipping: shipping / 100,
+    totalPaid: total / 100
+  };
+}
+
+router.post("/confirm-checkout", async (req, res) => {
+
+  res.set("Cache-Control", "no-store");
+
+  const { sessionId, checkoutProof } = req.body ?? {};
+
+  const refused = () =>
+    res.status(403).json({
+      state: "unverified"
+    });
+
+  // 1. Vérifier les données reçues
+  if (
+    typeof sessionId !== "string" ||
+    !/^cs_[A-Za-z0-9_]{5,240}$/.test(sessionId) ||
+    typeof checkoutProof !== "string" ||
+    !/^[a-f0-9]{64}$/.test(checkoutProof)
+  ) {
+    return refused();
+  }
+
+  try {
+
+    // 2. Récupérer la session directement chez Stripe
+    const session =
+      await stripe.checkout.sessions.retrieve(sessionId);
+
+    // 3. Vérifier la preuve de retour
+    const hash = createHash("sha256")
+      .update(checkoutProof)
+      .digest("hex");
+
+    if (
+      session.metadata?.return_hash !== hash ||
+      session.mode !== "payment" ||
+      session.currency !== "eur" ||
+      session.status === "expired"
+    ) {
+      return refused();
+    }
+
+    // 4. Vérifier que le paiement est confirmé
+    if (
+      session.status !== "complete" ||
+      session.payment_status !== "paid"
+    ) {
+      return res.status(202).json({
+        state: "pending"
+      });
+    }
+
+    // 5. Récupérer la commande dans Supabase
+    const { data: order, error } = await supabase
+      .from("orders")
+      .select("id, total_amount, status")
+      .eq("stripe_session_id", session.id)
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    // Le webhook n'a peut-être pas encore terminé
+    if (!order) {
+      return res.status(202).json({
+        state: "pending"
+      });
+    }
+
+    // 6. Vérifier la cohérence de la commande
+    if (
+      !["paid", "delivered"].includes(order.status) ||
+      order.total_amount == null ||
+      Math.round(Number(order.total_amount) * 100)
+        !== session.amount_total
+    ) {
+      return res.status(409).json({
+        state: "unverified"
+      });
+    }
+
+    // 7. Récupérer les produits pour le tracking
+    let purchase = null;
+
+    try {
+      const lines =
+        await stripe.checkout.sessions.listLineItems(
+          session.id,
+          {
+            limit: 100,
+            expand: ["data.price.product"]
+          }
+        );
+
+      if (lines.has_more) {
+        throw new Error("Liste incomplète");
+      }
+
+      purchase = {
+        orderId: String(order.id),
+        ...purchaseLines(
+          lines.data,
+          session.amount_total
+        )
+      };
+
+    } catch {
+      console.warn(
+        "Commande confirmée, détails de suivi indisponibles"
+      );
+    }
+
+    // 8. Retourner les informations au frontend
+    return res.json({
+      state: "paid",
+      purchase
+    });
+
+  } catch (error) {
+
+    if (error.code === "resource_missing") {
+      return refused();
+    }
+
+    console.error(
+      "Erreur de vérification du paiement",
+      error.type ?? "serveur"
+    );
+
+    return res.status(503).json({
+      state: "unavailable"
+    });
+  }
 });
 
 export default router;
