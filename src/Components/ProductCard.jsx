@@ -2,7 +2,7 @@
 import '../styles/ProductCard.css';
 import { Link } from "react-router-dom";
 
-function ProductCard({ product, addToCart, removeFromCart }) {
+function ProductCard({ product, addToCart }) {
 
     // Vérifier si le produit est en rupture de stock
     const isOutOfStock = Number(product.stock) <= 0;
@@ -63,14 +63,6 @@ function ProductCard({ product, addToCart, removeFromCart }) {
                 </Link>
 
             </div>
-
-            {/*
-            <span>
-                <button onClick={() => removeFromCart(product.id)}>
-                    Supprimer panier
-                </button>
-            </span>
-            */}
 
         </div>
     );
