@@ -89,6 +89,7 @@ function SignUp({ onSignUpSuccess }) {
         email: normalizedEmail,
         password: formData.password,
         options: {
+          emailRedirectTo: `${window.location.origin}/LoginPage`,
           data: {
             firstname: formData.firstname.trim(),
             lastname: formData.lastname.trim(),
