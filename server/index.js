@@ -13,6 +13,9 @@ import retryOrderEmailsRouter from "./Routes/retryOrderEmails.js";
 import accountDeleteRequest from "./Routes/accountDeleteRequest.js";
 import accountDeletionCron from "./Routes/accountDeletionCron.js";
 import invoiceRoute from "./Routes/invoiceRoute.js";
+import { requireAdmin } from "./middleware/requireAdmin.js";
+import { createAdminShippingRouter } from "./Routes/adminShipping.js";
+import { createAdminOrdersRouter } from "./Routes/adminOrders.js";
 
 
 
@@ -61,6 +64,16 @@ app.use("/api/cron/retry-order-emails", retryOrderEmailsRouter);
 app.use("/api/account/delete-request", accountDeleteRequest);
 
 app.use("/api/cron/account-deletion", accountDeletionCron);
+
+app.use(
+    "/api/admin/orders",
+    createAdminShippingRouter(requireAdmin)
+);
+
+app.use(
+    "/api/admin/orders",
+    createAdminOrdersRouter(requireAdmin)
+);
 
 
 const PORT = process.env.PORT || 4242;

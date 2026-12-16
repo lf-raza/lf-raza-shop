@@ -886,3 +886,171 @@ export const sendRetractationEmail = async (retractation) => {
 
 
 
+
+// ==========================================
+// EXPÉDITION ET RETRAIT
+// ==========================================
+// Appeler ces fonctions via sendEmailOnce dans le service de commandes.
+// order provient de Supabase. Le serveur détermine le mode à partir des
+// articles et du choix de livraison enregistré au moment du paiement.
+// mode : "shipping", "pickup" ou "mixed". Ne pas le déduire du prix.
+
+const fulfillmentRecipient = (order) => {
+  const email = order?.customer_email?.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+$/.test(email) ||
+      !/^[1-9]\d*$/.test(String(order?.id))) {
+    throw new Error("Destinataire ou identifiant de commande invalide.");
+  }
+  const name = order.customer_name?.trim();
+  return {
+    email,
+    greeting: name ? "Bonjour " + escapeHtml(name) + "," : "Bonjour,",
+  };
+};
+
+// Liste de domaines exacts, séparés par des virgules, sans https://.
+// Exemple de configuration pour La Poste : TRACKING_ALLOWED_HOSTS=www.laposte.fr
+const checkedTrackingUrl = (value) => {
+  const hosts = (process.env.TRACKING_ALLOWED_HOSTS || "")
+    .toLowerCase().split(",").map(host => host.trim()).filter(Boolean);
+  if (!hosts.length) throw new Error("TRACKING_ALLOWED_HOSTS manquant.");
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error("Lien de suivi invalide.");
+  }
+  if (url.protocol !== "https:" || url.username || url.password ||
+      url.port || !hosts.includes(url.hostname)) {
+    throw new Error("Lien de suivi non autorisé.");
+  }
+  return url.href;
+};
+
+export const sendShippingEmail = async (order, mode) => {
+  const { email, greeting } = fulfillmentRecipient(order);
+  if (!["shipping", "mixed"].includes(mode) || !order.shipped_at ||
+      order.delivered_at || order.shipping_email_sent_at) {
+    throw new Error("Envoi du mail d’expédition non applicable.");
+  }
+  const carrier = order.carrier?.trim();
+  const number = order.tracking_number?.trim();
+  if (!carrier || !number) throw new Error("Transporteur ou numéro de suivi manquant.");
+  const url = checkedTrackingUrl(order.tracking_url);
+  const content = `
+    <p>${greeting}</p>
+    <p>Nous avons remis votre colis à ${escapeHtml(carrier)}.</p>
+    ${mode === "mixed" ? `<p><strong>Retrait à Colmar</strong><br>
+      Vos produits traiteur ne sont pas dans ce colis.
+      Leur retrait se fait séparément, sur rendez-vous.</p>` : ""}
+    <div style="padding:18px;margin:22px 0;background-color:#f3e7d8;border-radius:10px;">
+      ${emailDetails([
+        ["Commande", "N° " + order.id],
+        ["Transporteur", carrier],
+        ["Numéro de suivi", number],
+      ])}
+    </div>
+    ${emailButton("Suivre mon colis", url)}
+    <p>Le suivi peut mettre quelques heures à apparaître.
+    Si le bouton ne fonctionne pas, saisissez le numéro de suivi sur le site du transporteur.</p>
+    <p>Merci pour votre confiance !<br><strong>L’équipe L&amp;F RAZA</strong></p>
+  `;
+  return transporter.sendMail({
+    from: FROM, to: email, replyTo: ADMIN_EMAIL,
+    subject: `Votre colis a été expédié – Commande n°${order.id} – L&F RAZA`,
+    html: emailTemplate({ title: "Votre colis est en route", content }),
+  });
+};
+
+export const sendPickupEmail = async (order, mode) => {
+  const { email, greeting } = fulfillmentRecipient(order);
+  if (!["pickup", "mixed"].includes(mode) || !order.ready_for_pickup_at ||
+      order.delivered_at || order.pickup_email_sent_at) {
+    throw new Error("Envoi du mail de retrait non applicable.");
+  }
+  const title = mode === "mixed"
+    ? "Vos produits traiteur sont prêts à retirer"
+    : "Votre commande est prête à retirer";
+  const content = `
+    <p>${greeting}</p>
+    <p>${mode === "mixed" ? "Les produits traiteur de votre commande n°" + order.id +
+      " sont prêts. Les articles expédiés font l’objet d’un suivi séparé."
+      : "Votre commande n°" + order.id + " est prête."}</p>
+    <p>Le retrait se fait <strong>sur rendez-vous à Colmar</strong>.
+      Si vous n’avez pas encore choisi de créneau, répondez à cet email
+      en indiquant vos disponibilités. Nous vous confirmerons le lieu et l’heure.</p>
+    <p>À bientôt,<br><strong>L’équipe L&amp;F RAZA</strong></p>
+  `;
+  return transporter.sendMail({
+    from: FROM, to: email, replyTo: ADMIN_EMAIL,
+    subject: `${title} – Commande n°${order.id} – L&F RAZA`,
+    html: emailTemplate({ title, content }),
+  });
+};
+
+// ==========================================
+// MAIL DE CONFIRMATION DE LIVRAISON
+// ==========================================
+
+export async function sendDeliveryEmail(order, mode) {
+
+    const { email, greeting } =
+        fulfillmentRecipient(order);
+
+    if (
+        !["pickup", "shipping", "mixed"].includes(mode) ||
+        order.status !== "delivered" ||
+        !order.delivered_at ||
+        order.delivery_email_sent_at ||
+        (mode !== "pickup" && !order.parcel_delivered_at) ||
+        (mode !== "shipping" && !order.picked_up_at)
+    ) {
+        throw new Error(
+            "Confirmation de remise impossible."
+        );
+    }
+
+    const title =
+        mode === "pickup"
+            ? "Retrait confirmé"
+            : mode === "mixed"
+                ? "Livraison et retrait confirmés"
+                : "Livraison confirmée";
+
+    const message =
+        mode === "pickup"
+            ? "Nous confirmons le retrait de votre commande à Colmar."
+            : mode === "mixed"
+                ? "Votre colis a été livré et vos produits traiteur ont été retirés à Colmar."
+                : "Votre colis a été livré.";
+
+    return transporter.sendMail({
+        from: FROM,
+        to: email,
+        replyTo: ADMIN_EMAIL,
+
+        subject: `${title} – Commande n°${order.id} – L&F RAZA`,
+
+        html: emailTemplate({
+            title,
+
+            content: `
+                <p>${greeting}</p>
+
+                <p>Commande n°${order.id}</p>
+
+                <p>${message}</p>
+
+                <p>
+                    Si vous constatez un problème,
+                    répondez directement à cet email.
+                </p>
+
+                <p>
+                    Merci pour votre confiance !<br>
+                    L’équipe L&amp;F RAZA
+                </p>
+            `
+        })
+    });
+}

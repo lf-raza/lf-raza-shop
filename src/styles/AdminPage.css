@@ -1,41 +1,496 @@
-
-/* ==========================================
-   ADMIN PAGE - L&F RAZA
-========================================== */
-
+/* 1. Page et en-tête */
 .AdminPage {
+    background: #f6f1e9;
+    color: #39241c;
     min-height: 100vh;
+    box-sizing: border-box;
+    padding: clamp(16px, 3vw, 48px);
     min-width: 0;
-    padding: 45px 40px;
-    background-color: #e4d2bd;
-    color: #2f1b0c;
-    font-family: inherit;
+    width: 100%;
 }
-
-/* ==========================================
-   TITRES ADAPTATIFS
-========================================== */
-
-.AdminPage h1 {
-    margin: 0 0 24px;
-    font-size: clamp(24px, 2.5vw, 36px);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: 0.3px;
-    color: #2f1b0c;
+.AdminPage .lf-admin {
+    --ink: #39241c;
+    --accent: #743d27;
+    --line: #e4d8c9;
+    --soft: #766358;
+    max-width: 1280px;
+    margin: 0 auto 42px;
+    font:
+        15px/1.45 Arial,
+        Helvetica,
+        sans-serif;
+    text-align: left;
+    color: var(--ink);
+    overflow-wrap: anywhere;
 }
-
-/* Espacement entre les sections */
-
-.AdminPage > h1:not(:first-child) {
-    margin-top: 55px;
+.lf-admin *,
+.lf-admin {
+    box-sizing: border-box;
+    min-width: 0;
 }
-
-/* ==========================================
-   CONTENEUR DES TABLEAUX
-========================================== */
-
-.AdminPage .admin-table-wrapper {
+.lf-admin .lf-top,
+.lf-admin .lf-sync,
+.lf-admin .lf-client span,
+.lf-admin .lf-quick,
+.lf-admin .lf-tabs,
+.lf-admin .lf-progress,
+.lf-admin .lf-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.lf-admin .lf-top {
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.lf-admin h1,
+.lf-admin h2,
+.lf-admin h3,
+.lf-admin p {
+    color: inherit;
+    text-align: left;
+    margin: 0;
+    line-height: 1.35;
+}
+.lf-admin h1 {
+    font:
+        bold clamp(32px, 3vw, 44px) Georgia,
+        serif;
+    letter-spacing: -0.03em;
+    margin-top: 6px;
+}
+.lf-admin .lf-top > div:first-child small,
+.lf-admin .lf-head {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font:
+        bold 11px/1.4 Arial,
+        sans-serif;
+}
+.lf-admin h2,
+.lf-admin h3 {
+    font:
+        700 16px/1.35 Arial,
+        sans-serif;
+}
+.lf-admin p {
+    font-size: 14px;
+    margin: 9px 0;
+}
+.lf-admin small,
+.lf-admin .lf-client span {
+    display: block;
+    font:
+        normal 13px/1.5 Arial,
+        sans-serif;
+    color: var(--soft);
+}
+.lf-admin .lf-client span {
+    display: flex;
+    gap: 5px;
+    margin-top: 3px;
+}
+.lf-admin svg {
+    flex: none;
+}
+.lf-admin .lf-client svg {
+    height: 15px;
+    width: 15px;
+}
+.lf-admin a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+/* 2. Contrôles isolés de la boutique */
+.lf-admin button,
+.lf-admin input,
+.lf-admin select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    font:
+        600 14px/1.3 Arial,
+        sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 10px 14px;
+    cursor: pointer;
+    background: #fffefa;
+    color: var(--ink);
+    border: 1px solid #d6c6b7;
+    border-radius: 10px;
+    box-shadow: none;
+    margin: 0;
+    white-space: normal;
+}
+.lf-admin input,
+.lf-admin select {
+    display: block;
+    width: 100%;
+    font-weight: 400;
+}
+.lf-admin input {
+    cursor: text;
+}
+.lf-admin button:not(:disabled):hover {
+    border-color: var(--accent);
+    background: #f8ede3;
+}
+.lf-admin button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+.lf-admin :focus-visible {
+    outline: 3px solid #19755b;
+    outline-offset: 2px;
+}
+.lf-admin button.lf-primary,
+.lf-admin .lf-tabs button[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+.lf-admin button.lf-primary:not(:disabled):hover {
+    background: #532815;
+}
+.lf-admin .lf-tools {
+    display: grid;
+    grid-template-columns: 1fr 180px 180px;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+.lf-admin .lf-search {
+    position: relative;
+}
+.lf-admin .lf-search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--soft);
+    pointer-events: none;
+}
+.lf-admin .lf-search input {
+    padding-left: 42px;
+}
+.lf-admin .lf-tabs {
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.lf-admin .lf-tabs button {
+    border-radius: 24px;
+    padding: 8px 13px;
+    border-color: transparent;
+    background: transparent;
+}
+.lf-admin .lf-tabs button span {
+    border-radius: 14px;
+    background: #39241c12;
+    min-width: 23px;
+    padding: 3px 6px;
+    font-size: 12px;
+}
+.lf-admin .lf-tabs button[aria-pressed="true"] span {
+    background: #ffffff30;
+}
+.lf-admin .lf-reset {
+    background: transparent;
+    text-decoration: underline;
+    border: 0;
+    margin: -12px 0 6px;
+    padding: 4px;
+}
+.lf-admin .lf-more {
+    display: flex;
+    margin: 18px auto;
+}
+/* 3. Lignes des commandes */
+.lf-admin .lf-row {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 0.8fr 1.1fr minmax(260px, 1.9fr);
+    gap: 14px;
+    align-items: center;
+}
+.lf-admin .lf-head {
+    color: var(--soft);
+    padding: 10px 20px;
+    letter-spacing: 1px;
+}
+.lf-admin .lf-head span:last-child {
+    text-align: right;
+}
+.lf-admin .lf-card,
+.lf-admin .lf-incidents {
+    display: block;
+    padding: 18px 20px;
+    border-radius: 15px;
+    background: #fffefa;
+    box-shadow: 0 2px 6px #50251005;
+    border: 1px solid var(--line);
+    margin: 0 0 10px;
+}
+.lf-admin .lf-ref b,
+.lf-admin .lf-sum {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+.lf-admin .lf-ref small {
+    margin-top: 3px;
+}
+.lf-admin .lf-quick {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.lf-admin .lf-quick button {
+    padding: 9px 12px;
+}
+.lf-admin .lf-toggle[aria-expanded="true"] {
+    background: #f6ece1;
+}
+.lf-admin .lf-badge {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 18px;
+    padding: 6px 11px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #eeeae6;
+    color: #625b55;
+}
+.lf-admin .lf-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+}
+.lf-admin .lf-new {
+    color: #855008;
+    background: #fcecc8;
+}
+.lf-admin .lf-active {
+    color: #185948;
+    background: #dff1e8;
+}
+.lf-admin .lf-check,
+.lf-admin [role="alert"],
+.lf-admin .lf-incidents[open] {
+    color: #922f1e;
+    background: #ffebe5;
+}
+.lf-admin .lf-incidents {
+    background: #efe5d8;
+    padding: 0 16px;
+}
+.lf-admin summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+    padding: 13px 0;
+}
+.lf-admin .lf-incidents article {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+}
+.lf-admin .lf-progress {
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    color: var(--soft);
+    font-size: 14px;
+    margin-top: 12px;
+}
+/* 4. Informations et saisie du suivi */
+.lf-admin .lf-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f8f2ea;
+    margin-top: 16px;
+}
+.lf-admin .lf-details section {
+    display: block;
+    padding: 0;
+    margin: 0;
+    width: auto;
+}
+.lf-admin .lf-actions {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 16px;
+}
+.lf-admin .lf-actions form {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    align-items: end;
+    gap: 12px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0 0 8px;
+}
+.lf-admin label {
+    display: grid;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.lf-admin .lf-notice {
+    padding: 8px 12px;
+    justify-content: space-between;
+    background: #efe6d9;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+.lf-admin .lf-notice button {
+    flex: none;
+}
+/* 5. Écrans intermédiaires */
+@media (max-width: 1050px) {
+    .lf-admin .lf-row {
+        grid-template-columns: 1fr 1.6fr 0.8fr 1.1fr;
+    }
+    .lf-admin .lf-quick {
+        grid-column: 1/-1;
+        justify-content: flex-start;
+    }
+    .lf-admin .lf-head span:last-child {
+        display: none;
+    }
+}
+/* 6. Mobile */
+@media (max-width: 768px) {
+    .AdminPage {
+        padding: 20px 12px;
+    }
+    .lf-admin .lf-sync small,
+    .lf-admin .lf-head {
+        display: none;
+    }
+    .lf-admin .lf-sync button {
+        padding: 10px;
+    }
+    .lf-admin .lf-details,
+    .lf-admin .lf-actions form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .lf-admin .lf-details {
+        padding: 14px;
+    }
+    .lf-admin .lf-top {
+        margin-bottom: 14px;
+    }
+    .lf-admin .lf-tools {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 12px 0;
+    }
+    .lf-admin .lf-search {
+        grid-column: 1/-1;
+    }
+    .lf-admin input,
+    .lf-admin select {
+        font-size: 16px;
+        padding: 10px 7px;
+    }
+    .lf-admin .lf-tabs {
+        gap: 4px;
+        margin: 8px 0 12px;
+    }
+    .lf-admin .lf-tabs button {
+        font-size: 13px;
+        gap: 5px;
+        padding: 6px 9px;
+        background: #ffffff75;
+        flex: auto;
+    }
+    .lf-admin .lf-card {
+        padding: 15px;
+    }
+    .lf-admin .lf-card .lf-row {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+    .lf-admin .lf-ref {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .lf-admin .lf-ref small {
+        margin: 0;
+        font-size: 12px;
+    }
+    .lf-admin .lf-badge {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        max-width: 145px;
+        font-size: 12px;
+    }
+    .lf-admin .lf-sum {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        max-width: 125px;
+    }
+    .lf-admin .lf-quick {
+        margin-top: 4px;
+    }
+    .lf-admin .lf-quick button {
+        flex: auto;
+    }
+    .lf-admin .lf-toggle {
+        font-size: 14px;
+    }
+}
+@media (max-width: 440px) {
+    .lf-admin .lf-sync button span {
+        display: none;
+    }
+    .lf-admin .lf-top > div:first-child small {
+        letter-spacing: 1px;
+    }
+    .lf-admin .lf-ref {
+        display: block;
+    }
+    .lf-admin .lf-badge {
+        max-width: 130px;
+        padding: 6px 8px;
+    }
+}
+@media (max-width: 360px) {
+    .lf-admin .lf-tools {
+        grid-template-columns: 1fr;
+    }
+    .lf-admin .lf-card {
+        padding: 12px;
+    }
+}
+/* 7. Modération des avis : garder les styles de tableau et de sélection si utilisés. */
+.AdminPage .ReviewValidation {
+    max-width: 1140px;
+    margin: 0 auto;
+    min-width: 0;
+}
+.AdminPage .ReviewValidation .admin-table-wrapper {
     width: 100%;
     min-width: 0;
     overflow-x: auto;
@@ -49,7 +504,7 @@
    TABLEAUX PRINCIPAUX
 ========================================== */
 
-.AdminPage .admin-table-wrapper > table {
+.AdminPage .ReviewValidation .admin-table-wrapper > table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
@@ -57,12 +512,12 @@
 
 /* En-têtes */
 
-.AdminPage .admin-table-wrapper > table > thead {
+.AdminPage .ReviewValidation .admin-table-wrapper > table > thead {
     background-color: #5a3420;
     color: #fff8ef;
 }
 
-.AdminPage .admin-table-wrapper > table > thead th {
+.AdminPage .ReviewValidation .admin-table-wrapper > table > thead th {
     padding: 15px 12px;
     font-size: 13px;
     font-weight: 700;
@@ -71,50 +526,14 @@
 
 /* Cellules */
 
-.AdminPage .admin-table-wrapper > table > tbody > tr > td {
+.AdminPage .ReviewValidation .admin-table-wrapper > table > tbody > tr > td {
     padding: 14px 12px;
     font-size: 13px;
     vertical-align: middle;
     border-bottom: 1px solid #e2cdb6;
 }
 
-/* Lignes de commande */
-
-.AdminPage .admin-table-wrapper > table > tbody > tr.orders {
-    background-color: #fff8ef;
-    transition: background-color 0.2s ease;
-}
-
-.AdminPage .admin-table-wrapper > table > tbody > tr.orders:hover {
-    background-color: #f5eadc;
-}
-
-.AdminPage .admin-table-wrapper > table > tbody > tr:last-child > td {
-    border-bottom: none;
-}
-
-/* Identifiant client et email */
-
-.AdminPage .admin-table-wrapper > table > tbody > tr.orders > td:nth-child(3),
-.AdminPage .admin-table-wrapper > table > tbody > tr.orders > td:nth-child(4) {
-    min-width: 140px;
-    max-width: 220px;
-    overflow-wrap: anywhere;
-}
-
-/* Montant */
-
-.AdminPage .admin-table-wrapper > table > tbody > tr.orders > td:nth-child(7) {
-    font-weight: 700;
-    color: #4b2e14;
-    white-space: nowrap;
-}
-
-/* ==========================================
-   SELECT STATUT
-========================================== */
-
-.AdminPage select {
+.AdminPage .ReviewValidation select {
     min-width: 145px;
     padding: 9px 10px;
     border: 1px solid #b99370;
@@ -127,332 +546,29 @@
     cursor: pointer;
 }
 
-.AdminPage select:focus-visible {
+.AdminPage .ReviewValidation select:focus-visible {
     outline: 2px solid #6a3f2b;
     outline-offset: 2px;
 }
 
-/* ==========================================
-   BOUTON DÉTAILS + / -
-========================================== */
-
-.AdminPage .orderItems_open {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background-color: #6a3f2b;
-    color: #fff8ef;
-    font-size: 20px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.AdminPage .orderItems_open:hover {
-    background-color: #4b2e14;
-}
-
-.AdminPage .orderItems_open:focus-visible {
-    outline: 2px solid #6a3f2b;
-    outline-offset: 3px;
-}
-
-/* ==========================================
-   BOUTON TÉLÉCHARGEMENT FACTURE
-========================================== */
-
-.AdminPage .invoice-download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
-    padding: 9px 14px;
-    border: none;
-    border-radius: 8px;
-    background-color: #6a3f2b;
-    color: #fff8ef;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.AdminPage .invoice-download:hover {
-    background-color: #4b2e14;
-}
-
-.AdminPage .invoice-download:focus-visible {
-    outline: 2px solid #6a3f2b;
-    outline-offset: 3px;
-}
-
-/* ==========================================
-   TABLEAU DÉTAILS PRODUITS
-========================================== */
-
-.AdminPage .orderItems {
-    width: 100%;
-    margin-top: 12px;
-    border-collapse: collapse;
-    background-color: #f7eadb;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.AdminPage .orderItems thead {
-    background-color: #8a5a38;
-    color: #fff8ef;
-}
-
-.AdminPage .orderItems th,
-.AdminPage .orderItems td {
-    padding: 10px;
-    font-size: 12px;
-    text-align: left;
-}
-
-.AdminPage .orderItems td {
-    border-bottom: 1px solid #ddc2a5;
-}
-
-.AdminPage .orderItems tbody tr:last-child td {
-    border-bottom: none;
-}
-
-/* ==========================================
-   INCIDENTS DE PAIEMENT
-========================================== */
-
-.AdminPage .admin-incidents {
-    margin-bottom: 50px;
-}
-
-.AdminPage .admin-incidents p {
-    margin: 0 0 20px;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.AdminPage .admin-incidents p[role="alert"] {
-    color: #a12727;
-    font-weight: 600;
-}
-
-/* ==========================================
-   RESPONSIVE MOBILE - MAX 768 PX
-========================================== */
-
+/* 8. Mobile et tablette */
 @media (max-width: 768px) {
-
-    /* PAGE */
-
     .AdminPage {
         padding: 25px 15px;
     }
-
-    /* TITRES */
-
-    .AdminPage h1 {
+    .AdminPage .ReviewValidation h1 {
         margin-bottom: 18px;
         font-size: clamp(20px, 4vw, 26px);
         line-height: 1.25;
         letter-spacing: 0;
     }
-
-    .AdminPage > h1:not(:first-child) {
-        margin-top: 38px;
-    }
-
-    /* CONTENEURS */
-
-    .AdminPage .admin-table-wrapper {
+    .AdminPage .ReviewValidation .admin-table-wrapper {
         margin-bottom: 28px;
     }
-
-    /* ======================================
-       COMMANDES : CARTES MOBILES
-    ====================================== */
-
-    .AdminPage .admin-table-wrapper:has(tr.orders) {
-        overflow: visible;
-        background: transparent;
-        box-shadow: none;
-        border-radius: 0;
-    }
-
-    .AdminPage .admin-table-wrapper:has(tr.orders) > table {
-        display: block;
-        width: 100%;
-        min-width: 0;
-    }
-
-    /* Masquer uniquement l'en-tête du
-       tableau principal des commandes */
-
-    .AdminPage .admin-table-wrapper:has(tr.orders) > table > thead {
-        display: none;
-    }
-
-    .AdminPage .admin-table-wrapper:has(tr.orders) > table > tbody {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-
-    /* Chaque commande devient une carte */
-
-    .AdminPage .admin-table-wrapper:has(tr.orders)
-    > table > tbody > tr.orders {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-width: 0;
-        padding: 18px;
-        border-radius: 12px;
-        background-color: #fff8ef;
-        box-shadow: 0 4px 12px rgba(47, 27, 12, 0.10);
-    }
-
-    /* Chaque cellule devient un champ */
-
-    .AdminPage .admin-table-wrapper:has(tr.orders)
-    > table > tbody > tr.orders > td {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        width: 100%;
-        min-width: 0;
-        max-width: none;
-        padding: 0 0 10px;
-        border-bottom: 1px solid #e2cdb6;
-        font-size: 14px;
-        overflow-wrap: anywhere;
-    }
-
-    .AdminPage .admin-table-wrapper:has(tr.orders)
-    > table > tbody > tr.orders > td:last-child {
-        padding-bottom: 0;
-        border-bottom: none;
-    }
-
-    /* Libellés des informations */
-
-    .AdminPage .admin-table-wrapper:has(tr.orders)
-    > table > tbody > tr.orders > td::before {
-        display: block;
-        margin-bottom: 4px;
-        color: #80634e;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .AdminPage tr.orders > td:nth-child(1)::before {
-        content: "Commande n°";
-    }
-
-    .AdminPage tr.orders > td:nth-child(2)::before {
-        content: "Date";
-    }
-
-    .AdminPage tr.orders > td:nth-child(3)::before {
-        content: "Identifiant client";
-    }
-
-    .AdminPage tr.orders > td:nth-child(4)::before {
-        content: "Email";
-    }
-
-    .AdminPage tr.orders > td:nth-child(5)::before {
-        content: "Nom";
-    }
-
-    .AdminPage tr.orders > td:nth-child(6)::before {
-        content: "Téléphone";
-    }
-
-    .AdminPage tr.orders > td:nth-child(7)::before {
-        content: "Montant";
-    }
-
-    .AdminPage tr.orders > td:nth-child(8)::before {
-        content: "Statut";
-    }
-
-    .AdminPage tr.orders > td:nth-child(9)::before {
-        content: "Produits commandés";
-    }
-
-    .AdminPage tr.orders > td:nth-child(10)::before {
-        content: "Facture PDF";
-    }
-
-    /* SELECT */
-
-    .AdminPage select {
+    .AdminPage .ReviewValidation select {
         width: 100%;
         min-width: 0;
         min-height: 44px;
-        font-size: 14px;
-    }
-
-    /* BOUTONS */
-
-    .AdminPage .orderItems_open {
-        width: 40px;
-        height: 40px;
-    }
-
-    .AdminPage .invoice-download {
-        width: 100%;
-        min-height: 44px;
-        padding: 10px 12px;
-        font-size: 13px;
-    }
-
-    /* DÉTAILS PRODUITS */
-
-    .AdminPage .orderItems {
-        width: 100%;
-        margin-top: 10px;
-        table-layout: fixed;
-    }
-
-    .AdminPage .orderItems th,
-    .AdminPage .orderItems td {
-        padding: 8px 5px;
-        font-size: 11px;
-        overflow-wrap: anywhere;
-    }
-
-    /* ======================================
-       INCIDENTS : TABLEAU DÉFILANT
-    ====================================== */
-
-    .AdminPage .admin-incidents {
-        margin-bottom: 35px;
-    }
-
-    .AdminPage .admin-incidents .admin-table-wrapper {
-        overflow-x: auto;
-        border-radius: 10px;
-        background-color: #fff8ef;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .AdminPage .admin-incidents .admin-table-wrapper > table {
-        min-width: 650px;
-    }
-
-    .AdminPage .admin-incidents p {
-        font-size: 13px;
+        font-size: 16px;
     }
 }
