@@ -11,6 +11,12 @@ function Cart_products({cart, increaseQuantity, decreaseQuantity, removeFromCart
                 >
                     <div className="Cart_info">
                     <h2>{product.name}</h2>
+
+                    {product.quantityDescription && (
+                        <p className="Cart_quantityDescription">
+                            {product.quantityDescription}
+                        </p>
+                    )}
                     <p>Prix unitaire : {product.price.toFixed(2)} €</p>
                     <span> <img src={product.image_url} alt={product.name} className="Cart_img" /> </span>
                     </div>

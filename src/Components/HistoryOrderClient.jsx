@@ -16,10 +16,12 @@ function HistoryOrderClient({ orders, orderItems, downloadInvoice }) {
     const statusLabels = {
         pending: "En attente de paiement",
         paid: "Commande confirmée",
-        processing: "En préparation",
-        shipped: "Expédiée",
-        delivered: "Livrée",
-        cancelled: "Annulée"
+        preparing: "En cours de préparation",
+        shipped: "Commande expédiée",
+        ready_for_pickup: "Prête à être retirée",
+        delivered: "Commande livrée",
+        cancelled: "Commande annulée",
+        refunded: "Commande remboursée"
     };
 
     const formatPrice = (amount) => {
@@ -92,7 +94,7 @@ function HistoryOrderClient({ orders, orderItems, downloadInvoice }) {
                             <span
                                 className={`HistoryOrderClient_status status-${order.status}`}
                             >
-                                {statusLabels[order.status] ?? order.status}
+                                {statusLabels[order.status] ?? "statut indisponible"}
                             </span>
 
                         </div>
