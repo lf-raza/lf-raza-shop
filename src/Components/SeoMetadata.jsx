@@ -119,12 +119,18 @@ export default function SeoMetadata({
           element.textContent ?? ""
         ).replace(/\s+/g, " ").trim();
 
+        // Utiliser les métadonnées SEO personnalisées
+        // avec les informations commerciales en secours
         seo = {
-          title: `${product.name} | L&F RAZA`,
-          description: description
-            ? description.slice(0, 155)
-            : `Découvrez ${product.name} dans notre boutique L&F RAZA.`,
+          title: `${product.seo_title?.trim() || product.name} | L&F RAZA`,
+
+          description:
+            product.seo_description?.trim() ||
+            (description
+              ? description.slice(0, 155)
+              : `Découvrez ${product.name} dans notre boutique L&F RAZA.`),
         };
+
       } else {
         seo = {
           title: "Produit introuvable | L&F RAZA",
