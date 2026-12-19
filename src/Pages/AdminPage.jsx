@@ -5,6 +5,11 @@ import { downloadInvoice } from "../utils/downloadInvoice";
 import "../styles/AdminPage.css";
 
 const api = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+// Masquer les sessions Stripe de test, tout en gardant les lignes sans session.
+// Les underscores sont échappés pour être traités littéralement par LIKE.
+const excludeStripeTests =
+    "stripe_session_id.is.null,stripe_session_id.not.like.cs\\_test\\_%";
+
 const fields = [
     "id",
     "created_at",
@@ -461,6 +466,7 @@ function AdminPage() {
                 const { data, error } = await supabase
                     .from("orders")
                     .select(fields)
+                    .or(excludeStripeTests)
                     .order("id", { ascending: false })
                     .range(rows.length, rows.length + 199);
                 if (error) throw error;
@@ -477,6 +483,7 @@ function AdminPage() {
                 const { data, error } = await supabase
                     .from("order_processing_incidents")
                     .select("id,stripe_session_id,error_message,attempts,created_at,status")
+                    .or(excludeStripeTests)
                     .eq("status", "open")
                     .order("created_at", { ascending: false });
                 if (error) throw error;
