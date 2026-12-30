@@ -24,11 +24,14 @@ function ProductStructuredData({ product }) {
           "https://lnf-raza.fr"
         ).href
       : null;
-
+      
     // Construire les données structurées
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "Product",
+
+      productID: String(product.id),
+      url: `https://lnf-raza.fr/Boutique/${product.id}`,
 
       name: product.name,
       description: description || product.name,
