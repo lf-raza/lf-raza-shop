@@ -52,7 +52,11 @@ function buildProductRow(product) {
         .filter(Boolean)
         .join(" – ");
 
-    const description = cleanText(product.description);
+    // Privilégier la description SEO pour Meta
+    const description =
+        cleanText(product.seo_description)
+        || cleanText(product.description)
+        || title;
 
     const price = Number(product.price);
     const stock = Number(product.stock);
@@ -93,7 +97,7 @@ function buildProductRow(product) {
 
         title,
 
-        description || title,
+        description,
 
         stock > 0
             ? "in stock"

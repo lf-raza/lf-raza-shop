@@ -16,6 +16,7 @@ export async function metaFeed(req, res) {
                 name,
                 quantityDescription,
                 description,
+                seo_description,
                 image_url,
                 price,
                 stock
