@@ -16,6 +16,7 @@ import invoiceRoute from "./Routes/invoiceRoute.js";
 import { requireAdmin } from "./middleware/requireAdmin.js";
 import { createAdminShippingRouter } from "./Routes/adminShipping.js";
 import { createAdminOrdersRouter } from "./Routes/adminOrders.js";
+import { metaFeed } from "./Routes/metaFeed.js";
 
 
 
@@ -43,6 +44,9 @@ app.use(cors({
 app.use("/api/stripe/webhook", express.raw({ type: "application/json" }), webhookRoute);
 
 app.use(express.json());
+
+// Flux catalogue Facebook et Instagram
+app.get("/api/meta-feed", metaFeed);
 
 app.use("/api/stripe", stripeRoute);
 
